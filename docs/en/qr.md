@@ -4,7 +4,7 @@
 
 QR makes **printable tiles with a QR code**: keychains, desk signs, guest Wi‑Fi, a profile link. The QR is two‑colour, raised or flush; you can add a text under it and hide an NFC tag inside.
 
-Version 0.1. Open it from the **QR** button in FilamentBox (Lite and Full editions) or from `qr/index.html`. Interface in Italian and English.
+Version 0.1. Open it from **Crea** → **QR** in FilamentBox (Lite and Full editions) or from `qr/index.html`. Interface in Italian and English.
 
 ## How it works
 

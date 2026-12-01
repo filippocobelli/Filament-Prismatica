@@ -4,7 +4,7 @@
 
 QR crea **piastrine stampabili con un QR code**: portachiavi, targhette da tavolo, il Wi‑Fi per gli ospiti, il link di un profilo. Il QR è a due colori, in rilievo o a filo; sotto puoi aggiungere un testo; dentro puoi nascondere un tag NFC.
 
-Versione 0.1. Si apre dal pulsante **QR** di FilamentBox (edizioni Lite e Full) o da `qr/index.html`. Interfaccia in italiano e inglese.
+Versione 0.1. Si apre dalla voce **Crea** → **QR** di FilamentBox (edizioni Lite e Full) o da `qr/index.html`. Interfaccia in italiano e inglese.
 
 ## Come funziona
 

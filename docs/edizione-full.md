@@ -7,13 +7,13 @@ Tutto insieme: l'edizione [Smart](edizione-smart.md) (server, Home Assistant, le
 È identica alla Smart, con due differenze:
 
 - usa `server/docker-compose.full.yml`, oppure imposta `FB_EDITION=full` (è anche il valore predefinito se la variabile manca);
-- nei log compare `FilamentBox v2.3.0 (full) in ascolto sulla porta 3025 · Prismatica su /prismatica/ · Tratto su /tratto/ · Strati su /strati/ · QR su /qr/`.
+- nei log compare `FilamentBox v2.3.1 (full) in ascolto sulla porta 3025 · Prismatica su /prismatica/ · Tratto su /tratto/ · Strati su /strati/ · QR su /qr/`.
 
 Segui la guida della [Smart](edizione-smart.md) per Docker, Home Assistant, lettore NFC e Claude.
 
 ## Prismatica collegata all'inventario
 
-Si apre dal pulsante **Prismatica** nella barra in basso, oppure da `http://<server>:3025/prismatica/`.
+Si apre dalla voce **Crea** nella barra in basso → **Prismatica**, oppure da `http://<server>:3025/prismatica/`.
 
 - Legge le bobine da `/api/spools` e mostra solo i filamenti disponibili (esclude le bobine esaurite e quelle sotto il residuo minimo che scegli).
 - Si aggiorna **in tempo reale**: il server avvisa Prismatica con un canale di eventi (`/api/events`) a ogni consumo registrato da Home Assistant, a ogni bobina aggiunta e a ogni cambio di slot. Se il canale cade, Prismatica rilegge comunque l'inventario ogni 15 secondi.
@@ -24,15 +24,15 @@ Funzionamento completo: [prismatica.md](prismatica.md).
 
 ## Tratto
 
-Si apre dal pulsante **Tratto** nella barra in basso, oppure da `http://<server>:3025/tratto/`. Non usa l'inventario: crea i 3MF per il plotter (penna o lama) con il kit UMTS. Guida: [tratto.md](tratto.md).
+Si apre dalla voce **Crea** nella barra in basso → **Tratto**, oppure da `http://<server>:3025/tratto/`. Non usa l'inventario: crea i 3MF per il plotter (penna o lama) con il kit UMTS. Guida: [tratto.md](tratto.md).
 
 ## Strati
 
-Si apre dal pulsante **Strati** nella barra in basso, oppure da `http://<server>:3025/strati/`. Per ogni colore puoi scegliere una bobina dell'inventario. Guida: [strati.md](strati.md).
+Si apre dalla voce **Crea** nella barra in basso → **Strati**, oppure da `http://<server>:3025/strati/`. Per ogni colore puoi scegliere una bobina dell'inventario. Guida: [strati.md](strati.md).
 
 ## QR
 
-Si apre dal pulsante **QR** nella barra in basso, oppure da `http://<server>:3025/qr/`. Per QR e sfondo puoi scegliere una bobina dell'inventario. Guida: [qr.md](qr.md).
+Si apre dalla voce **Crea** nella barra in basso → **QR**, oppure da `http://<server>:3025/qr/`. Per QR e sfondo puoi scegliere una bobina dell'inventario. Guida: [qr.md](qr.md).
 
 ## Passare da Smart a Full (e viceversa)
 

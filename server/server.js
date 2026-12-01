@@ -1,5 +1,6 @@
-// FilamentBox server — v2.3.0
+// FilamentBox server — v2.3.1
 // CHANGELOG
+// v2.3.1 — barra in basso: Prismatica, Tratto, Strati e QR raccolti nella voce «Crea»
 // v2.3.0 — QR (piastrine e portachiavi con QR code, testo, supporti da tavolo, tasca NFC con pausa) servito su /qr/ nell'edizione Full
 // v2.2.0 — Strati (lettere con un'illustrazione dentro, colori per altezza) servito su /strati/ nell'edizione Full, come Prismatica e Tratto
 // v2.1.11 — badge della versione corretto nel frontend
@@ -40,7 +41,7 @@ const crypto = require('crypto');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3025;
-const VERSION = '2.3.0';
+const VERSION = '2.3.1';
 const EDITION = (process.env.FB_EDITION || 'full').toLowerCase() === 'smart' ? 'smart' : 'full';
 const FEATURES = EDITION === 'smart' ? ['ha', 'nfc', 'server'] : ['ha', 'nfc', 'server', 'prismatica', 'tratto', 'strati', 'qr'];
 const DB_PATH = path.join(__dirname, 'db.json');

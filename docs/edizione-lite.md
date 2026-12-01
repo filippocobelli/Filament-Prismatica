@@ -48,19 +48,19 @@ Non ci sono Home Assistant, consumi automatici e lettore NFC fisico: servono un 
 
 ## Prismatica nella Lite
 
-Si apre dal pulsante **Prismatica** in basso. Legge le bobine dallo stesso browser e si aggiorna da sola quando cambi qualcosa in FilamentBox, anche con le due pagine aperte in schede diverse. Funziona offline: three.js è incluso nel file. Guida completa: [prismatica.md](prismatica.md).
+Si apre dalla voce **Crea** in basso → **Prismatica**. Legge le bobine dallo stesso browser e si aggiorna da sola quando cambi qualcosa in FilamentBox, anche con le due pagine aperte in schede diverse. Funziona offline: three.js è incluso nel file. Guida completa: [prismatica.md](prismatica.md).
 
 ## Tratto nella Lite
 
-Si apre dal pulsante **Tratto** in basso: plotter a penna e da taglio con il kit UMTS su X1C, P1S, P1P, A1 e A1 mini, anche offline. Guida: [tratto.md](tratto.md).
+Si apre dalla voce **Crea** in basso → **Tratto**: plotter a penna e da taglio con il kit UMTS su X1C, P1S, P1P, A1 e A1 mini, anche offline. Guida: [tratto.md](tratto.md).
 
 ## Strati nella Lite
 
-Si apre dal pulsante **Strati** in basso: lettere a colori in rilievo con un'illustrazione dentro ogni lettera, anche offline. Se hai bobine nella Lite puoi sceglierle per ogni colore. Guida: [strati.md](strati.md).
+Si apre dalla voce **Crea** in basso → **Strati**: lettere a colori in rilievo con un'illustrazione dentro ogni lettera, anche offline. Se hai bobine nella Lite puoi sceglierle per ogni colore. Guida: [strati.md](strati.md).
 
 ## QR nella Lite
 
-Si apre dal pulsante **QR** in basso: piastrine, portachiavi e targhette da tavolo con un QR code (link o Wi‑Fi), testo sotto e tasca per un tag NFC da 25 mm, anche offline. Guida: [qr.md](qr.md).
+Si apre dalla voce **Crea** in basso → **QR**: piastrine, portachiavi e targhette da tavolo con un QR code (link o Wi‑Fi), testo sotto e tasca per un tag NFC da 25 mm, anche offline. Guida: [qr.md](qr.md).
 
 ## Scansione etichette con Claude
 

@@ -4,7 +4,7 @@
 
 Strati trasforma una parola in **lettere a colori in rilievo**: dentro ogni lettera c'è un'illustrazione, e ogni colore sta a un'altezza diversa. La stampante cambia filamento solo a quelle quote, quindi bastano pochi cambi anche con 4–5 colori, con l'AMS oppure a mano.
 
-Versione 0.1. Si apre dal pulsante **Strati** di FilamentBox (edizioni Lite e Full) o da `strati/index.html`. Interfaccia in italiano e inglese.
+Versione 0.1. Si apre dalla voce **Crea** → **Strati** di FilamentBox (edizioni Lite e Full) o da `strati/index.html`. Interfaccia in italiano e inglese.
 
 ## Come funziona
 

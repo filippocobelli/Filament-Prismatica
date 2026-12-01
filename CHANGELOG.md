@@ -1,5 +1,9 @@
 # Storico delle versioni
 
+## FilamentBox 2.3.1
+
+Barra in basso più corta: Prismatica, Tratto, Strati e QR sono raccolti nella voce **Crea**, che apre un pannello con i quattro strumenti e una riga di descrizione. Restano Home, AMS, Scaffali, Statistics, Crea e Settings. Nell'edizione Smart, senza strumenti, la voce Crea non compare.
+
 ## FilamentBox 2.3.0 · QR 0.1 · Strati 0.1.1
 
 Nuova voce **QR**: piastrine e portachiavi con un QR code, da stampare in due colori.
