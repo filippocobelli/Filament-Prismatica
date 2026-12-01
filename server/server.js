@@ -1,5 +1,6 @@
-// FilamentBox server — v2.2.0
+// FilamentBox server — v2.3.0
 // CHANGELOG
+// v2.3.0 — QR (piastrine e portachiavi con QR code, testo, supporti da tavolo, tasca NFC con pausa) servito su /qr/ nell'edizione Full
 // v2.2.0 — Strati (lettere con un'illustrazione dentro, colori per altezza) servito su /strati/ nell'edizione Full, come Prismatica e Tratto
 // v2.1.11 — badge della versione corretto nel frontend
 // v2.1.10 — Tratto 0.9: profili X1C, P1P, A1, A1 mini, unione tratti, controlli, simulatore, diagnostica SVG, profili penna, guida LAN
@@ -39,9 +40,9 @@ const crypto = require('crypto');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3025;
-const VERSION = '2.2.0';
+const VERSION = '2.3.0';
 const EDITION = (process.env.FB_EDITION || 'full').toLowerCase() === 'smart' ? 'smart' : 'full';
-const FEATURES = EDITION === 'smart' ? ['ha', 'nfc', 'server'] : ['ha', 'nfc', 'server', 'prismatica', 'tratto', 'strati'];
+const FEATURES = EDITION === 'smart' ? ['ha', 'nfc', 'server'] : ['ha', 'nfc', 'server', 'prismatica', 'tratto', 'strati', 'qr'];
 const DB_PATH = path.join(__dirname, 'db.json');
 
 app.use(express.json({ limit: '10mb' }));
@@ -53,6 +54,7 @@ app.get('/edition.js', (req, res) => {
 // L'edizione Smart non include Prismatica
 app.use('/prismatica', (req, res, next) => EDITION === 'smart' ? res.status(404).send('Prismatica non è inclusa nell\'edizione Smart') : next());
 app.use('/tratto', (req, res, next) => EDITION === 'smart' ? res.status(404).send('Tratto non è incluso nell\'edizione Smart') : next());
+app.use('/qr', (req, res, next) => EDITION === 'smart' ? res.status(404).send('QR non è incluso nell\'edizione Smart') : next());
 app.use('/strati', (req, res, next) => EDITION === 'smart' ? res.status(404).send('Strati non è incluso nell\'edizione Smart') : next());
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -996,6 +998,6 @@ app.get('/api/nfc-write-job/status', (req, res) => {
 app.listen(PORT, '0.0.0.0', () => {
   initDB();
   const db = readDB();
-  console.log(`FilamentBox v${VERSION} (${EDITION}) in ascolto sulla porta ${PORT}${EDITION === 'full' ? ' · Prismatica su /prismatica/ · Tratto su /tratto/ · Strati su /strati/' : ''}`);
+  console.log(`FilamentBox v${VERSION} (${EDITION}) in ascolto sulla porta ${PORT}${EDITION === 'full' ? ' · Prismatica su /prismatica/ · Tratto su /tratto/ · Strati su /strati/ · QR su /qr/' : ''}`);
   console.log(`Webhook: http://<indirizzo-del-server>:${PORT}/api/webhook/print-done?token=${db.webhookToken}`);
 });

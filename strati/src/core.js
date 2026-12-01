@@ -1,3 +1,4 @@
+/* core v0.1.1: fixDiagonals ripetuto finché non resta nessun contatto diagonale */
 /* Strati core v0.1 — lettere con un'illustrazione dentro, a colori per altezza.
    Dal raster (maschera delle lettere + colore di ogni pixel) ai contorni, alle mesh a gradini e al 3MF per Bambu/Orca.
    Ogni colore ha la sua altezza: la stampante cambia filamento solo a quelle quote (pochi cambi, AMS o a mano).
@@ -176,9 +177,13 @@ function simplifyRing(r, tol) {
 }
 // due pixel che si toccano solo in diagonale darebbero un vertice condiviso (mesh non chiusa): si riempie l'angolo
 function fixDiagonals(m, w, h) {
-  for (let y = 0; y < h - 1; y++) for (let x = 0; x < w - 1; x++) {
-    const i = y * w + x, a = m[i], b = m[i + 1], c = m[i + w], d = m[i + w + 1];
-    if (a && d && !b && !c) m[i + 1] = 1; else if (b && c && !a && !d) m[i] = 1;
+  // ripete finché non restano angoli in diagonale (riempirne uno può crearne un altro accanto)
+  for (let pass = 0, changed = true; changed && pass < 20; pass++) {
+    changed = false;
+    for (let y = 0; y < h - 1; y++) for (let x = 0; x < w - 1; x++) {
+      const i = y * w + x, a = m[i], b = m[i + 1], c = m[i + w], d = m[i + w + 1];
+      if (a && d && !b && !c) { m[i + 1] = 1; changed = true; } else if (b && c && !a && !d) { m[i] = 1; changed = true; }
+    }
   }
   return m;
 }

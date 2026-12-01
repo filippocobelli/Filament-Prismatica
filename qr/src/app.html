@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR · piastrine stampabili</title>
+<style>
+/*__FONTS__*/
+:root{
+  --bg:#f3f1ec; --panel:#fffdf9; --ink:#1d2433; --muted:#6a7080; --line:#e2ded5; --accent:#1f6f5c; --accent-soft:#e5f3ee;
+  --warn:#9a5b00; --warn-bg:#fff4e0; --ok:#1d7a46; --ok-bg:#e6f5ec; --danger:#a3212b; --danger-bg:#fdeaea;
+  --r:10px; --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.45 var(--font)}
+header{display:flex;align-items:center;gap:14px;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{font-size:18px;margin:0;white-space:nowrap}
+header h1 b{color:var(--accent)}
+header .ver{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:1px 8px;white-space:nowrap}
+header .sub{color:var(--muted);font-size:13px}
+header .sp{flex:1}
+.back{font:600 13px var(--font);color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:4px 9px;background:#fff}
+.kofi,.lang{font:600 12px var(--font);color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:#fff;white-space:nowrap;cursor:pointer}
+[hidden]{display:none !important}
+main{display:grid;grid-template-columns:420px 1fr;height:calc(100% - 53px)}
+aside{overflow:auto;border-right:1px solid var(--line);background:var(--panel);padding:6px 16px 30px}
+h2{font-size:14px;margin:18px 0 8px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+p{margin:6px 0}
+.small{font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cards.c3{grid-template-columns:1fr 1fr 1fr}
+.card{border:1.5px solid var(--line);border-radius:var(--r);padding:9px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.card b{display:block;font-size:13px}
+.card span{font-size:11.5px;color:var(--muted)}
+.card.on{border-color:var(--accent);background:var(--accent-soft)}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+.tabs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px;font:13px var(--font);cursor:pointer}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+label.f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);margin:6px 0}
+label.f input,label.f select,label.f textarea{font:14px var(--font);padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);width:100%}
+label.chk{display:flex;align-items:center;gap:8px;font-size:13px;margin:8px 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rng{display:grid;grid-template-columns:130px 1fr 56px;align-items:center;gap:8px;margin:5px 0;font-size:12px;color:var(--muted)}
+.rng input{width:100%}
+.rng output{font-variant-numeric:tabular-nums;text-align:right;color:var(--ink)}
+.col{display:grid;grid-template-columns:38px 1fr;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#fff;margin:6px 0}
+.col input[type=color]{width:38px;height:34px;border:0;padding:0;background:none;cursor:pointer}
+.col select{font:12px var(--font);padding:4px 6px;border:1px solid var(--line);border-radius:6px;width:100%}
+.col b{font-size:12px}
+.note{border-radius:8px;padding:8px 10px;margin:8px 0;font-size:13px}
+.note.warn{background:var(--warn-bg);color:var(--warn)}
+.note.info{background:var(--accent-soft);color:#174d40}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 14px;font:600 13px var(--font);cursor:pointer;color:var(--ink)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.chk-list{list-style:none;padding:0;margin:6px 0}
+.chk-list li{display:grid;grid-template-columns:22px 1fr;gap:6px;padding:4px 0;border-top:1px solid var(--line);font-size:13px}
+.chk-list li:first-child{border-top:0}
+.k-ok{color:var(--ok)}.k-warn{color:var(--warn)}.k-err{color:var(--danger)}
+table.tb{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0}
+table.tb td{border-top:1px solid var(--line);padding:5px 4px;vertical-align:middle}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.2);vertical-align:-2px;margin-right:4px}
+.view{position:relative;overflow:hidden;background:#d9d5cc}
+canvas#pv{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;left:14px;bottom:12px;background:rgba(255,253,249,.94);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12px;color:var(--muted);max-width:calc(100% - 28px)}
+.hud b{color:var(--ink)}
+.scan{position:absolute;right:14px;top:12px;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:600;background:#fff;border:1px solid var(--line)}
+.scan.ok{background:var(--ok-bg);color:var(--ok);border-color:transparent}
+.scan.bad{background:var(--danger-bg);color:var(--danger);border-color:transparent}
+.toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:9px 14px;font-size:13px;display:none;z-index:5}
+@media (max-width:860px){main{grid-template-columns:1fr;grid-template-rows:auto 55vh;height:auto}.view{height:55vh}header .sub{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <a id="fbBack" class="back" href="../index.html" hidden>← FilamentBox</a>
+  <h1><b>QR</b> · <span id="tTitle"></span></h1>
+  <span class="ver" id="ver"></span>
+  <span class="sub" id="tSub"></span>
+  <span class="sp"></span>
+  <button class="lang" id="langSw" type="button"></button>
+  <a class="kofi" href="https://ko-fi.com/filippocobelli" target="_blank" rel="noopener">☕ Ko-fi</a>
+</header>
+<main>
+<aside id="side"></aside>
+<div class="view" id="view">
+  <canvas id="pv"></canvas>
+  <div class="scan" id="scan" hidden></div>
+  <div class="hud" id="hud"></div>
+  <div class="toast" id="toast"></div>
+</div>
+</main>
+<script>/*__LIBS__*/</script>
+<script>/*__CORE__*/</script>
+<script>window.QR_BASES = /*__BASE__*/;</script>
+<script src="../vendor/zxing-browser.min.js" onerror="window.NO_ZXING=1"></script>
+<script>
+(function () {
+'use strict';
+const VERSION = 'v0.1'; // v0.1: prima versione — QR da testo, link o Wi‑Fi; colore e sfondo (anche dalle bobine), testo sotto, in rilievo o a filo, quadrato o portachiavi, supporti da tavolo (cubo, cuneo 45°/30°), tasca per tag NFC da 25 mm con pausa, verifica di lettura
+const Q = window.QRCORE, ST = window.STRATI;
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// ------------------------------------------------------------------ lingua (come Tratto e Strati)
+const LANG = (() => {
+  const q = new URLSearchParams(location.search).get('lang'); let l = null;
+  if (q === 'it' || q === 'en') { l = q; try { localStorage.setItem('tratto.lang', q); } catch (e) {} }
+  if (!l) { try { l = localStorage.getItem('tratto.lang'); } catch (e) {} }
+  if (l !== 'it' && l !== 'en') l = /^it\b/i.test(navigator.language || '') ? 'it' : 'en';
+  return l;
+})();
+document.documentElement.lang = LANG;
+const tL = (it, en) => (LANG === 'en' ? en : it);
+const nf = (v, d = 1) => (+v).toFixed(d).replace('.', LANG === 'en' ? '.' : ',');
+$('#tTitle').textContent = tL('piastrine stampabili', 'printable tiles');
+$('#tSub').textContent = tL('portachiavi, targhette da tavolo, Wi‑Fi per gli ospiti', 'keychains, desk stands, guest Wi‑Fi');
+$('#langSw').textContent = LANG === 'en' ? 'IT' : 'EN';
+$('#langSw').onclick = () => { const nl = LANG === 'en' ? 'it' : 'en'; try { localStorage.setItem('tratto.lang', nl); } catch (e) {} const u = new URL(location.href); u.searchParams.set('lang', nl); location.replace(u.href); };
+$('#ver').textContent = VERSION;
+function showSuite(e) { if (e && e.version) { $('#ver').textContent = VERSION + ' · FilamentBox ' + e.version; $('#fbBack').hidden = false; } }
+if (window.FB_EDITION) showSuite(window.FB_EDITION);
+else if (location.protocol.startsWith('http')) fetch('../edition.js', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /"version"\s*:\s*"([^"]+)"/.exec(t) || /version\s*:\s*['"]([^'"]+)['"]/.exec(t); if (m) showSuite({ version: m[1] }); }).catch(() => {});
+$('#fbBack').addEventListener('click', (e) => { e.preventDefault(); location.assign(new URL(location.protocol === 'file:' ? '../index.html' : '../', location.href).href); });
+
+// ------------------------------------------------------------------ stato
+const FONTS = [['Anton', 'Anton'], ['LuckiestGuy', 'Luckiest Guy'], ['Bangers', 'Bangers'], ['BowlbyOne', 'Bowlby One'], ['TitanOne', 'Titan One'], ['Arial Black', 'Arial Black']];
+const PRINTERS = [['P1S', 'P1S', 256], ['P1P', 'P1P', 256], ['X1C', 'X1 Carbon', 256], ['A1', 'A1', 256], ['A1M', 'A1 mini', 180]];
+const store = { get() { try { return JSON.parse(localStorage.getItem('qr.s') || '{}'); } catch (e) { return {}; } }, set(v) { try { localStorage.setItem('qr.s', JSON.stringify(v)); } catch (e) {} } };
+const S = Object.assign({
+  kind: 'url', text: 'https://lab.cobelli.uk', ssid: '', pass: '', sec: 'WPA', hidden: false, ecc: 'M',
+  fg: '#111111', bg: '#f4f2ee', fgInv: null, bgInv: null,
+  under: false, label: 'Wi‑Fi', font: 'Anton', labelH: 6,
+  shape: 'square', finish: 'raised', stand: 'none',
+  size: 40, quiet: 2, border: 1.5, radius: 3, thick: 3, relief: 0.6,
+  nfc: false, nfcD: 25.6, nfcDepth: 1.2, printer: 'P1S', manual: false,
+}, store.get());
+const persist = () => store.set(S);
+const bedOf = () => (PRINTERS.find(p => p[0] === S.printer) || PRINTERS[0])[2];
+function toast(m) { const t = $('#toast'); t.innerHTML = m; t.style.display = 'block'; clearTimeout(toast._t); toast._t = setTimeout(() => t.style.display = 'none', 3000); }
+
+// ------------------------------------------------------------------ inventario FilamentBox
+let INV = null;
+async function loadInventory() {
+  try {
+    const r = await fetch('/api/spools', { headers: { Accept: 'application/json' }, cache: 'no-store' }); if (!r.ok) throw 0;
+    const list = await r.json(), seen = new Set();
+    INV = (Array.isArray(list) ? list : list.spools || []).filter(s => /^#?[0-9a-f]{6}$/i.test(s.colorHex || '') && !/TPU|TPE|FLEX/i.test(s.material || ''))
+      .map(s => ({ hex: '#' + String(s.colorHex).replace('#', '').toLowerCase(), name: [s.brand, s.name || s.colorName, s.material].filter(Boolean).join(' · ') }))
+      .filter(f => { const k = f.hex + f.name; if (seen.has(k)) return false; seen.add(k); return true; });
+  } catch (e) { INV = null; }
+  render();
+}
+
+// ------------------------------------------------------------------ pannello
+function rng(key, label, min, max, step, unit) {
+  return `<div class="rng"><span>${label}</span><input type="range" data-r="${key}" min="${min}" max="${max}" step="${step}" value="${S[key]}"><output data-o="${key}">${nf(S[key], step < 1 ? 1 : 0)}${unit}</output></div>`;
+}
+function cards(key, opts, cls) { return `<div class="cards ${cls || ''}">${opts.map(([v, a, b]) => `<button type="button" class="card ${S[key] === v ? 'on' : ''}" data-c="${key}" data-v="${v}"><b>${a}</b>${b ? `<span>${b}</span>` : ''}</button>`).join('')}</div>`; }
+function colorRow(key, invKey, label) {
+  const inv = INV && INV.length ? `<select data-inv="${key}"><option value="">${tL('colore libero', 'free colour')}</option>${INV.map((f, i) => `<option value="${i}" ${S[invKey] === i ? 'selected' : ''}>${esc(f.name)}</option>`).join('')}</select>` : `<span class="small">${S[key].toUpperCase()}</span>`;
+  return `<div class="col"><input type="color" data-col="${key}" value="${S[key]}"><div><b>${label}</b>${inv}</div></div>`;
+}
+function render() {
+  const side = $('#side');
+  side.innerHTML = `
+  <h2>${tL('Contenuto', 'Content')}</h2>
+  <div class="tabs">${[['url', tL('Link o testo', 'Link or text')], ['wifi', 'Wi‑Fi']].map(([k, l]) => `<button type="button" data-kind="${k}" class="${S.kind === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+  ${S.kind === 'url' ? `<label class="f"><span>${tL('Link, testo, telefono (tel:…) o email (mailto:…)', 'Link, text, phone (tel:…) or email (mailto:…)')}</span><textarea rows="2" data-t="text">${esc(S.text)}</textarea></label>`
+    : `<div class="row"><label class="f"><span>${tL('Nome rete (SSID)', 'Network name (SSID)')}</span><input data-t="ssid" value="${esc(S.ssid)}"></label><label class="f"><span>${tL('Password', 'Password')}</span><input data-t="pass" value="${esc(S.pass)}"></label></div>
+       <div class="row"><label class="f"><span>${tL('Protezione', 'Security')}</span><select data-s="sec"><option value="WPA" ${S.sec === 'WPA' ? 'selected' : ''}>WPA/WPA2/WPA3</option><option value="WEP" ${S.sec === 'WEP' ? 'selected' : ''}>WEP</option><option value="nopass" ${S.sec === 'nopass' ? 'selected' : ''}>${tL('nessuna', 'none')}</option></select></label>
+       <label class="chk" style="margin-top:22px"><input type="checkbox" data-k="hidden" ${S.hidden ? 'checked' : ''}> ${tL('rete nascosta', 'hidden network')}</label></div>
+       <p class="small">${tL('Inquadrandolo, iPhone e Android propongono di collegarsi alla rete senza digitare la password.', 'When scanned, iPhone and Android offer to join the network without typing the password.')}</p>`}
+  <label class="f"><span>${tL('Correzione d’errore', 'Error correction')}</span><select data-s="ecc">${[['L', tL('L · 7% (moduli più grandi)', 'L · 7% (bigger modules)')], ['M', 'M · 15%'], ['Q', 'Q · 25%'], ['H', tL('H · 30% (regge graffi e sporco)', 'H · 30% (survives scratches and dirt)')]].map(([v, l]) => `<option value="${v}" ${S.ecc === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+
+  <h2>${tL('Colori', 'Colours')}</h2>
+  ${colorRow('fg', 'fgInv', tL('QR e testo', 'QR and text'))}
+  ${colorRow('bg', 'bgInv', tL('Sfondo e corpo', 'Background and body'))}
+  <button type="button" class="btn" id="swapCol" style="padding:5px 10px">⇅ ${tL('scambia', 'swap')}</button>
+
+  <h2>${tL('Testo sotto il QR', 'Text under the QR')}</h2>
+  <label class="chk"><input type="checkbox" data-k="under" ${S.under ? 'checked' : ''}> ${tL('aggiungi un testo', 'add a text')}</label>
+  ${S.under ? `<label class="f"><span>${tL('Testo', 'Text')}</span><input data-t="label" value="${esc(S.label)}" maxlength="40"></label>
+    <label class="f"><span>${tL('Carattere', 'Typeface')}</span><select data-s="font">${FONTS.map(([id, nm]) => `<option value="${id}" ${S.font === id ? 'selected' : ''}>${nm}</option>`).join('')}</select></label>
+    ${rng('labelH', tL('Altezza testo', 'Text height'), 3, 20, 0.5, ' mm')}` : ''}
+
+  <h2>${tL('Forma', 'Shape')}</h2>
+  ${cards('shape', [['square', tL('Piastrina', 'Tile'), tL('quadrata, angoli arrotondati', 'square, rounded corners')], ['keychain', tL('Portachiavi', 'Keychain'), tL('con il foro per l’anello', 'with a hole for the ring')]])}
+  <div style="height:8px"></div>
+  ${cards('finish', [['raised', tL('In rilievo', 'Raised'), tL('QR sopra lo sfondo: 1 cambio, anche a mano', 'QR on top: 1 change, also by hand')], ['flush', tL('A filo', 'Flush'), tL('QR e sfondo sullo stesso piano, stampato a faccia in giù: liscio, serve l’AMS', 'QR and background level, printed face down: smooth, needs an AMS')]])}
+  <h2>${tL('Supporto da tavolo', 'Desk stand')}</h2>
+  ${cards('stand', [['none', tL('Nessuno', 'None'), ''], ['cube', tL('Cubo', 'Cube'), tL('faccia dritta', 'upright face')], ['w45', tL('Cuneo 45°', 'Wedge 45°'), tL('cubo tagliato a 45°', 'cube cut at 45°')], ['w30', tL('Cuneo 30°', 'Wedge 30°'), tL('più basso, si legge dall’alto', 'lower, read from above')]], 'c3')}
+  ${S.stand !== 'none' ? `<p class="small">${tL('Il supporto è un pezzo a parte, nel colore dello sfondo: la piastrina si appoggia sulla faccia, si ferma contro il dentino in basso e si fissa con un biadesivo. Così il QR resta stampato in piano, nitido, a due colori.', 'The stand is a separate piece, in the background colour: the tile rests on the face, stops against the lip at the bottom and is fixed with double-sided tape. This way the QR is printed flat, sharp, in two colours.')}</p>` : ''}
+
+  <h2>${tL('Dimensioni', 'Size')}</h2>
+  ${rng('size', tL('Lato del QR', 'QR side'), 15, 150, 1, ' mm')}
+  ${rng('quiet', tL('Margine (moduli)', 'Margin (modules)'), 1, 4, 1, '')}
+  ${rng('border', tL('Bordo', 'Border'), 0, 8, 0.5, ' mm')}
+  ${rng('radius', tL('Raggio angoli', 'Corner radius'), 0, 10, 0.5, ' mm')}
+  ${rng('thick', tL('Spessore', 'Thickness'), 1.6, 8, 0.2, ' mm')}
+  ${rng('relief', S.finish === 'flush' ? tL('Spessore colore', 'Colour depth') : tL('Rilievo', 'Relief'), 0.4, 2, 0.2, ' mm')}
+
+  <h2>NFC</h2>
+  <label class="chk"><input type="checkbox" data-k="nfc" ${S.nfc ? 'checked' : ''}> ${tL('tasca per un tag NFC rotondo da 25 mm', 'pocket for a round 25 mm NFC tag')}</label>
+  ${S.nfc ? `${rng('nfcD', tL('Diametro tasca', 'Pocket diameter'), 25, 27, 0.1, ' mm')}${rng('nfcDepth', tL('Profondità', 'Depth'), 0.4, 2, 0.2, ' mm')}
+    <p class="small">${tL('La stampa si ferma quando la tasca è finita: metti il tag e riprendi, gli strati sopra lo chiudono dentro. Per gli adesivi NTAG basta 0,4–0,6 mm, per i gettoni in PVC 1–1,2 mm.', 'The print pauses when the pocket is done: drop the tag in and resume, the layers above seal it inside. NTAG stickers need 0.4–0.6 mm, PVC coins 1–1.2 mm.')}</p>` : ''}
+
+  <h2>${tL('Stampa', 'Print')}</h2>
+  <div class="cards c3">${PRINTERS.map(([id, nm, bed]) => `<button type="button" class="card ${S.printer === id ? 'on' : ''}" data-c="printer" data-v="${id}"><b>${nm}</b><span>${bed} mm</span></button>`).join('')}</div>
+  <div style="height:8px"></div>
+  ${cards('manual', [[false, tL('Automatico (AMS)', 'Automatic (AMS)'), tL('cambio di colore da solo', 'colour change by itself')], [true, tL('A mano (pausa)', 'By hand (pause)'), tL('si ferma, cambi tu la bobina', 'it pauses, you swap the spool')]])}
+  <div id="summary"></div>
+  <div id="checks"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn pri" id="dl" type="button"></button><button class="btn" id="dlPng" type="button">⬇ PNG</button></div>`;
+  bind(); compute();
+}
+function bind() {
+  $$('[data-kind]').forEach(b => b.onclick = () => { S.kind = b.dataset.kind; persist(); render(); });
+  $$('[data-t]').forEach(i => i.oninput = () => { S[i.dataset.t] = i.value; persist(); compute(); });
+  $$('[data-s]').forEach(i => i.onchange = () => { S[i.dataset.s] = i.value; persist(); compute(); });
+  $$('[data-k]').forEach(i => i.onchange = () => { S[i.dataset.k] = i.checked; persist(); render(); });
+  $$('[data-c]').forEach(b => b.onclick = () => { const k = b.dataset.c; let v = b.dataset.v; if (v === 'true' || v === 'false') v = v === 'true'; S[k] = v; persist(); render(); });
+  $$('[data-r]').forEach(i => i.oninput = () => { const k = i.dataset.r; S[k] = +i.value; const st = +i.step; document.querySelector(`[data-o="${k}"]`).textContent = nf(S[k], st < 1 ? 1 : 0) + (/size|border|radius|thick|relief|labelH|nfc/.test(k) ? ' mm' : ''); persist(); compute(); });
+  $$('[data-col]').forEach(i => i.oninput = () => { const k = i.dataset.col; S[k] = i.value; S[k + 'Inv'] = null; persist(); compute(); });
+  $$('[data-inv]').forEach(s => s.onchange = () => { const k = s.dataset.inv; if (s.value === '') S[k + 'Inv'] = null; else { S[k + 'Inv'] = +s.value; S[k] = INV[+s.value].hex; } persist(); render(); });
+  $('#swapCol').onclick = () => { [S.fg, S.bg] = [S.bg, S.fg]; [S.fgInv, S.bgInv] = [S.bgInv, S.fgInv]; persist(); render(); };
+  $('#dl').onclick = exportFiles;
+  $('#dlPng').onclick = exportPng;
+}
+
+// ------------------------------------------------------------------ calcolo
+const content = () => S.kind === 'wifi' ? Q.wifiString(S.ssid, S.pass, S.sec, S.hidden) : (S.text || ' ');
+let R = null, tmr = 0;
+function compute() { clearTimeout(tmr); tmr = setTimeout(run, 50); }
+// testo → maschera raster → ExPolygons (mm)
+function textShapes() {
+  if (!S.under || !S.label.trim()) return null;
+  const res = 0.04, px = S.labelH / res, c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true });
+  const font = `${px * 1.35}px "${S.font}", "Arial Black", Impact, sans-serif`;
+  g.font = font; const m = g.measureText(S.label);
+  const w = Math.ceil(m.actualBoundingBoxLeft + m.actualBoundingBoxRight) + 8, h = Math.ceil(m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) + 8;
+  c.width = w; c.height = h; g.font = font; g.fillStyle = '#000'; g.fillText(S.label, m.actualBoundingBoxLeft + 4, m.actualBoundingBoxAscent + 4);
+  const d = g.getImageData(0, 0, w, h).data, mask = new Uint8Array(w * h);
+  for (let i = 0; i < w * h; i++) mask[i] = d[i * 4 + 3] >= 128 ? 1 : 0;
+  let exps = Q.rasterShapes(mask, w, h, res);
+  // non più largo del QR
+  const b = Q.bounds(exps), maxW = S.size + 2 * S.quiet * (S.size / R0n()) - 2;
+  const k = Math.min(1, maxW / Math.max(1e-6, b.x1 - b.x0));
+  if (k < 1) exps = exps.map(e => ({ outer: e.outer.map(([x, y]) => [x * k, y * k]), holes: e.holes.map(hh => hh.map(([x, y]) => [x * k, y * k])) }));
+  const bb = Q.bounds(exps);
+  return { exps: Q.translate(exps, -(bb.x0 + bb.x1) / 2, -(bb.y0 + bb.y1) / 2), h: bb.y1 - bb.y0 };
+}
+let _n = 25; const R0n = () => _n;
+async function run() {
+  try {
+    await document.fonts.load(`40px "${S.font}"`).catch(() => {});
+    const M = Q.qrMatrix(content(), S.ecc); _n = M.n;
+    const text = textShapes();
+    const tile = Q.buildTile({ Q: M, size: S.size, quiet: S.quiet, border: S.border, radius: S.radius, thick: S.thick, relief: S.relief, finish: S.finish, keychain: S.shape === 'keychain', text, textGap: 2, nfc: S.nfc ? { d: S.nfcD, depth: S.nfcDepth } : null });
+    const stand = S.stand === 'none' ? null : Q.buildStand(tile, S.stand === 'cube' ? 90 : S.stand === 'w45' ? 45 : 30);
+    R = { M, tile, stand };
+    draw(); summary(); scanCheck();
+  } catch (e) { console.error(e); toast(tL('Errore: ', 'Error: ') + esc(e.message || e)); }
+}
+
+// ------------------------------------------------------------------ anteprima
+const cv = $('#pv'), ctx = cv.getContext('2d');
+new ResizeObserver(() => draw()).observe($('#view'));
+function pathEx(g, exps, X, Y) { g.beginPath(); for (const e of exps) for (const r of [e.outer, ...e.holes]) { r.forEach(([x, y], i) => i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y))); g.closePath(); } }
+function drawTile(g, cx, cy, sc, flat) {
+  const t = R.tile, X = (x) => cx + x * sc, Y = (y) => cy - y * sc;
+  if (!flat) { g.save(); g.translate(Math.max(2, t.total * sc * 0.5), Math.max(2, t.total * sc * 0.5)); g.fillStyle = 'rgba(0,0,0,.18)'; pathEx(g, t.outline, X, Y); g.fill('evenodd'); g.restore(); }
+  g.fillStyle = S.bg; pathEx(g, t.outline, X, Y); g.fill('evenodd');
+  g.fillStyle = S.fg; pathEx(g, t.fg, X, Y); g.fill('evenodd');
+  if (!flat && S.nfc && t.pocket) { g.setLineDash([4, 4]); g.strokeStyle = 'rgba(31,111,92,.6)'; g.lineWidth = 1.2; g.beginPath(); g.arc(cx, cy, S.nfcD / 2 * sc, 0, Math.PI * 2); g.stroke(); g.setLineDash([]); }
+}
+function draw() {
+  const r = $('#view').getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, r.width, r.height);
+  if (!R) return;
+  const t = R.tile, b = t.bounds, st = R.stand;
+  const spanW = (b.x1 - b.x0) + (st ? st.D + 40 : 0), spanH = Math.max(b.y1 - b.y0, st ? st.H : 0);
+  const sc = Math.min((r.width - 100) / spanW, (r.height - 110) / spanH, 9);
+  const cx = r.width / 2 - (st ? (st.D + 40) * sc / 2 : 0) - (b.x0 + b.x1) / 2 * sc, cy = (r.height - 40) / 2 + (b.y0 + b.y1) / 2 * sc;
+  drawTile(ctx, cx, cy, sc);
+  if (st) {
+    // supporto visto di lato con la piastrina appoggiata
+    const ox = cx + (b.x1) * sc + 40 * sc, oy = (r.height - 40) / 2 + st.H * sc / 2, a = S.stand === 'cube' ? 90 : S.stand === 'w45' ? 45 : 30;
+    const Y2 = (z) => oy - z * sc, X2 = (y) => ox + y * sc;
+    ctx.fillStyle = S.bg; ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = 1;
+    for (const p of st.parts) { const V = p.mesh.V, n = V.length / 6; ctx.beginPath(); for (let i = 0; i < n; i++) { const y = V[i * 3 + 1], z = V[i * 3 + 2]; i ? ctx.lineTo(X2(y), Y2(z)) : ctx.moveTo(X2(y), Y2(z)); } ctx.closePath(); ctx.fill(); ctx.stroke(); }
+    // punto d'appoggio: sopra il dentino, sulla faccia
+    const ar = a * Math.PI / 180, L = t.H, T = t.total, fh = S.finish === 'flush' ? t.h : t.h;
+    const y0 = a >= 89 ? 0 : 0.6 + 2.4 * Math.cos(ar), z0 = a >= 89 ? 4 : 4 + 0.6 * Math.tan(ar) + 2.4 * Math.sin(ar);
+    ctx.save(); ctx.translate(X2(y0), Y2(z0)); ctx.rotate(-ar);
+    ctx.fillStyle = S.bg; ctx.fillRect(0, -T * sc, L * sc, T * sc); ctx.strokeRect(0, -T * sc, L * sc, T * sc);
+    ctx.fillStyle = S.fg; ctx.fillRect(0, -T * sc, L * sc, Math.max(1.5, fh * sc)); ctx.restore();
+    ctx.fillStyle = '#6a7080'; ctx.font = '12px system-ui'; ctx.textAlign = 'center'; ctx.fillText(tL('di lato', 'side view'), ox + st.D * sc / 2, oy + 18);
+  }
+  const tot = t.total;
+  $('#hud').innerHTML = `<b>${nf(t.W, 0)} × ${nf(t.H, 0)} × ${nf(tot)} mm</b> · ${R.M.n}×${R.M.n} ${tL('moduli', 'modules')} · ${tL('modulo', 'module')} ${nf(t.module, 2)} mm${st ? ` · ${tL('supporto', 'stand')} ${nf(st.W, 0)} × ${nf(st.D, 0)} × ${nf(st.H, 0)} mm` : ''}`;
+}
+
+// ------------------------------------------------------------------ verifica di lettura (ZXing, se disponibile)
+let scanT = 0;
+function scanCheck() {
+  const el = $('#scan');
+  if (!window.ZXingBrowser) { el.hidden = true; R.scan = null; return; }
+  clearTimeout(scanT); scanT = setTimeout(() => {
+    const t = R.tile, b = t.bounds, sc = 6, c = document.createElement('canvas');
+    c.width = Math.ceil((b.x1 - b.x0) * sc) + 40; c.height = Math.ceil((b.y1 - b.y0) * sc) + 40;
+    const g = c.getContext('2d'); g.fillStyle = '#9a968e'; g.fillRect(0, 0, c.width, c.height);
+    drawTile(g, 20 - b.x0 * sc, 20 + b.y1 * sc, sc, true);
+    let ok = false, txt = '';
+    try { const res = new ZXingBrowser.BrowserQRCodeReader().decodeFromCanvas(c); txt = res.getText(); ok = txt === content(); } catch (e) { ok = false; }
+    R.scan = ok;
+    el.hidden = false; el.className = 'scan ' + (ok ? 'ok' : 'bad');
+    el.textContent = ok ? tL('✓ si legge', '✓ scans') : tL('✕ non si legge', '✕ does not scan');
+    summary();
+  }, 250);
+}
+
+// ------------------------------------------------------------------ riepilogo, controlli, file
+function filaments() { return S.fg.toLowerCase() === S.bg.toLowerCase() ? [S.bg] : [S.bg, S.fg]; }
+const colName = (k) => S[k + 'Inv'] != null && INV && INV[S[k + 'Inv']] ? INV[S[k + 'Inv']].name : S[k].toUpperCase();
+function lum(h) { const [r, g, b] = ST.hexToRgb(h).map(v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; }
+function summary() {
+  if (!R) return;
+  const t = R.tile, out = [], add = (lv, s) => out.push([lv, s]);
+  const lf = lum(S.fg), lb = lum(S.bg), contrast = (Math.max(lf, lb) + 0.05) / (Math.min(lf, lb) + 0.05);
+  if (R.scan === true) add('ok', tL('Il QR si legge (verificato su questa anteprima).', 'The QR scans (checked on this preview).'));
+  else if (R.scan === false) add('err', tL('Il QR non si legge in anteprima: aumenta il lato o il margine, o abbassa la correzione d’errore.', 'The QR does not scan in the preview: increase the side or margin, or lower error correction.'));
+  if (contrast < 3) add('err', tL('Poco contrasto fra QR e sfondo: il telefono non lo legge.', 'Too little contrast between QR and background: phones will not read it.'));
+  else if (lf > lb) add('warn', tL('QR chiaro su sfondo scuro: molti lettori lo leggono, alcuni no. Il classico scuro su chiaro è più sicuro.', 'Light QR on dark background: many readers handle it, some do not. Dark on light is safer.'));
+  if (t.module < 0.8) add('err', tL(`Moduli di ${nf(t.module, 2)} mm: troppo piccoli per un ugello da 0,4. Aumenta il lato o accorcia il testo del QR.`, `${nf(t.module, 2)} mm modules: too small for a 0.4 nozzle. Increase the side or shorten the QR content.`));
+  else if (t.module < 1.2) add('warn', tL(`Moduli di ${nf(t.module, 2)} mm: si stampano, ma sopra 1,2 mm vengono più nitidi.`, `${nf(t.module, 2)} mm modules: printable, but above 1.2 mm they come out sharper.`));
+  else add('ok', tL(`Moduli di ${nf(t.module, 2)} mm: ben stampabili.`, `${nf(t.module, 2)} mm modules: easy to print.`));
+  if (S.nfc) { const inner = Math.min(t.W, t.H) - 3; if (S.nfcD > inner) add('err', tL('Il tag NFC non ci sta: aumenta il lato del QR.', 'The NFC tag does not fit: increase the QR side.')); else add('ok', tL(`Tasca NFC Ø ${nf(S.nfcD)} mm da ${nf(t.pocket.z0)} a ${nf(t.pocket.z1)} mm, pausa a ${nf(t.pause)} mm.`, `NFC pocket Ø ${nf(S.nfcD)} mm from ${nf(t.pocket.z0)} to ${nf(t.pocket.z1)} mm, pause at ${nf(t.pause)} mm.`)); }
+  if (S.finish === 'flush' && S.manual) add('warn', tL('«A filo» ha due colori negli stessi strati: a mano servirebbe un cambio per strato. Usa l’AMS o scegli «In rilievo».', '“Flush” has two colours in the same layers: by hand it would need a change every layer. Use an AMS or pick “Raised”.'));
+  const bed = bedOf() - 16; if (t.W > bed || t.H > bed || (R.stand && (R.stand.W > bed || R.stand.D > bed))) add('err', tL('Non sta sul piatto.', 'It does not fit the bed.'));
+  $('#checks').innerHTML = `<h2>${tL('Controlli', 'Checks')}</h2><ul class="chk-list">${out.map(([lv, s]) => `<li><b class="k-${lv}">${lv === 'ok' ? '✓' : lv === 'warn' ? '!' : '✕'}</b><span>${s}</span></li>`).join('')}</ul>`;
+  const fil = filaments(), g = grams();
+  const steps = [];
+  if (S.finish === 'raised' && fil.length > 1) steps.push(`${tL('a', 'at')} ${nf(t.changeZ)} mm → <span class="sw" style="background:${S.fg}"></span>${esc(colName('fg'))}${S.manual ? tL(' (pausa)', ' (pause)') : ''}`);
+  if (S.nfc) steps.push(`${tL('a', 'at')} ${nf(t.pause)} mm → ${tL('pausa: inserisci il tag NFC', 'pause: insert the NFC tag')}`);
+  $('#summary').innerHTML = `<h2>${tL('Riepilogo', 'Summary')}</h2><table class="tb">
+    <tr><td>${tL('Filamenti', 'Filaments')}</td><td>${fil.map((h, i) => `<span class="sw" style="background:${h}"></span>${i + 1}: ${esc(i === 0 ? colName('bg') : colName('fg'))} · ≈${nf(g[i] || 0)} g`).join('<br>')}</td></tr>
+    <tr><td>${tL('Durante la stampa', 'During the print')}</td><td>${steps.length ? steps.join('<br>') : (S.finish === 'flush' ? tL('l’AMS cambia colore nei primi strati', 'the AMS swaps colour in the first layers') : tL('niente', 'nothing'))}</td></tr>
+    <tr><td>${tL('File', 'Files')}</td><td>${R.stand ? tL('ZIP: piastrina + supporto (due 3MF)', 'ZIP: tile + stand (two 3MF)') : tL('un 3MF', 'one 3MF')}</td></tr></table>`;
+  const blocked = out.some(o => o[0] === 'err');
+  $('#dl').disabled = blocked; $('#dl').textContent = '⬇ ' + (R.stand ? tL('ZIP con i 3MF', 'ZIP with 3MF files') : tL('File 3MF', '3MF file'));
+}
+function grams() {
+  const t = R.tile, d = 1.24 / 1000, g = [0, 0];
+  for (const p of t.parts) { const v = Q.exArea(p.exps) * (p.z1 - p.z0) * (p.role === 'bg' && p.name === 'body' ? 0.55 : 1) * d; g[p.role === 'fg' && filaments().length > 1 ? 1 : 0] += v; }
+  if (R.stand) for (const p of R.stand.parts) { const V = p.mesh.V; let mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9]; for (let i = 0; i < V.length; i += 3) for (let k = 0; k < 3; k++) { mn[k] = Math.min(mn[k], V[i + k]); mx[k] = Math.max(mx[k], V[i + k]); } g[0] += (mx[0] - mn[0]) * (mx[1] - mn[1]) * (mx[2] - mn[2]) * 0.5 * 0.25 * d; }
+  return g;
+}
+function thumb(drawFn) { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); drawFn(g); const b = atob(c.toDataURL('image/png').split(',')[1]), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+function exportFiles() {
+  try {
+    const t = R.tile, fil = filaments(), two = fil.length > 1, base = window.QR_BASES[S.printer], bed = bedOf(), files = {};
+    const name = (S.kind === 'wifi' ? 'WiFi-' + S.ssid : content().replace(/^https?:\/\//, '')).replace(/[^\w\-.]+/g, '_').slice(0, 32) || 'qr';
+    const parts = t.parts.map(p => ({ name: p.name, mesh: Q.slab(p.exps, p.z0, p.z1), extruder: S.finish === 'flush' && p.role === 'fg' && two ? 2 : 1 }));
+    const layers = [];
+    if (S.finish === 'raised' && two) layers.push(S.manual ? { z: t.changeZ, type: 'pause', msg: tL('Cambia filamento: ', 'Change filament: ') + colName('fg') } : { z: t.changeZ, type: 'change', extruder: 2 });
+    if (S.nfc) layers.push({ z: t.pause, type: 'pause', msg: tL('Inserisci il tag NFC', 'Insert the NFC tag') });
+    const b = t.bounds, sc = 230 / Math.max(b.x1 - b.x0, b.y1 - b.y0);
+    const th = thumb(g => drawTile(g, 128 - (b.x0 + b.x1) / 2 * sc, 128 + (b.y0 + b.y1) / 2 * sc, sc, true));
+    const colors = S.manual && S.finish === 'raised' ? [fil[0]] : fil;
+    files['QR-' + name + '.3mf'] = Q.build3MF({ name: 'QR ' + name, colors, objects: [{ name: 'QR', x: bed / 2, y: bed / 2, parts }], layers, thumbnail: th }, base, {}).data;
+    if (R.stand) {
+      const st = R.stand;
+      files['QR-' + name + '-' + tL('supporto', 'stand') + '.3mf'] = Q.build3MF({ name: tL('Supporto QR', 'QR stand'), colors: [fil[0]], objects: [{ name: tL('supporto', 'stand'), x: bed / 2, y: bed / 2 - st.D / 2, parts: st.parts.map(p => ({ name: p.name, mesh: p.mesh, extruder: 1 })) }], layers: [] }, base, {}).data;
+    }
+    const keys = Object.keys(files);
+    if (keys.length === 1) save(new Blob([files[keys[0]]], { type: 'model/3mf' }), keys[0]);
+    else save(new Blob([fflate.zipSync(files, { level: 0 })], { type: 'application/zip' }), 'QR-' + name + '.zip');
+    toast(tL('File pronto ✓', 'File ready ✓'));
+  } catch (e) { console.error(e); toast(tL('Errore: ', 'Error: ') + esc(e.message)); }
+}
+function exportPng() {
+  const t = R.tile, b = t.bounds, sc = 12, c = document.createElement('canvas'); c.width = Math.ceil((b.x1 - b.x0) * sc); c.height = Math.ceil((b.y1 - b.y0) * sc);
+  drawTile(c.getContext('2d'), -b.x0 * sc, b.y1 * sc, sc, true);
+  c.toBlob(bl => save(bl, 'QR.png'));
+}
+function save(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+
+render();
+loadInventory();
+})();
+</script>
+</body>
+</html>

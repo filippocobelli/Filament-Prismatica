@@ -187,7 +187,7 @@ table.tb td{border-top:1px solid var(--line);padding:5px 4px;vertical-align:midd
 <script>
 (function () {
 'use strict';
-const VERSION = 'v0.1'; // v0.1: prima versione — scritta con un'illustrazione dentro ogni lettera (o una sola per tutta la scritta), colori per altezza, lettere unite o separate, 3MF con cambi di filamento per strato (AMS o pause)
+const VERSION = 'v0.1.1'; // v0.1.1: niente più spigoli che si toccano solo in diagonale (pulizia ripetuta finché serve, mesh sempre chiuse) · v0.1: prima versione — scritta con un'illustrazione dentro ogni lettera (o una sola per tutta la scritta), colori per altezza, lettere unite o separate, 3MF con cambi di filamento per strato (AMS o pause)
 const ST = window.STRATI;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Filament-Prismatica · Tratto · Strati · lab.cobelli.uk</title>
-<meta name="description" content="FilamentBox, a filament inventory for 3D printing, and Prismatica, a generator of 3D triangle wall art from any picture, and Tratto, a pen plotter and cutter for Bambu Lab X1C, P1S, P1P, A1 and A1 mini with the UMTS kit, and Strati, colour relief lettering with an illustration inside every letter. Works in the browser with no server, or on your home server with Home Assistant.">
+<title>Filament-Prismatica · Tratto · Strati · QR · lab.cobelli.uk</title>
+<meta name="description" content="FilamentBox, a filament inventory for 3D printing, and Prismatica, a generator of 3D triangle wall art from any picture, and Tratto, a pen plotter and cutter for Bambu Lab X1C, P1S, P1P, A1 and A1 mini with the UMTS kit, Strati, colour relief lettering with an illustration inside every letter, and QR, tiles, keychains and desk stands with a QR code. Works in the browser with no server, or on your home server with Home Assistant.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="it" href="https://lab.cobelli.uk/Filament-Prismatica/it/">
 <link rel="alternate" hreflang="en" href="https://lab.cobelli.uk/Filament-Prismatica/">
@@ -90,14 +90,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px}
 <main class="wrap">
   <section class="hero">
     <p class="prompt mono"><b>~/lab/filament-prismatica</b> $ ./open</p>
-    <h1>Filament-Prismatica · Tratto · Strati</h1>
-    <span class="status mono" data-repo="filippocobelli/Filament-Prismatica" data-extra="Prismatica 1.13 · Tratto 0.9 · Strati 0.1">v2.2.0 · Prismatica 1.13 · Tratto 0.9 · Strati 0.1 · live</span>
+    <h1>Filament-Prismatica · Tratto · Strati · QR</h1>
+    <span class="status mono" data-repo="filippocobelli/Filament-Prismatica" data-extra="Prismatica 1.13 · Tratto 0.9 · Strati 0.1.1 · QR 0.1">v2.3.0 · Prismatica 1.13 · Tratto 0.9 · Strati 0.1.1 · QR 0.1 · live</span>
     <p class="lead">A filament inventory for 3D printing, plus a tool that turns any picture into 3D triangle wall art, printed one colour per plate with the filaments you actually own, one that turns the printer into a pen plotter and cutter, and one for colour relief lettering.</p>
     <div class="cta">
       <a class="btn primary" href="app/">Open FilamentBox</a>
       <a class="btn" href="app/prismatica/index.html">Open Prismatica</a>
       <a class="btn" href="app/tratto/index.html?lang=en">Open Tratto</a>
       <a class="btn" href="app/strati/index.html?lang=en">Open Strati</a>
+      <a class="btn" href="app/qr/index.html?lang=en">Open QR</a>
       <a class="btn" href="https://github.com/filippocobelli/Filament-Prismatica/archive/refs/heads/main.zip">Download (zip)</a>
       <a class="btn" href="https://ko-fi.com/filippocobelli">☕ Support on Ko-fi</a>
       <a class="btn" href="https://github.com/filippocobelli/Filament-Prismatica">Source</a>
@@ -160,6 +161,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px}
         </ul>
         <ul class="tags mono"><li>relief</li><li>multicolour</li><li>3MF</li><li>AMS</li></ul>
       </div>
+      <div class="card" style="grid-column:1/-1">
+        <h3>QR</h3>
+        <p>Printable tiles with a QR code: keychains, desk signs, guest Wi‑Fi. Two colours, a text underneath and, if you like, an NFC tag sealed inside.</p>
+        <ul>
+          <li>Link, any text or a Wi‑Fi network (phones join without typing the password)</li>
+          <li>Tile or keychain; QR raised (one colour change, also by hand) or flush, printed face down</li>
+          <li>Desk stands: cube with an upright face, or wedge cut at 45° or 30°</li>
+          <li>Pocket for a 25 mm NFC tag with a pause to drop it in</li>
+          <li>Scan check on the preview, module size, contrast and bed checks</li>
+        </ul>
+        <ul class="tags mono"><li>QR code</li><li>NFC</li><li>keychain</li><li>3MF</li></ul>
+      </div>
     </div>
   </section>
 
@@ -179,6 +192,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px}
           <tr><td>Prismatica</td><td class="y">yes</td><td class="n">no</td><td class="y">yes, live with your stock</td></tr>
           <tr><td>Tratto: pen plotter and cutter with the UMTS kit (X1C, P1S, P1P, A1)</td><td class="y">yes</td><td class="n">no</td><td class="y">yes</td></tr>
           <tr><td>Strati: colour relief lettering</td><td class="y">yes</td><td class="n">no</td><td class="y">yes, with your spools</td></tr>
+          <tr><td>QR: tiles, keychains, NFC</td><td class="y">yes</td><td class="n">no</td><td class="y">yes, with your spools</td></tr>
         </tbody>
       </table>
     </div>

@@ -1,5 +1,20 @@
 # Storico delle versioni
 
+## FilamentBox 2.3.0 · QR 0.1 · Strati 0.1.1
+
+Nuova voce **QR**: piastrine e portachiavi con un QR code, da stampare in due colori.
+
+- Contenuto: link o testo qualsiasi, oppure una rete Wi‑Fi (il telefono si collega senza digitare la password). Correzione d'errore da L a H.
+- Colore del QR e dello sfondo liberi o presi dalle bobine di FilamentBox (flessibili esclusi); testo facoltativo sotto il QR con i caratteri di Strati.
+- **Piastrina** o **portachiavi** con occhiello; QR **in rilievo** (un cambio, anche a mano) oppure **a filo**, stampato a faccia in giù (liscio, serve l'AMS).
+- **Supporti da tavolo**: cubo con faccia dritta o cuneo tagliato a 45° o 30°, come pezzo a parte con un dentino su cui appoggiare la piastrina.
+- **Tasca NFC** per tag da 25 mm chiusa dentro la piastrina, con pausa alla quota giusta per inserire il tag.
+- Verifica di lettura con un lettore QR vero sull'anteprima, controllo della dimensione dei moduli, del contrasto e del piatto; grammi stimati.
+- 3MF per Bambu Studio e Orca (X1C, P1S, P1P, A1, A1 mini) con cambio colore e pause già impostati; ZIP con il supporto; PNG del QR.
+- Inclusa nelle edizioni Lite e Full, interfaccia in italiano e inglese.
+
+Strati 0.1.1: la pulizia dei pixel che si toccano solo in diagonale si ripete finché serve, così le mesh restano sempre chiuse.
+
 ## FilamentBox 2.2.0 · Strati 0.1
 
 Nuova voce **Strati**: lettere a colori in rilievo con un'illustrazione dentro ogni lettera, come le scritte multicolore che girano sui social.

@@ -58,6 +58,10 @@ Si apre dal pulsante **Tratto** in basso: plotter a penna e da taglio con il kit
 
 Si apre dal pulsante **Strati** in basso: lettere a colori in rilievo con un'illustrazione dentro ogni lettera, anche offline. Se hai bobine nella Lite puoi sceglierle per ogni colore. Guida: [strati.md](strati.md).
 
+## QR nella Lite
+
+Si apre dal pulsante **QR** in basso: piastrine, portachiavi e targhette da tavolo con un QR code (link o Wi‑Fi), testo sotto e tasca per un tag NFC da 25 mm, anche offline. Guida: [qr.md](qr.md).
+
 ## Scansione etichette con Claude
 
 Settings → **Claude AI** → incolla la chiave → Salva → Test. La chiave resta solo in quel browser. Dettagli e consigli di sicurezza: [claude-api.md](claude-api.md).
