@@ -42,7 +42,7 @@ Per questo, fai ogni tanto un backup: **Settings → Backup dei dati → Esporta
 
 ## Cosa c'è e cosa no
 
-C'è tutto l'inventario: libreria, scaffali, sigillata/aperta, consumi registrati a mano, statistiche, import da fattura Bambu Lab, scanner barcode, scansione etichette con Claude, file tag OpenTag3D da scrivere con il telefono e Prismatica.
+C'è tutto l'inventario: libreria, scaffali, sigillata/aperta, consumi registrati a mano, statistiche, archivio delle bobine finite, import da fattura Bambu Lab, scanner barcode, scansione etichette con Claude, file tag OpenTag3D da scrivere con il telefono e Prismatica.
 
 Non ci sono Home Assistant, consumi automatici e lettore NFC fisico: servono un server sempre acceso, quindi sono nelle edizioni Smart e Full. La vista **AMS** resta, ma gli slot li assegni a mano. Servono a Prismatica per dirti quali filamenti sono già caricati quando usi il color mixing.
 

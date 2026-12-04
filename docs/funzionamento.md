@@ -35,6 +35,12 @@ Ogni posizione (box, scaffale, cassetto) è disegnata come uno scaffale con le b
 
 Peso totale disponibile, bobine da riordinare, ripartizione per materiale e ultime stampe, con la possibilità di assegnare a una bobina i consumi rimasti senza slot.
 
+## Bobine finite
+
+Quando una bobina è finita, aprila e tocca **Bobina finita** in fondo alla scheda. Sparisce da Home, AMS, Scaffali e dagli strumenti (Prismatica, Tratto, Strati, QR) e passa nell'archivio. Se il sistema la dava ancora per piena in parte (consumi non arrivati da Home Assistant, stampe non registrate), quei grammi vengono salvati come **non registrati**.
+
+In **Statistics → Finite** trovi quante bobine hai finito, i kg consumati, quanto dura in media una bobina, la percentuale di consumo registrato, la spesa e i grafici per mese, materiale, colore e marca. Dall'archivio puoi **ripristinare** una bobina segnata per sbaglio o eliminarla. L'archivio è nel backup.
+
 ## Tag NFC
 
 - **File OpenTag3D** (tutte le edizioni): dal dettaglio bobina scarichi un file `.bin` nel formato aperto OpenTag3D e lo scrivi su un tag NTAG215 con il telefono (es. NFC Tools Pro → Write Dump).

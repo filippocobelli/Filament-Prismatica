@@ -13,11 +13,11 @@
   let bc = null; try { bc = new BroadcastChannel(CHANNEL); } catch (e) {}
 
   // ── dati ──────────────────────────────────────────────
-  function empty() { return { spools: [], printLogs: [], locations: [], importedInvoices: [] }; }
+  function empty() { return { spools: [], printLogs: [], locations: [], importedInvoices: [], finished: [] }; }
   function readDB() {
     try {
       const d = JSON.parse(localStorage.getItem(DB_KEY));
-      if (d && Array.isArray(d.spools)) { d.printLogs = d.printLogs || []; d.locations = d.locations || []; d.importedInvoices = d.importedInvoices || []; return d; }
+      if (d && Array.isArray(d.spools)) { d.printLogs = d.printLogs || []; d.locations = d.locations || []; d.importedInvoices = d.importedInvoices || []; d.finished = d.finished || []; return d; }
     } catch (e) {}
     return empty();
   }
@@ -174,6 +174,25 @@ Campi non visibili: null. Solo JSON.`;
     return [200, { totalSpools: sp.length, totalWeight: sp.reduce((a, s) => a + s.remainingWeight, 0), mostUsed: (Object.entries(mat).sort((a, b) => b[1] - a[1])[0] || ['-'])[0],
       toReorder: sp.filter(s => s.status === 'low' || s.status === 'empty').length, runningLow: sp.filter(s => s.status === 'low').length }];
   });
+  // bobine finite (v2.4.0, come il server)
+  on('POST', '/api/spools/:id/finish', ([id], q, b) => {
+    const db = readDB(), spool = db.spools.find(x => x.id === id); if (!spool) return [404, { error: 'Not found' }];
+    const logs = db.printLogs.filter(l => l.spoolId === id), now = new Date();
+    const firstUse = logs.length ? logs.reduce((a, l) => (l.date < a ? l.date : a), logs[0].date) : null;
+    const start = new Date(firstUse || spool.purchaseDate || spool.createdAt || now), leftover = Math.max(0, Math.round(spool.remainingWeight || 0));
+    const rec = { ...spool, status: 'finished', amsSlot: null, printerSlot: null, finishedAt: now.toISOString(), leftoverWeight: leftover,
+      trackedWeight: Math.max(0, Math.round((spool.totalWeight || 0) - leftover)), printCount: logs.length, firstUse,
+      daysInUse: Math.max(0, Math.round((now - start) / 86400000)), finishNote: (b && b.note) || '' };
+    db.finished.push(rec); db.spools = db.spools.filter(x => x.id !== id); writeDB(db); return [200, rec];
+  });
+  on('GET', '/api/finished', () => [200, [...readDB().finished].reverse()]);
+  on('POST', '/api/finished/:id/restore', ([id]) => {
+    const db = readDB(), i = db.finished.findIndex(x => x.id === id); if (i < 0) return [404, { error: 'Not found' }];
+    const rec = db.finished.splice(i, 1)[0], spool = { ...rec, remainingWeight: rec.leftoverWeight || 0 };
+    ['finishedAt', 'leftoverWeight', 'trackedWeight', 'printCount', 'firstUse', 'daysInUse', 'finishNote'].forEach(k => delete spool[k]);
+    updateSpoolStatus(spool); db.spools.push(spool); writeDB(db); return [200, spool];
+  });
+  on('DELETE', '/api/finished/:id', ([id]) => { const db = readDB(), n = db.finished.length; db.finished = db.finished.filter(x => x.id !== id); if (db.finished.length === n) return [404, { error: 'Not found' }]; writeDB(db); return [200, { ok: true }]; });
   on('GET', '/api/logs', () => [200, readDB().printLogs.slice(-50).reverse()]);
   on('POST', '/api/print-logs/:id/assign', ([id], q, b) => {
     const db = readDB(), log = db.printLogs.find(l => l.id === id); if (!log) return [404, { error: 'Log non trovato' }];
@@ -211,7 +230,7 @@ Campi non visibili: null. Solo JSON.`;
   on('GET', '/api/backup', () => { const db = readDB(); return [200, { app: 'FilamentBox', edition: 'lite', version: (window.FB_EDITION || {}).version, exportedAt: new Date().toISOString(), ...db }]; });
   on('POST', '/api/restore', (p, q, b) => {
     if (!b || !Array.isArray(b.spools)) return [400, { error: 'File di backup non valido' }];
-    writeDB({ spools: b.spools, locations: b.locations || [], printLogs: b.printLogs || [], importedInvoices: b.importedInvoices || [] }); return [200, { ok: true, spools: b.spools.length }];
+    writeDB({ spools: b.spools, locations: b.locations || [], printLogs: b.printLogs || [], importedInvoices: b.importedInvoices || [], finished: b.finished || [] }); return [200, { ok: true, spools: b.spools.length }];
   });
   on('GET', '/api/reader-status', () => [200, { connected: false, message: NOT_IN_LITE }]);
 

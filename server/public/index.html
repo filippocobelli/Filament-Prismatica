@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FilamentBox frontend v2.3.1 — v2.3.1: barra in basso più corta, Prismatica, Tratto, Strati e QR raccolti nella voce «Crea» · v2.3.0: nuova voce «QR» (piastrine e portachiavi con QR code, testo sotto, supporti da tavolo 90°/45°/30°, tasca NFC 25 mm con pausa, QR 0.1) · v2.2.0: nuova voce «Strati» (lettere con un'illustrazione dentro, a colori per altezza, Strati 0.1) · v2.1.11: il badge mostra subito la versione vera (prima restava «v2.0.4» finché non si caricavano le impostazioni Claude) · v2.1.10: Tratto 0.9 · v2.1.9: Tratto 0.8.2, ricerca e curve · v2.1.8: Tratto 0.8.1, mappe più veloci · v2.1.7: Tratto 0.8, piantine · v2.1.6: Tratto 0.7, effetti e nuovi stili · v2.1.5: Tratto 0.6, nuovi generativi · v2.1.4: Tratto 0.5 a più colori · v2.1.3: Tratto 0.4 anche in inglese · v2.1.2: titolo sito con Tratto · v2.1.1: Tratto 0.3, tavole tecniche · v2.1.0: nuova voce «Tratto» (plotter e taglio con il kit UMTS, Tratto 0.2) · v2.0.10: solo versione (Prismatica 1.13) · v2.0.9: solo versione (Prismatica 1.12) · v2.0.8: solo versione (Prismatica 1.11) · v2.0.7: solo versione (Prismatica 1.10) · v2.0.6: solo versione (Prismatica 1.9) · v2.0.5: solo versione (Prismatica 1.8) · v2.0.4: sezione «Supporta il progetto» (Ko-fi) in Settings · v2.0.3: solo versione · v2.0.2: solo versione · v2.0.1: solo versione · v2.0.0: edizioni Lite/Smart/Full (window.FB_EDITION), Claude AI e backup in Settings, entità HA configurabili, percorsi relativi · v1.7.0: v1.7.0: import bobine da fattura PDF (Bambu Lab) · v1.6.1: Prismatica v1.5 · v1.6.0: link a Prismatica nella barra in basso · v1.5.1: solo versione (fix consumi lato server) · v1.5.0: vista Scaffali + stato sigillata/aperta -->
+<!-- FilamentBox frontend v2.4.0 — v2.4.0: tasto «Bobina finita» nella scheda, archivio delle finite e statistiche (mesi, materiali, colori, marche, consumi non registrati) · v2.3.1: barra in basso più corta, Prismatica, Tratto, Strati e QR raccolti nella voce «Crea» · v2.3.0: nuova voce «QR» (piastrine e portachiavi con QR code, testo sotto, supporti da tavolo 90°/45°/30°, tasca NFC 25 mm con pausa, QR 0.1) · v2.2.0: nuova voce «Strati» (lettere con un'illustrazione dentro, a colori per altezza, Strati 0.1) · v2.1.11: il badge mostra subito la versione vera (prima restava «v2.0.4» finché non si caricavano le impostazioni Claude) · v2.1.10: Tratto 0.9 · v2.1.9: Tratto 0.8.2, ricerca e curve · v2.1.8: Tratto 0.8.1, mappe più veloci · v2.1.7: Tratto 0.8, piantine · v2.1.6: Tratto 0.7, effetti e nuovi stili · v2.1.5: Tratto 0.6, nuovi generativi · v2.1.4: Tratto 0.5 a più colori · v2.1.3: Tratto 0.4 anche in inglese · v2.1.2: titolo sito con Tratto · v2.1.1: Tratto 0.3, tavole tecniche · v2.1.0: nuova voce «Tratto» (plotter e taglio con il kit UMTS, Tratto 0.2) · v2.0.10: solo versione (Prismatica 1.13) · v2.0.9: solo versione (Prismatica 1.12) · v2.0.8: solo versione (Prismatica 1.11) · v2.0.7: solo versione (Prismatica 1.10) · v2.0.6: solo versione (Prismatica 1.9) · v2.0.5: solo versione (Prismatica 1.8) · v2.0.4: sezione «Supporta il progetto» (Ko-fi) in Settings · v2.0.3: solo versione · v2.0.2: solo versione · v2.0.1: solo versione · v2.0.0: edizioni Lite/Smart/Full (window.FB_EDITION), Claude AI e backup in Settings, entità HA configurabili, percorsi relativi · v1.7.0: v1.7.0: import bobine da fattura PDF (Bambu Lab) · v1.6.1: Prismatica v1.5 · v1.6.0: link a Prismatica nella barra in basso · v1.5.1: solo versione (fix consumi lato server) · v1.5.0: vista Scaffali + stato sigillata/aperta -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -14,7 +14,7 @@
 <script src="edition.js"></script>
 <script>
   // Edizione: Lite (senza server), Smart (HA + NFC) o Full (tutto). Il server o la build Lite la impostano.
-  window.FB_EDITION = window.FB_EDITION || { name: 'full', version: '2.3.1', features: ['ha', 'nfc', 'server', 'prismatica', 'tratto', 'strati', 'qr'] };
+  window.FB_EDITION = window.FB_EDITION || { name: 'full', version: '2.4.0', features: ['ha', 'nfc', 'server', 'prismatica', 'tratto', 'strati', 'qr'] };
   window.FB_HAS = (f) => window.FB_EDITION.features.includes(f);
   document.addEventListener('DOMContentLoaded', () => { for (const f of ['ha', 'nfc', 'server', 'prismatica', 'tratto', 'strati', 'qr']) document.body.classList.toggle('f-' + f, FB_HAS(f)); document.body.classList.toggle('f-tools', ['prismatica', 'tratto', 'strati', 'qr'].some(FB_HAS)); document.body.classList.add('ed-' + FB_EDITION.name); });
 </script>
@@ -237,6 +237,24 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:380px;
   box-shadow:0 1px 5px rgba(0,0,0,.06);display:flex;justify-content:space-between;align-items:center}
 .log-name{font-size:14px;font-weight:600}
 .log-sub{font-size:12px;color:var(--text3);margin-top:2px}
+/* v2.4.0: bobine finite */
+.finish-box{border:1.5px dashed var(--border);border-radius:var(--rs);padding:12px 14px;margin:14px 0 6px}
+.finish-box.due{border-color:var(--red);background:rgba(239,68,68,.06)}
+.finish-box p{font-size:12px;color:var(--text3);margin-top:6px}
+.btn-finish{width:100%;padding:11px;border-radius:10px;border:1.5px solid var(--red);background:transparent;color:var(--red);font-size:14px;font-weight:700;cursor:pointer}
+.finish-box.due .btn-finish{background:var(--red);color:#fff}
+.stabs{display:flex;gap:6px;margin-bottom:16px}
+.stab{flex:1;padding:8px 12px;border-radius:100px;border:none;cursor:pointer;background:var(--surface);color:var(--text2);font-size:13px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.stab.active{background:var(--text);color:#fff}
+.month-chart{display:flex;align-items:flex-end;gap:5px;height:120px;padding-top:6px}
+.month-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.month-bar{width:100%;border-radius:5px 5px 2px 2px;background:var(--accent);min-height:2px}
+.month-val{font-size:9.5px;color:var(--text3);margin-bottom:3px;white-space:nowrap}
+.month-lbl{font-size:10px;color:var(--text3);margin-top:4px}
+.bar-fill.sw{box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.fin-sw{width:28px;height:28px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.fin-acts{display:flex;gap:6px;margin-top:7px}
+.fin-acts button{padding:4px 11px;font-size:12px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text2);cursor:pointer}
 .log-used{font-size:14px;font-weight:800;color:var(--accent);text-align:right}
 .tag{font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;margin-left:4px}
 .tag-ha{background:#dbeafe;color:#1d4ed8}
@@ -572,7 +590,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:380px;
   </button>
 </nav>
 
-<div class="version-badge" id="versionBadge">v2.3.1</div>
+<div class="version-badge" id="versionBadge">v2.4.0</div>
 <script>(function(){var e=window.FB_EDITION||{},b=document.getElementById('versionBadge');if(b&&e.version)b.textContent='v'+e.version+(e.name?' · '+e.name[0].toUpperCase()+e.name.slice(1):'');})();</script>
 <div class="toast" id="toast"></div>
 
@@ -1097,6 +1115,10 @@ async function openDetail(id){
       </div>
       <button class="btn-primary" onclick="logPrint('${s.id}')">🖨️ Log print</button>
     </div>
+    <div class="finish-box ${s.status==='empty'||s.remainingWeight<=30?'due':''}">
+      <button class="btn-finish" onclick="finishSpool('${s.id}')">✅ Bobina finita</button>
+      <p>${s.status==='empty'?'Il sistema la dà per vuota: spostala nell\'archivio.':`Anche se risultano ancora ${wLabel(s.remainingWeight)}: quei grammi finiscono nell'archivio come consumo non registrato.`} La trovi in Statistics → Finite, da dove puoi anche ripristinarla.</p>
+    </div>
     <button class="btn-secondary" onclick="closeModal('detailModal')" style="margin-top:8px">Close</button>`;
   document.getElementById('detailModal').classList.add('open');
 }
@@ -1106,6 +1128,72 @@ async function logPrint(id){
   const name=document.getElementById('logName').value;
   await fetch(`/api/spools/${id}/log`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({usedWeight:used,printName:name})});
   closeModal('detailModal');loadSpools();refreshStorageIfOpen();showToast(`−${used}g logged`,'success');
+}
+
+// ── Bobine finite (v2.4.0) ────────────────────────────────
+async function finishSpool(id){
+  const s=findSpool(id);if(!s)return;
+  const nm=[s.brand,s.name||s.colorName||s.material].filter(Boolean).join(' ');
+  const extra=s.remainingWeight>0?`\n\nRisultano ancora ${s.remainingWeight} g: verranno contati come consumo non registrato.`:'';
+  if(!confirm(`Segnare «${nm}» come finita?${extra}`))return;
+  const r=await fetch(`/api/spools/${id}/finish`,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+  if(!r.ok){showToast('Errore: bobina non trovata','error');return;}
+  closeModal('detailModal');loadSpools();refreshStorageIfOpen();showToast('Bobina spostata tra le finite','success');
+}
+async function restoreFinished(id){
+  if(!confirm('Rimettere questa bobina nell\'inventario?'))return;
+  await fetch(`/api/finished/${id}/restore`,{method:'POST'});loadSpools();loadStats();showToast('Bobina ripristinata','success');
+}
+async function deleteFinished(id){
+  if(!confirm('Eliminare la bobina dall\'archivio? Sparirà anche dalle statistiche.'))return;
+  await fetch(`/api/finished/${id}`,{method:'DELETE'});loadStats();showToast('Eliminata dall\'archivio');
+}
+let statsTab='now';
+function setStatsTab(t){statsTab=t;loadStats();}
+const kgLabel=g=>g>=1000?(g/1000).toFixed(g>=10000?0:1).replace('.',',')+' kg':Math.round(g)+' g';
+function groupBars(rows,keyFn,colorFn,labelFn){
+  const m=new Map();
+  rows.forEach(r=>{const k=keyFn(r);const e=m.get(k)||{g:0,n:0,r};e.g+=r.totalWeight||0;e.n++;m.set(k,e);});
+  const list=[...m.values()].sort((a,b)=>b.g-a.g).slice(0,10),max=Math.max(1,...list.map(e=>e.g));
+  return list.map(e=>`<div class="bar-item"><div class="bar-label"><span>${labelFn(e.r)} <span style="color:var(--text3);font-weight:500">· ${e.n}</span></span><span>${kgLabel(e.g)}</span></div>
+    <div class="bar-bg"><div class="bar-fill sw" style="width:${(e.g/max*100).toFixed(1)}%;background:${colorFn(e.r)}"></div></div></div>`).join('');
+}
+function renderFinished(fin){
+  if(!fin.length) return `<div class="section-card"><h3>Nessuna bobina finita</h3><p style="font-size:13px;color:var(--text3)">Quando una bobina è finita aprila e tocca «Bobina finita»: verrà spostata qui e comparirà nei grafici di consumo per mese, materiale, colore e marca.</p></div>`;
+  const tot=fin.reduce((a,f)=>a+(f.totalWeight||0),0),left=fin.reduce((a,f)=>a+(f.leftoverWeight||0),0);
+  const acc=tot?Math.round((tot-left)/tot*100):100,days=Math.round(fin.reduce((a,f)=>a+(f.daysInUse||0),0)/fin.length);
+  const spent=fin.reduce((a,f)=>a+(Number(f.purchasePrice)||0),0);
+  // ultimi 12 mesi
+  const now=new Date(),months=[];
+  for(let i=11;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({k:d.getFullYear()+'-'+d.getMonth(),l:d.toLocaleDateString('it-IT',{month:'short'}).replace('.',''),g:0});}
+  fin.forEach(f=>{const d=new Date(f.finishedAt),m=months.find(x=>x.k===d.getFullYear()+'-'+d.getMonth());if(m)m.g+=f.totalWeight||0;});
+  const mMax=Math.max(1,...months.map(m=>m.g));
+  const monthHtml=`<div class="month-chart">${months.map(m=>`<div class="month-col"><div class="month-val">${m.g?kgLabel(m.g):''}</div><div class="month-bar" style="height:${(m.g/mMax*80).toFixed(1)}%;${m.g?'':'opacity:.25'}"></div><div class="month-lbl">${m.l}</div></div>`).join('')}</div>`;
+  const listHtml=fin.map(f=>{
+    const tr=f.totalWeight?Math.round((f.totalWeight-(f.leftoverWeight||0))/f.totalWeight*100):100;
+    return `<div class="log-item" style="align-items:flex-start;gap:12px">
+      <div class="fin-sw" style="background:${f.colorHex||'#888'}"></div>
+      <div style="flex:1;min-width:0"><div class="log-name">${[f.brand,f.name||f.colorName].filter(Boolean).join(' ')||f.material}</div>
+        <div class="log-sub">${f.material}${f.colorName?' · '+f.colorName:''} · finita il ${new Date(f.finishedAt).toLocaleDateString('it-IT')} · ${f.daysInUse||0} gg · ${f.printCount||0} stampe</div>
+        <div class="log-sub">${f.leftoverWeight?`registrato ${tr}% · ${f.leftoverWeight} g non registrati`:'consumo registrato tutto'}</div>
+        <div class="fin-acts"><button onclick="restoreFinished('${f.id}')">↩︎ Ripristina</button><button onclick="deleteFinished('${f.id}')">Elimina</button></div></div>
+      <div class="log-used">${kgLabel(f.totalWeight||0)}</div></div>`;}).join('');
+  return `
+    <div class="stats-strip" style="margin-bottom:10px">
+      <div class="stat-card"><div class="stat-value">${fin.length}</div><div class="stat-label">Bobine finite</div></div>
+      <div class="stat-card"><div class="stat-value">${kgLabel(tot)}</div><div class="stat-label">Consumati</div></div>
+      <div class="stat-card"><div class="stat-value">${days}</div><div class="stat-label">Giorni medi</div></div>
+    </div>
+    <div class="stats-strip" style="margin-bottom:14px">
+      <div class="stat-card"><div class="stat-value" style="color:${acc>=90?'var(--green)':acc>=70?'var(--yellow)':'var(--red)'}">${acc}%</div><div class="stat-label">Consumo registrato</div></div>
+      <div class="stat-card"><div class="stat-value">${kgLabel(left)}</div><div class="stat-label">Non registrati</div></div>
+      <div class="stat-card"><div class="stat-value">${spent?spent.toFixed(0)+' €':'—'}</div><div class="stat-label">Spesa</div></div>
+    </div>
+    <div class="section-card"><h3>Consumo per mese</h3>${monthHtml}</div>
+    <div class="section-card"><h3>Per materiale</h3>${groupBars(fin,f=>f.material||'?',f=>MAT_COLORS[f.material]||'#888',f=>f.material||'?')}</div>
+    <div class="section-card"><h3>Per colore</h3>${groupBars(fin,f=>(f.colorName||f.colorHex||'?').toLowerCase(),f=>f.colorHex||'#888',f=>f.colorName||f.colorHex||'?')}</div>
+    <div class="section-card"><h3>Per marca</h3>${groupBars(fin,f=>(f.brand||'—').toLowerCase(),()=>'var(--accent)',f=>f.brand||'—')}</div>
+    <div class="section-card"><h3>Archivio</h3>${listHtml}</div>`;
 }
 
 // ── Edit / Delete ─────────────────────────────────────────
@@ -1500,6 +1588,12 @@ async function assignLogToSpool(spoolId){
 }
 
 async function loadStats(){
+  const tabs=`<div class="stabs"><button class="stab ${statsTab==='now'?'active':''}" onclick="setStatsTab('now')">Inventario</button><button class="stab ${statsTab==='fin'?'active':''}" onclick="setStatsTab('fin')">Finite</button></div>`;
+  if(statsTab==='fin'){
+    const fin=await(await fetch('/api/finished')).json();
+    document.getElementById('statsContent').innerHTML=tabs+renderFinished(Array.isArray(fin)?fin:[]);
+    return;
+  }
   const [sRes,lRes,spRes]=await Promise.all([fetch('/api/stats'),fetch('/api/logs'),fetch('/api/spools')]);
   const stats=await sRes.json(),logs=await lRes.json(),all=await spRes.json();
   const matB={};all.forEach(s=>{matB[s.material]=(matB[s.material]||0)+s.remainingWeight});
@@ -1522,7 +1616,7 @@ async function loadStats(){
     </div>`;
   }).join(''):'<p style="color:var(--text3);font-size:14px;text-align:center;padding:16px">No prints logged yet.</p>';
 
-  document.getElementById('statsContent').innerHTML=`
+  document.getElementById('statsContent').innerHTML=tabs+`
     <div class="stats-strip" style="margin-bottom:14px">
       <div class="stat-card"><div class="stat-value">${all.length}</div><div class="stat-label">Total spools</div></div>
       <div class="stat-card"><div class="stat-value">${stats.totalWeight>=1000?(stats.totalWeight/1000).toFixed(1)+'kg':stats.totalWeight+'g'}</div><div class="stat-label">Total weight</div></div>

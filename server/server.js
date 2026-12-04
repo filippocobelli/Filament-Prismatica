@@ -1,5 +1,7 @@
 // FilamentBox server — v2.3.1
 // CHANGELOG
+// v2.4.0 — bobine finite: tasto «Finita» nella scheda, archivio /api/finished con grammi non registrati,
+//          ripristino ed eliminazione; incluso nel backup
 // v2.3.1 — barra in basso: Prismatica, Tratto, Strati e QR raccolti nella voce «Crea»
 // v2.3.0 — QR (piastrine e portachiavi con QR code, testo, supporti da tavolo, tasca NFC con pausa) servito su /qr/ nell'edizione Full
 // v2.2.0 — Strati (lettere con un'illustrazione dentro, colori per altezza) servito su /strati/ nell'edizione Full, come Prismatica e Tratto
@@ -41,7 +43,7 @@ const crypto = require('crypto');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3025;
-const VERSION = '2.3.1';
+const VERSION = '2.4.0';
 const EDITION = (process.env.FB_EDITION || 'full').toLowerCase() === 'smart' ? 'smart' : 'full';
 const FEATURES = EDITION === 'smart' ? ['ha', 'nfc', 'server'] : ['ha', 'nfc', 'server', 'prismatica', 'tratto', 'strati', 'qr'];
 const DB_PATH = path.join(__dirname, 'db.json');
@@ -74,6 +76,7 @@ function initDB() {
     if (!db.webhookToken) { db.webhookToken = crypto.randomBytes(24).toString('hex'); changed = true; }
     if (!Array.isArray(db.locations)) { db.locations = []; changed = true; }
     if (!Array.isArray(db.importedInvoices)) { db.importedInvoices = []; changed = true; }
+    if (!Array.isArray(db.finished)) { db.finished = []; changed = true; }
     db.spools.forEach(s => {
       if (s.printerSlot === undefined) { s.printerSlot = null; changed = true; }
       if (s.amsSlot === undefined) { s.amsSlot = null; changed = true; }
@@ -222,6 +225,56 @@ app.post('/api/spools/:id/log', (req, res) => {
   logPrintOp(db, db.spools[idx], Number(req.body.usedWeight)||0, req.body.printName, 'manual');
   writeDB(db);
   res.json(db.spools[idx]);
+});
+
+// ── Bobine finite (v2.4.0) ────────────────────────────────
+// «Finita» sposta la bobina da db.spools a db.finished: sparisce da inventario, AMS e strumenti,
+// ma resta per le statistiche. leftoverWeight = grammi che il sistema credeva ancora sulla bobina
+// (consumi non registrati); trackedWeight = grammi registrati con le stampe.
+function archiveSpool(db, spool, note) {
+  const logs = (db.printLogs || []).filter(l => l.spoolId === spool.id);
+  const now = new Date();
+  const firstUse = logs.length ? logs.reduce((a, l) => (l.date < a ? l.date : a), logs[0].date) : null;
+  const start = new Date(firstUse || spool.purchaseDate || spool.createdAt || now);
+  const leftover = Math.max(0, Math.round(spool.remainingWeight || 0));
+  const rec = { ...spool, status: 'finished', amsSlot: null, printerSlot: null,
+    finishedAt: now.toISOString(), leftoverWeight: leftover,
+    trackedWeight: Math.max(0, Math.round((spool.totalWeight || 0) - leftover)),
+    printCount: logs.length, firstUse, daysInUse: Math.max(0, Math.round((now - start) / 86400000)),
+    finishNote: note || '' };
+  db.finished = db.finished || [];
+  db.finished.push(rec);
+  db.spools = db.spools.filter(s => s.id !== spool.id);
+  return rec;
+}
+app.post('/api/spools/:id/finish', (req, res) => {
+  const db = readDB();
+  const spool = db.spools.find(s => s.id === req.params.id);
+  if (!spool) return res.status(404).json({ error: 'Not found' });
+  const rec = archiveSpool(db, spool, (req.body && req.body.note) || '');
+  writeDB(db);
+  res.json(rec);
+});
+app.get('/api/finished', (req, res) => res.json([...(readDB().finished || [])].reverse()));
+app.post('/api/finished/:id/restore', (req, res) => {
+  const db = readDB();
+  const i = (db.finished || []).findIndex(s => s.id === req.params.id);
+  if (i === -1) return res.status(404).json({ error: 'Not found' });
+  const rec = db.finished.splice(i, 1)[0];
+  const spool = { ...rec, remainingWeight: rec.leftoverWeight || 0 };
+  ['finishedAt', 'leftoverWeight', 'trackedWeight', 'printCount', 'firstUse', 'daysInUse', 'finishNote'].forEach(k => delete spool[k]);
+  updateSpoolStatus(spool);
+  db.spools.push(spool);
+  writeDB(db);
+  res.json(spool);
+});
+app.delete('/api/finished/:id', (req, res) => {
+  const db = readDB();
+  const n = (db.finished || []).length;
+  db.finished = (db.finished || []).filter(s => s.id !== req.params.id);
+  if (db.finished.length === n) return res.status(404).json({ error: 'Not found' });
+  writeDB(db);
+  res.json({ ok: true });
 });
 
 app.put('/api/spools/:id/assign-slot', (req, res) => {
@@ -522,7 +575,7 @@ app.post('/api/claude-test', async (req, res) => {
 app.get('/api/backup', (req, res) => {
   const db = readDB();
   res.set('Content-Disposition', `attachment; filename="filamentbox-backup-${new Date().toISOString().slice(0, 10)}.json"`);
-  res.json({ app: 'FilamentBox', version: VERSION, exportedAt: new Date().toISOString(), spools: db.spools, locations: db.locations || [], printLogs: db.printLogs || [], importedInvoices: db.importedInvoices || [] });
+  res.json({ app: 'FilamentBox', version: VERSION, exportedAt: new Date().toISOString(), spools: db.spools, locations: db.locations || [], printLogs: db.printLogs || [], importedInvoices: db.importedInvoices || [], finished: db.finished || [] });
 });
 app.post('/api/restore', (req, res) => {
   const b = req.body || {};
@@ -530,6 +583,7 @@ app.post('/api/restore', (req, res) => {
   const db = readDB();
   db.spools = b.spools; db.locations = Array.isArray(b.locations) ? b.locations : [];
   db.printLogs = Array.isArray(b.printLogs) ? b.printLogs : []; db.importedInvoices = Array.isArray(b.importedInvoices) ? b.importedInvoices : [];
+  db.finished = Array.isArray(b.finished) ? b.finished : [];
   writeDB(db);
   res.json({ ok: true, spools: db.spools.length });
 });

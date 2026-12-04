@@ -1,5 +1,14 @@
 # Storico delle versioni
 
+## FilamentBox 2.4.0
+
+**Bobine finite.** Nella scheda di ogni bobina c'è il tasto **Bobina finita**: la toglie da inventario, AMS e strumenti e la sposta nell'archivio. Serve anche quando il sistema non ha registrato tutti i consumi: i grammi che risultavano ancora sulla bobina vengono contati come «non registrati».
+
+- In Statistics, scheda **Finite**: bobine finite, kg consumati, giorni medi di durata, percentuale di consumo registrato, grammi non registrati e spesa (se la bobina ha il prezzo da fattura).
+- Grafici: consumo per mese (ultimi 12), per materiale, per colore e per marca.
+- Archivio con data, giorni di utilizzo, numero di stampe e grammi non registrati di ogni bobina; **Ripristina** la rimette in inventario, **Elimina** la toglie dall'archivio.
+- L'archivio è incluso nel backup e nel ripristino; funziona anche nella Lite.
+
 ## FilamentBox 2.3.1
 
 Barra in basso più corta: Prismatica, Tratto, Strati e QR sono raccolti nella voce **Crea**, che apre un pannello con i quattro strumenti e una riga di descrizione. Restano Home, AMS, Scaffali, Statistics, Crea e Settings. Nell'edizione Smart, senza strumenti, la voce Crea non compare.
