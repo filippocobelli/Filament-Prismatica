@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scatole · fustelle su misura</title>
+<style>
+:root{
+  --bg:#f3f1ec; --panel:#fffdf9; --ink:#1d2433; --muted:#6a7080; --line:#e2ded5; --accent:#1f6f5c; --accent-soft:#e5f3ee;
+  --warn:#9a5b00; --warn-bg:#fff4e0; --ok:#1d7a46; --ok-bg:#e6f5ec; --danger:#a3212b; --danger-bg:#fdeaea;
+  --r:10px; --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.45 var(--font)}
+header{display:flex;align-items:center;gap:14px;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{font-size:18px;margin:0;white-space:nowrap}
+header h1 b{color:var(--accent)}
+header .ver{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:1px 8px;white-space:nowrap}
+header .sub{color:var(--muted);font-size:13px}
+header .sp{flex:1}
+.back{font:600 13px var(--font);color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:4px 9px;background:#fff}
+.kofi,.lang{font:600 12px var(--font);color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:#fff;white-space:nowrap;cursor:pointer}
+[hidden]{display:none !important}
+main{display:grid;grid-template-columns:420px 1fr;height:calc(100% - 53px)}
+aside{overflow:auto;border-right:1px solid var(--line);background:var(--panel);padding:6px 16px 30px}
+h2{font-size:14px;margin:18px 0 8px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+p{margin:6px 0}
+.small{font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cards.c3{grid-template-columns:1fr 1fr 1fr}
+.card{border:1.5px solid var(--line);border-radius:var(--r);padding:9px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.card b{display:block;font-size:13px}
+.card span{font-size:11.5px;color:var(--muted)}
+.card.on{border-color:var(--accent);background:var(--accent-soft)}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+.tabs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px;font:13px var(--font);cursor:pointer}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+label.f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);margin:6px 0}
+label.f input,label.f select,label.f textarea{font:14px var(--font);padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);width:100%}
+label.chk{display:flex;align-items:center;gap:8px;font-size:13px;margin:8px 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rng{display:grid;grid-template-columns:130px 1fr 56px;align-items:center;gap:8px;margin:5px 0;font-size:12px;color:var(--muted)}
+.rng input{width:100%}
+.rng output{font-variant-numeric:tabular-nums;text-align:right;color:var(--ink)}
+.col{display:grid;grid-template-columns:38px 1fr;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#fff;margin:6px 0}
+.col input[type=color]{width:38px;height:34px;border:0;padding:0;background:none;cursor:pointer}
+.col select{font:12px var(--font);padding:4px 6px;border:1px solid var(--line);border-radius:6px;width:100%}
+.col b{font-size:12px}
+.note{border-radius:8px;padding:8px 10px;margin:8px 0;font-size:13px}
+.note.warn{background:var(--warn-bg);color:var(--warn)}
+.note.info{background:var(--accent-soft);color:#174d40}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 14px;font:600 13px var(--font);cursor:pointer;color:var(--ink)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.chk-list{list-style:none;padding:0;margin:6px 0}
+.chk-list li{display:grid;grid-template-columns:22px 1fr;gap:6px;padding:4px 0;border-top:1px solid var(--line);font-size:13px}
+.chk-list li:first-child{border-top:0}
+.k-ok{color:var(--ok)}.k-warn{color:var(--warn)}.k-err{color:var(--danger)}
+table.tb{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0}
+table.tb td{border-top:1px solid var(--line);padding:5px 4px;vertical-align:middle}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.2);vertical-align:-2px;margin-right:4px}
+.view{position:relative;overflow:hidden;background:#d9d5cc}
+canvas#pv{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;left:14px;bottom:12px;background:rgba(255,253,249,.94);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12px;color:var(--muted);max-width:calc(100% - 28px)}
+.hud b{color:var(--ink)}
+.scan{position:absolute;right:14px;top:12px;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:600;background:#fff;border:1px solid var(--line)}
+.scan.ok{background:var(--ok-bg);color:var(--ok);border-color:transparent}
+.scan.bad{background:var(--danger-bg);color:var(--danger);border-color:transparent}
+.toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:9px 14px;font-size:13px;display:none;z-index:5}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font:12px var(--font);cursor:pointer;color:var(--ink)}
+.chip:hover{border-color:var(--accent)}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+ol.steps{padding-left:20px;margin:6px 0;font-size:13px}
+ol.steps li{margin:5px 0}
+@media (max-width:860px){main{grid-template-columns:1fr;grid-template-rows:auto 55vh;height:auto}.view{height:55vh}header .sub{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <a id="fbBack" class="back" href="../index.html" hidden>← FilamentBox</a>
+  <h1><b>Scatole</b> · <span id="tTitle"></span></h1>
+  <span class="ver" id="ver"></span>
+  <span class="sub" id="tSub"></span>
+  <span class="sp"></span>
+  <button class="lang" id="langSw" type="button"></button>
+  <a class="kofi" href="https://ko-fi.com/filippocobelli" target="_blank" rel="noopener">☕ Ko-fi</a>
+</header>
+<main>
+<aside id="side"></aside>
+<div class="view" id="view">
+  <canvas id="pv"></canvas>
+  <div class="hud" id="hud"></div>
+  <div class="toast" id="toast"></div>
+</div>
+</main>
+<script>/*__LIBS__*/</script>
+<script>window.TRATTO_LANG = (function(){ try { return new URLSearchParams(location.search).get('lang') || localStorage.getItem('tratto.lang') || (/^it\b/i.test(navigator.language||'') ? 'it' : 'en'); } catch (e) { return 'it'; } })();</script>
+<script>/*__CORE__*/</script>
+<script>window.TRATTO_BASES = /*__BASE__*/;</script>
+<script>/*__APP__*/</script>
+</body>
+</html>

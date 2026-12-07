@@ -62,6 +62,10 @@ Si apre dalla voce **Crea** in basso → **Strati**: lettere a colori in rilievo
 
 Si apre dalla voce **Crea** in basso → **QR**: piastrine, portachiavi e targhette da tavolo con un QR code (link o Wi‑Fi), testo sotto e tasca per un tag NFC da 25 mm, anche offline. Guida: [qr.md](qr.md).
 
+## Scatole nella Lite
+
+Si apre da **Crea → Scatole**: fustelle su misura per scatole postali, astucci, scatole americane e vassoi, in PDF 1:1, SVG, DXF o 3MF per la taglierina UMTS, anche offline. Guida: [scatole.md](scatole.md).
+
 ## Scansione etichette con Claude
 
 Settings → **Claude AI** → incolla la chiave → Salva → Test. La chiave resta solo in quel browser. Dettagli e consigli di sicurezza: [claude-api.md](claude-api.md).

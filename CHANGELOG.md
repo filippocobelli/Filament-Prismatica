@@ -1,5 +1,16 @@
 # Storico delle versioni
 
+## FilamentBox 2.5.0 · Scatole 0.1
+
+Nuova voce **Scatole** in «Crea»: fustelle su misura da stampare, piegare e tagliare.
+
+- Quattro tipi: postale (FEFCO 0427, a incastro), astuccio con linguette (ECMA A20), americana (FEFCO 0201), vassoio con coperchio (due pezzi a incastro).
+- Misure interne con lo spessore del materiale aggiunto da solo; cartoncino, cartone microonda, cartone ondulato o spessore a scelta; pieghe doppie sul cartone spesso.
+- Misure pronte (bobina 1 kg e 250 g, ugelli e ricambi, biglietti da visita, regalo), anteprima della fustella e della scatola chiusa.
+- PDF in scala 1:1 su pagine A4, A3 o Letter con sovrapposizione e croci di allineamento, istruzioni di montaggio e quadrato di controllo; SVG e DXF con tagli e pieghe separati.
+- 3MF per la taglierina UMTS: **penna** che disegna la fustella sul cartone (spessore aggiunto allo Z‑offset) oppure **lama** che incide le pieghe e taglia il cartoncino; usa la taratura salvata in Tratto.
+- Inclusa nelle edizioni Lite e Full, interfaccia in italiano e inglese.
+
 ## FilamentBox 2.4.0
 
 **Bobine finite.** Nella scheda di ogni bobina c'è il tasto **Bobina finita**: la toglie da inventario, AMS e strumenti e la sposta nell'archivio. Serve anche quando il sistema non ha registrato tutti i consumi: i grammi che risultavano ancora sulla bobina vengono contati come «non registrati».
