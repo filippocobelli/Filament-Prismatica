@@ -268,7 +268,7 @@ Campi non visibili: null. Solo JSON.`;
   });
 
   // App installabile e offline quando servita via https (es. GitHub Pages)
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !/(prismatica|strati|tratto|qr|scatole)\//.test(location.pathname)) {
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !/(prismatica|strati|tratto|qr|scatole|solido)\//.test(location.pathname)) {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   }
 })();

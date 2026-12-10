@@ -20,7 +20,7 @@ fs.cpSync(SRC, OUT, { recursive: true });
 
 // 1) edizione + API locale
 fs.writeFileSync(path.join(OUT, 'edition.js'),
-  `// FilamentBox Lite v${VERSION} — generato da tools/build-lite.mjs\nwindow.FB_EDITION = { name: 'lite', version: '${VERSION}', features: ['prismatica', 'tratto', 'strati', 'qr', 'scatole', 'local'] };\n`);
+  `// FilamentBox Lite v${VERSION} — generato da tools/build-lite.mjs\nwindow.FB_EDITION = { name: 'lite', version: '${VERSION}', features: ['prismatica', 'tratto', 'strati', 'qr', 'scatole', 'solido', 'local'] };\n`);
 fs.copyFileSync(path.join(HERE, 'lite', 'local-api.js'), path.join(OUT, 'local-api.js'));
 
 const indexPath = path.join(OUT, 'index.html');
@@ -59,6 +59,10 @@ if (fs.existsSync(qrPath)) fs.writeFileSync(qrPath, fs.readFileSync(qrPath, 'utf
 // 2e) Scatole: edition.js (versione e ritorno a FilamentBox) anche da file://
 const scPath = path.join(OUT, 'scatole', 'index.html');
 if (fs.existsSync(scPath)) fs.writeFileSync(scPath, fs.readFileSync(scPath, 'utf8').replace('<head>', '<head>\n<script src="../edition.js"></script>\n<script src="../local-api.js"></script>'));
+
+// 2f) Solido: edition.js (versione e ritorno a FilamentBox) anche da file://
+const soPath = path.join(OUT, 'solido', 'index.html');
+if (fs.existsSync(soPath)) fs.writeFileSync(soPath, fs.readFileSync(soPath, 'utf8').replace('<head>', '<head>\n<script src="../edition.js"></script>'));
 
 // 3) service worker: cache dei file per uso offline
 const files = [];

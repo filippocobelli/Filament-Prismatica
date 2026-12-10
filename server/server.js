@@ -1,5 +1,6 @@
-// FilamentBox server — v2.5.0
+// FilamentBox server — v2.6.0
 // CHANGELOG
+// v2.6.0 — Solido (da STL/3MF/OBJ a STEP con facce vere: piani, cilindri, coni, sfere, raccordi) su /solido/
 // v2.5.0 — Scatole (fustelle su misura: postale, americana, astuccio, vassoio; PDF 1:1, SVG, DXF, 3MF per la taglierina UMTS) su /scatole/
 // v2.4.0 — bobine finite: tasto «Finita» nella scheda, archivio /api/finished con grammi non registrati,
 //          ripristino ed eliminazione; incluso nel backup
@@ -44,9 +45,9 @@ const crypto = require('crypto');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3025;
-const VERSION = '2.5.0';
+const VERSION = '2.6.0';
 const EDITION = (process.env.FB_EDITION || 'full').toLowerCase() === 'smart' ? 'smart' : 'full';
-const FEATURES = EDITION === 'smart' ? ['ha', 'nfc', 'server'] : ['ha', 'nfc', 'server', 'prismatica', 'tratto', 'strati', 'qr', 'scatole'];
+const FEATURES = EDITION === 'smart' ? ['ha', 'nfc', 'server'] : ['ha', 'nfc', 'server', 'prismatica', 'tratto', 'strati', 'qr', 'scatole', 'solido'];
 const DB_PATH = path.join(__dirname, 'db.json');
 
 app.use(express.json({ limit: '10mb' }));
@@ -59,6 +60,7 @@ app.get('/edition.js', (req, res) => {
 app.use('/prismatica', (req, res, next) => EDITION === 'smart' ? res.status(404).send('Prismatica non è inclusa nell\'edizione Smart') : next());
 app.use('/tratto', (req, res, next) => EDITION === 'smart' ? res.status(404).send('Tratto non è incluso nell\'edizione Smart') : next());
 app.use('/scatole', (req, res, next) => EDITION === 'smart' ? res.status(404).send('Scatole non è incluso nell\'edizione Smart') : next());
+app.use('/solido', (req, res, next) => EDITION === 'smart' ? res.status(404).send('Solido non è incluso nell\'edizione Smart') : next());
 app.use('/qr', (req, res, next) => EDITION === 'smart' ? res.status(404).send('QR non è incluso nell\'edizione Smart') : next());
 app.use('/strati', (req, res, next) => EDITION === 'smart' ? res.status(404).send('Strati non è incluso nell\'edizione Smart') : next());
 app.use(express.static(path.join(__dirname, 'public')));
@@ -1055,6 +1057,6 @@ app.get('/api/nfc-write-job/status', (req, res) => {
 app.listen(PORT, '0.0.0.0', () => {
   initDB();
   const db = readDB();
-  console.log(`FilamentBox v${VERSION} (${EDITION}) in ascolto sulla porta ${PORT}${EDITION === 'full' ? ' · Prismatica su /prismatica/ · Tratto su /tratto/ · Strati su /strati/ · QR su /qr/ · Scatole su /scatole/' : ''}`);
+  console.log(`FilamentBox v${VERSION} (${EDITION}) in ascolto sulla porta ${PORT}${EDITION === 'full' ? ' · Prismatica su /prismatica/ · Tratto su /tratto/ · Strati su /strati/ · QR su /qr/ · Scatole su /scatole/ · Solido su /solido/' : ''}`);
   console.log(`Webhook: http://<indirizzo-del-server>:${PORT}/api/webhook/print-done?token=${db.webhookToken}`);
 });

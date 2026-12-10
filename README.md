@@ -1,8 +1,8 @@
 # Filament-Prismatica
 
-**FilamentBox**, l'inventario dei filamenti per la stampa 3D, con **Prismatica**, il generatore di wall art 3D a triangoli che usa i filamenti che hai davvero, e **Tratto**, che trasforma una Bambu Lab X1C, P1S o P1P (A1 e A1 mini da verificare) in plotter a penna e da taglio con il kit UMTS, **Strati**, che trasforma una parola in lettere a colori in rilievo con un'illustrazione dentro ogni lettera, **QR**, che crea piastrine, portachiavi e targhette da tavolo con un QR code (anche con un tag NFC dentro), e **Scatole**, che disegna fustelle su misura da stampare, piegare e tagliare (anche con la taglierina UMTS).
+**FilamentBox**, l'inventario dei filamenti per la stampa 3D, con **Prismatica**, il generatore di wall art 3D a triangoli che usa i filamenti che hai davvero, e **Tratto**, che trasforma una Bambu Lab X1C, P1S o P1P (A1 e A1 mini da verificare) in plotter a penna e da taglio con il kit UMTS, **Strati**, che trasforma una parola in lettere a colori in rilievo con un'illustrazione dentro ogni lettera, **QR**, che crea piastrine, portachiavi e targhette da tavolo con un QR code (anche con un tag NFC dentro), **Scatole**, che disegna fustelle su misura da stampare, piegare e tagliare (anche con la taglierina UMTS), e **Solido**, che trasforma un STL in un file STEP con facce vere (piani, cilindri, coni, sfere, raccordi) da modificare al CAD.
 
-Versione **2.5.0** · Prismatica **1.13** · Tratto **0.9** · Strati **0.1.1** · QR **0.1** · Scatole **0.1**
+Versione **2.6.0** · Prismatica **1.13** · Tratto **0.9** · Strati **0.1.1** · QR **0.1** · Scatole **0.1** · Solido **0.1**
 
 [☕ Supporta il progetto su Ko-fi](https://ko-fi.com/filippocobelli)
 
@@ -26,6 +26,7 @@ FilamentBox esiste in tre edizioni. L'interfaccia è la stessa: cambia solo cosa
 | Strati (lettere a colori in rilievo) | ✅ | — | ✅ con le tue bobine |
 | QR (piastrine, portachiavi, NFC) | ✅ | — | ✅ con le tue bobine |
 | Scatole (fustelle su misura) | ✅ | — | ✅ |
+| Solido (da STL a STEP) | ✅ | — | ✅ |
 | Più dispositivi vedono gli stessi dati | No (backup/ripristino manuale) | ✅ | ✅ |
 
 ## Quale scegliere
@@ -45,6 +46,7 @@ FilamentBox esiste in tre edizioni. L'interfaccia è la stessa: cambia solo cosa
 - [Strati](docs/strati.md): lettere a colori in rilievo, un'illustrazione dentro ogni lettera e un colore per altezza ([English](docs/en/strati.md))
 - [QR](docs/qr.md): piastrine e portachiavi con QR code, testo, supporti da tavolo e tasca NFC ([English](docs/en/qr.md))
 - [Scatole](docs/scatole.md): fustelle su misura, PDF 1:1, SVG, DXF e 3MF per la taglierina UMTS ([English](docs/en/scatole.md))
+- [Solido](docs/solido.md): da STL, 3MF o OBJ a STEP con facce vere e spigoli esatti ([English](docs/en/solido.md))
 - [Chiave API Claude](docs/claude-api.md): scansione intelligente delle etichette in tutte le edizioni
 - [Home Assistant](docs/home-assistant.md): entità, webhook, automazione
 - [Lettore NFC](docs/lettore-nfc.md): hardware, collegamenti, firmware e protocollo
@@ -55,7 +57,7 @@ FilamentBox esiste in tre edizioni. L'interfaccia è la stessa: cambia solo cosa
 
 ```
 server/            edizioni Smart e Full (Node.js + Express, un solo file server.js)
-  public/          interfaccia web, Prismatica, Tratto, Strati, QR, Scatole, librerie (pdf.js, ZXing)
+  public/          interfaccia web, Prismatica, Tratto, Strati, QR, Scatole, Solido, librerie (pdf.js, ZXing)
   docker-compose.full.yml / docker-compose.smart.yml
 lite/              edizione Lite pronta all'uso (generata, non modificarla a mano)
 site/              pagina del progetto (italiano e inglese) pubblicata con GitHub Pages
@@ -64,12 +66,13 @@ tratto/src/        sorgenti di Tratto (app.html + core.js + tavola.js + i18n ing
 strati/src/        sorgenti di Strati (app.html + core.js + caratteri; librerie e profili Orca presi da tratto/src)
 qr/src/            sorgenti di QR (app.html + core.js + qrcode-generator; usa il core e i caratteri di Strati)
 scatole/src/       sorgenti di Scatole (app.html + app.js + core.js; usa librerie, core e profili di Tratto)
+solido/src/        sorgenti di Solido (app.html + app.js + core.js; fflate preso da tratto/src)
 tools/             build-lite.mjs: rigenera lite/ da server/public
 nfc-reader/        firmware Arduino del lettore NFC (D1 Mini + PN532)
 docs/              guide
 ```
 
-Per modificare FilamentBox si lavora su `server/public/`; poi `cd tools && npm install && npm run build:lite` rigenera l'edizione Lite. Prismatica si modifica in `prismatica/src/` e si ricompila con `python3 prismatica/src/build.py`; Tratto in `tratto/src/` con `python3 tratto/src/build.py`; Strati in `strati/src/` con `python3 strati/src/build.py`; QR in `qr/src/` con `python3 qr/src/build.py`; Scatole in `scatole/src/` con `python3 scatole/src/build.py`.
+Per modificare FilamentBox si lavora su `server/public/`; poi `cd tools && npm install && npm run build:lite` rigenera l'edizione Lite. Prismatica si modifica in `prismatica/src/` e si ricompila con `python3 prismatica/src/build.py`; Tratto in `tratto/src/` con `python3 tratto/src/build.py`; Strati in `strati/src/` con `python3 strati/src/build.py`; QR in `qr/src/` con `python3 qr/src/build.py`; Scatole in `scatole/src/` con `python3 scatole/src/build.py`; Solido in `solido/src/` con `python3 solido/src/build.py`.
 
 ## Dati personali
 

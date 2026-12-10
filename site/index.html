@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Filament-Prismatica · Tratto · Strati · QR · Scatole · lab.cobelli.uk</title>
-<meta name="description" content="FilamentBox, a filament inventory for 3D printing, and Prismatica, a generator of 3D triangle wall art from any picture, and Tratto, a pen plotter and cutter for Bambu Lab X1C, P1S, P1P, A1 and A1 mini with the UMTS kit, Strati, colour relief lettering with an illustration inside every letter, and QR, tiles, keychains and desk stands with a QR code, and Scatole, custom box dielines. Works in the browser with no server, or on your home server with Home Assistant.">
+<title>Filament-Prismatica · Tratto · Strati · QR · Scatole · Solido · lab.cobelli.uk</title>
+<meta name="description" content="FilamentBox, a filament inventory for 3D printing, and Prismatica, a generator of 3D triangle wall art from any picture, and Tratto, a pen plotter and cutter for Bambu Lab X1C, P1S, P1P, A1 and A1 mini with the UMTS kit, Strati, colour relief lettering with an illustration inside every letter, and QR, tiles, keychains and desk stands with a QR code, Scatole, custom box dielines, and Solido, STL to STEP with real CAD faces. Works in the browser with no server, or on your home server with Home Assistant.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="it" href="https://lab.cobelli.uk/Filament-Prismatica/it/">
 <link rel="alternate" hreflang="en" href="https://lab.cobelli.uk/Filament-Prismatica/">
@@ -90,8 +90,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px}
 <main class="wrap">
   <section class="hero">
     <p class="prompt mono"><b>~/lab/filament-prismatica</b> $ ./open</p>
-    <h1>Filament-Prismatica · Tratto · Strati · QR · Scatole</h1>
-    <span class="status mono" data-repo="filippocobelli/Filament-Prismatica" data-extra="Prismatica 1.13 · Tratto 0.9 · Strati 0.1.1 · QR 0.1 · Scatole 0.1">v2.5.0 · Prismatica 1.13 · Tratto 0.9 · Strati 0.1.1 · QR 0.1 · Scatole 0.1 · live</span>
+    <h1>Filament-Prismatica · Tratto · Strati · QR · Scatole · Solido</h1>
+    <span class="status mono" data-repo="filippocobelli/Filament-Prismatica" data-extra="Prismatica 1.13 · Tratto 0.9 · Strati 0.1.1 · QR 0.1 · Scatole 0.1 · Solido 0.1">v2.6.0 · Prismatica 1.13 · Tratto 0.9 · Strati 0.1.1 · QR 0.1 · Scatole 0.1 · Solido 0.1 · live</span>
     <p class="lead">A filament inventory for 3D printing, plus a tool that turns any picture into 3D triangle wall art, printed one colour per plate with the filaments you actually own, one that turns the printer into a pen plotter and cutter, and one for colour relief lettering.</p>
     <div class="cta">
       <a class="btn primary" href="app/">Open FilamentBox</a>
@@ -100,6 +100,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px}
       <a class="btn" href="app/strati/index.html?lang=en">Open Strati</a>
       <a class="btn" href="app/qr/index.html?lang=en">Open QR</a>
       <a class="btn" href="app/scatole/index.html?lang=en">Open Scatole</a>
+      <a class="btn" href="app/solido/index.html?lang=en">Open Solido</a>
       <a class="btn" href="https://github.com/filippocobelli/Filament-Prismatica/archive/refs/heads/main.zip">Download (zip)</a>
       <a class="btn" href="https://ko-fi.com/filippocobelli">☕ Support on Ko-fi</a>
       <a class="btn" href="https://github.com/filippocobelli/Filament-Prismatica">Source</a>
@@ -174,7 +175,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px}
         </ul>
         <ul class="tags mono"><li>QR code</li><li>NFC</li><li>keychain</li><li>3MF</li></ul>
       </div>
-      <div class="card" style="grid-column:1/-1">
+      <div class="card">
         <h3>Scatole</h3>
         <p>Custom box dielines from the inside size: what to cut and where to crease. Print them at 1:1, send them to a laser, or let the printer draw or cut them with the UMTS kit.</p>
         <ul>
@@ -184,6 +185,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px}
           <li>3MF for the UMTS cutter: pen on board, blade on card, using Tratto’s calibration</li>
         </ul>
         <ul class="tags mono"><li>dieline</li><li>packaging</li><li>PDF</li><li>UMTS</li></ul>
+      </div>
+      <div class="card">
+        <h3>Solido</h3>
+        <p>STL to STEP: a mesh becomes a CAD solid with real faces, as if the part had been drawn in CAD. Pick a hole and read its diameter, move a face, add a chamfer.</p>
+        <ul>
+          <li>Planes, cylinders, cones, spheres and fillets recognised; 9,000 or 200,000 triangles → a few dozen faces</li>
+          <li>Radii, dimensions and axes rounded like a CAD, within tolerance</li>
+          <li>Exact edges: lines, arcs, B‑splines where curved faces meet; always a closed solid</li>
+          <li>3D preview coloured by surface type; runs in the browser, offline too</li>
+        </ul>
+        <ul class="tags mono"><li>STEP</li><li>STL</li><li>reverse engineering</li><li>CAD</li></ul>
       </div>
     </div>
   </section>
@@ -206,6 +218,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px}
           <tr><td>Strati: colour relief lettering</td><td class="y">yes</td><td class="n">no</td><td class="y">yes, with your spools</td></tr>
           <tr><td>QR: tiles, keychains, NFC</td><td class="y">yes</td><td class="n">no</td><td class="y">yes, with your spools</td></tr>
           <tr><td>Scatole: custom box dielines</td><td class="y">yes</td><td class="n">no</td><td class="y">yes</td></tr>
+          <tr><td>Solido: STL to STEP with real faces</td><td class="y">yes</td><td class="n">no</td><td class="y">yes</td></tr>
         </tbody>
       </table>
     </div>

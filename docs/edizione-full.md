@@ -7,7 +7,7 @@ Tutto insieme: l'edizione [Smart](edizione-smart.md) (server, Home Assistant, le
 È identica alla Smart, con due differenze:
 
 - usa `server/docker-compose.full.yml`, oppure imposta `FB_EDITION=full` (è anche il valore predefinito se la variabile manca);
-- nei log compare `FilamentBox v2.5.0 (full) in ascolto sulla porta 3025 · Prismatica su /prismatica/ · Tratto su /tratto/ · Strati su /strati/ · QR su /qr/ · Scatole su /scatole/`.
+- nei log compare `FilamentBox v2.6.0 (full) in ascolto sulla porta 3025 · Prismatica su /prismatica/ · Tratto su /tratto/ · Strati su /strati/ · QR su /qr/ · Scatole su /scatole/ · Solido su /solido/`.
 
 Segui la guida della [Smart](edizione-smart.md) per Docker, Home Assistant, lettore NFC e Claude.
 
@@ -37,6 +37,10 @@ Si apre dalla voce **Crea** nella barra in basso → **QR**, oppure da `http://<
 ## Scatole
 
 Si apre da **Crea → Scatole**, oppure da `http://<server>:3025/scatole/`. Guida: [scatole.md](scatole.md).
+
+## Solido
+
+Si apre da **Crea → Solido**, oppure da `http://<server>:3025/solido/`: da STL, 3MF o OBJ a STEP con facce vere. La conversione avviene nel browser, non sul server. Guida: [solido.md](solido.md).
 
 ## Passare da Smart a Full (e viceversa)
 

@@ -1,5 +1,18 @@
 # Storico delle versioni
 
+## FilamentBox 2.6.0 · Solido 0.1
+
+Nuova voce **Solido** in «Crea»: da STL, 3MF o OBJ a un file **STEP** con facce vere, come se il pezzo fosse stato disegnato al CAD.
+
+- Riconosce piani, cilindri, coni, sfere e raccordi (tori); un pezzo da 9.000 o da 200.000 triangoli diventa un solido da poche decine di facce.
+- Arrotonda raggi, quote, angoli dei coni e assi (paralleli e perpendicolari esatti) quando restano nella tolleranza.
+- Spigoli esatti: rette e archi dove possibile, curve B‑spline sulle intersezioni fra superfici curve (es. foro trasversale in una colonna).
+- Quello che non riconosce resta a faccette piane: il solido è sempre chiuso. Più corpi nello stesso file diventano più solidi.
+- Tolleranza automatica dal rumore del file (o a mano, per scansioni e mesh ritoccate), angolo degli spigoli vivi, arrotondamento delle quote.
+- Anteprima 3D colorata per tipo di superficie e vista dei triangoli originali; tutto nel browser (in un worker), anche offline.
+- Provato con OpenCascade su pezzi di prova a tre risoluzioni: solidi validi, nessuno spigolo libero, volume uguale al pezzo originale.
+- Idea di partenza: mesh2cad (MIT), riscritto da zero in JavaScript. Inclusa nelle edizioni Lite e Full, interfaccia in italiano e inglese.
+
 ## FilamentBox 2.5.0 · Scatole 0.1
 
 Nuova voce **Scatole** in «Crea»: fustelle su misura da stampare, piegare e tagliare.

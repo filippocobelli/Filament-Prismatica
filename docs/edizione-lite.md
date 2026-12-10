@@ -66,6 +66,10 @@ Si apre dalla voce **Crea** in basso → **QR**: piastrine, portachiavi e targhe
 
 Si apre da **Crea → Scatole**: fustelle su misura per scatole postali, astucci, scatole americane e vassoi, in PDF 1:1, SVG, DXF o 3MF per la taglierina UMTS, anche offline. Guida: [scatole.md](scatole.md).
 
+## Solido nella Lite
+
+Si apre da **Crea → Solido**: trasforma un STL, 3MF o OBJ in un file STEP con facce vere (piani, cilindri, coni, sfere, raccordi), anche offline. Guida: [solido.md](solido.md).
+
 ## Scansione etichette con Claude
 
 Settings → **Claude AI** → incolla la chiave → Salva → Test. La chiave resta solo in quel browser. Dettagli e consigli di sicurezza: [claude-api.md](claude-api.md).
