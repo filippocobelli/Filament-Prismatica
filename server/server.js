@@ -1,5 +1,6 @@
-// FilamentBox server — v3.0.0
+// FilamentBox server — v3.0.1
 // CHANGELOG
+// v3.0.1 — fine stampa registrata una volta sola anche se HA ripete lo stato «finish» (riconnessioni); log eliminabili con il peso restituito alla bobina; slot letto dal tracker non più chiamato «external»; conteggio stampe reale
 // v3.0.0 — due edizioni sole: Lite (browser) e Server (questo file). FB_EDITION=smart non toglie più niente: nasconde solo «Crea» finché non lo riattivi in Impostazioni
 // v2.6.0 — Solido (da STL/3MF/OBJ a STEP con facce vere: piani, cilindri, coni, sfere, raccordi) su /solido/
 // v2.5.0 — Scatole (fustelle su misura: postale, americana, astuccio, vassoio; PDF 1:1, SVG, DXF, 3MF per la taglierina UMTS) su /scatole/
@@ -46,7 +47,7 @@ const crypto = require('crypto');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3025;
-const VERSION = '3.0.0';
+const VERSION = '3.0.1';
 // v3.0.0: una sola edizione server. Il vecchio FB_EDITION=smart resta valido e parte con «Crea» nascosto.
 const EDITION = 'server';
 const CREATE_DEFAULT = (process.env.FB_EDITION || '').toLowerCase() !== 'smart' && process.env.FB_SHOW_CREATE !== '0';
@@ -354,7 +355,7 @@ app.get('/api/stats', (req, res) => {
   const matCount = {};
   spools.forEach(sp => { matCount[sp.material] = (matCount[sp.material]||0)+1; });
   const mostUsed = Object.entries(matCount).sort((a,b)=>b[1]-a[1])[0]?.[0]||'-';
-  res.json({ totalSpools: spools.length, totalWeight, mostUsed,
+  res.json({ totalSpools: spools.length, totalWeight, mostUsed, totalLogs: (db.printLogs||[]).length,
     toReorder: spools.filter(sp=>sp.status==='low'||sp.status==='empty').length,
     runningLow: spools.filter(sp=>sp.status==='low').length });
 });
@@ -385,6 +386,23 @@ app.post('/api/print-logs/:logId/assign', (req, res) => {
   res.json({ ok: true, spoolName: log.spoolName, usedWeight: log.usedWeight });
 });
 
+// v3.0.1: elimina un log (es. una stampa registrata due volte). Se il log aveva tolto grammi a una bobina
+// ancora in magazzino, li restituisce; i log RFID impostano il peso letto dall'AMS e non vengono restituiti.
+app.delete('/api/print-logs/:logId', (req, res) => {
+  const db = readDB();
+  const i = (db.printLogs||[]).findIndex(l => l.id === req.params.logId);
+  if (i < 0) return res.status(404).json({ error: 'Log non trovato' });
+  const log = db.printLogs[i];
+  let restored = 0;
+  if (log.spoolId && log.source !== 'ha_webhook_rfid') {
+    const sp = db.spools.find(s => s.id === log.spoolId);
+    if (sp) { sp.remainingWeight = Math.round(Math.min(sp.totalWeight || Infinity, sp.remainingWeight + (log.usedWeight || 0))); updateSpoolStatus(sp); restored = log.usedWeight || 0; }
+  }
+  db.printLogs.splice(i, 1);
+  writeDB(db);
+  res.json({ ok: true, restored });
+});
+
 // ── Webhook token ─────────────────────────────────────────
 app.get('/api/webhook-token', (req, res) => res.json({ token: readDB().webhookToken }));
 
@@ -403,6 +421,21 @@ app.post('/api/webhook/print-done', (req, res) => {
   const grams = parseFloat(req.body.grams)||0;
   if (grams <= 0) return res.status(400).json({ error: 'Invalid grams' });
   if (isDuplicateWebhook(`print:${req.body.print_name||''}:${grams}`)) return res.json({ ok:true, duplicate:true });
+  // v3.0.1: HA rimanda «finish» quando la stampante si riconnette (anche ore dopo). Se l'ultima stampa registrata
+  // ha lo stesso nome e gli stessi grammi e da allora non è partita nessuna stampa, è la stessa: non si registra di nuovo.
+  {
+    const pn = req.body.print_name || req.body.printName || '';
+    const last = [...(db.printLogs || [])].reverse().find(l => String(l.source || '').startsWith('ha_webhook'));
+    if (last && (last.printName || '') === pn && Math.abs((last.usedWeight || 0) - grams) < 0.05 && !last.restoredDuplicate) {
+      const lastAt = Date.parse(last.date) || 0;
+      const startedAfter = Math.max(printTrack.lastRunningAt || 0, db.lastPrintStartAt || 0) > lastAt;
+      const tracked = !!(printTrack.lastRunningAt || db.lastPrintStartAt);
+      if (!startedAfter && (tracked || Date.now() - lastAt < 3 * 3600 * 1000)) {
+        console.log(`[webhook] «${pn}» ${grams} g già registrata il ${last.date}: ripetizione di HA ignorata`);
+        return res.json({ ok: true, duplicate: true, reason: 'same-print' });
+      }
+    }
+  }
   let activeSlot = parseInt(req.body.active_slot);
   if (!(activeSlot >= 1 && activeSlot <= 4)) activeSlot = null;
   // A fine stampa HA mette tutti gli slot active:false → usa lo slot visto durante la stampa
@@ -412,7 +445,7 @@ app.post('/api/webhook/print-done', (req, res) => {
     slotSource = 'tracker';
   }
   const slotRemainPct = req.body.slot_remain_pct!==undefined ? parseFloat(req.body.slot_remain_pct) : -1;
-  const extra = { meters: parseFloat(req.body.meters)||null, amsSlot: activeSlot, slotName: useExt ? 'external' : (req.body.slot_name||null), slotSource };
+  const extra = { meters: parseFloat(req.body.meters)||null, amsSlot: activeSlot, slotName: useExt ? 'external' : (slotSource === 'tracker' ? `AMS ${activeSlot}` : (req.body.slot_name||null)), slotSource };
   const printName = req.body.print_name||req.body.printName||'';
   let idx = activeSlot!==null ? db.spools.findIndex(s=>s.amsSlot===activeSlot)
           : useExt ? db.spools.findIndex(s=>s.printerSlot==='p1s_ext') : -1;
@@ -749,7 +782,7 @@ app.get('/api/ha-ams-slots', async (req, res) => {
 // ── Deduplicazione webhook ────────────────────────────────
 // ── Tracciamento slot attivo durante la stampa (v1.5.1) ──
 const RUNNING_STATES = ['running', 'prepare', 'pause'];
-const printTrack = { running: false, counts: {}, best: null, bestAt: null };
+const printTrack = { running: false, counts: {}, best: null, bestAt: null, lastRunningAt: 0 };
 
 async function haState(cfg, id) {
   const controller = new AbortController();
@@ -766,7 +799,11 @@ async function pollActiveSlot() {
   const st = await haState(cfg, cfg.entities.printStatus);
   if (!st) return;
   if (!RUNNING_STATES.includes(st.state)) { printTrack.running = false; return; }
-  if (!printTrack.running) { printTrack.running = true; printTrack.counts = {}; } // nuova stampa
+  printTrack.lastRunningAt = Date.now();
+  if (!printTrack.running) { // nuova stampa
+    printTrack.running = true; printTrack.counts = {};
+    try { const db = readDB(); db.lastPrintStartAt = Date.now(); writeDB(db); } catch (e) {}
+  }
   const ids = [[1, cfg.entities.slot1], [2, cfg.entities.slot2], [3, cfg.entities.slot3], [4, cfg.entities.slot4], ['ext', cfg.entities.external]];
   for (const [key, id] of ids) {
     const d = await haState(cfg, id);

@@ -170,8 +170,8 @@ Campi non visibili: null. Solo JSON.`;
   });
   on('DELETE', '/api/locations/:name', ([name]) => { name = decodeURIComponent(name); const db = readDB(); db.locations = db.locations.filter(l => l.name !== name); db.spools.forEach(s => { if ((s.location || '').trim() === name) s.location = ''; }); writeDB(db); return [200, { ok: true }]; });
   on('GET', '/api/stats', () => {
-    const sp = readDB().spools, mat = {}; sp.forEach(s => { mat[s.material] = (mat[s.material] || 0) + 1; });
-    return [200, { totalSpools: sp.length, totalWeight: sp.reduce((a, s) => a + s.remainingWeight, 0), mostUsed: (Object.entries(mat).sort((a, b) => b[1] - a[1])[0] || ['-'])[0],
+    const db0 = readDB(), sp = db0.spools, mat = {}; sp.forEach(s => { mat[s.material] = (mat[s.material] || 0) + 1; });
+    return [200, { totalLogs: (db0.printLogs || []).length, totalSpools: sp.length, totalWeight: sp.reduce((a, s) => a + s.remainingWeight, 0), mostUsed: (Object.entries(mat).sort((a, b) => b[1] - a[1])[0] || ['-'])[0],
       toReorder: sp.filter(s => s.status === 'low' || s.status === 'empty').length, runningLow: sp.filter(s => s.status === 'low').length }];
   });
   // bobine finite (v2.4.0, come il server)
@@ -200,6 +200,12 @@ Campi non visibili: null. Solo JSON.`;
     const s = db.spools.find(x => x.id === b.spoolId); if (!s) return [404, { error: 'Bobina non trovata' }];
     s.remainingWeight = Math.round(Math.max(0, s.remainingWeight - log.usedWeight)); updateSpoolStatus(s);
     log.spoolId = s.id; log.spoolName = `${s.brand} ${s.name}`; writeDB(db); return [200, { ok: true, spoolName: log.spoolName, usedWeight: log.usedWeight }];
+  });
+  on('DELETE', '/api/print-logs/:id', ([id]) => {
+    const db = readDB(), i = db.printLogs.findIndex(l => l.id === id); if (i < 0) return [404, { error: 'Log non trovato' }];
+    const log = db.printLogs[i]; let restored = 0;
+    if (log.spoolId && log.source !== 'ha_webhook_rfid') { const s = db.spools.find(x => x.id === log.spoolId); if (s) { s.remainingWeight = Math.round(Math.min(s.totalWeight || Infinity, s.remainingWeight + (log.usedWeight || 0))); updateSpoolStatus(s); restored = log.usedWeight || 0; } }
+    db.printLogs.splice(i, 1); writeDB(db); return [200, { ok: true, restored }];
   });
   // AMS senza Home Assistant: gli slot sono quelli assegnati a mano alle bobine
   on('GET', '/api/ha-ams-slots', () => {

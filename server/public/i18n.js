@@ -140,7 +140,10 @@ window.FB_PAIRS = [
   ['Elimina', 'Delete'], ['consumo registrato tutto', 'all usage logged'],
   ['Rimettere questa bobina nell\'inventario?', 'Put this spool back in the inventory?'], ['Bobina ripristinata', 'Spool restored'],
   ['Eliminare la bobina dall\'archivio? Sparirà anche dalle statistiche', 'Delete the spool from the archive? It also disappears from the statistics'], ['Eliminata dall\'archivio', 'Deleted from the archive'],
-  ['Bobina', 'Spool'], ['Non disponibile nell\'edizione Lite (serve l\'edizione Server)', 'Not available in the Lite edition (it needs the Server edition)'], ['Italiano', 'Italiano'], ['English', 'English'],
+  ['Bobina', 'Spool'], ['Nella stampante', 'In the printer'], ['Slot nella stampante', 'Printer slot'], ['Stampa eliminata', 'Print deleted'], ['Doppioni eliminati', 'Duplicates deleted'], ['Forse è', 'Maybe it is'], ['Associa', 'Link'],
+  ['Tocca per scegliere un\'altra bobina', 'Tap to choose another spool'], ['Associa gli slot in Stampante', 'Link the slots in Printer'],
+  ['Nessuno slot dell\'AMS è associato a una bobina: le stampe arrivano qui da assegnare a mano', 'No AMS slot is linked to a spool: prints land here to be assigned by hand'],
+  ['Eliminare questa stampa dall\'elenco?', 'Delete this print from the list?'], ['Non disponibile nell\'edizione Lite (serve l\'edizione Server)', 'Not available in the Lite edition (it needs the Server edition)'], ['Italiano', 'Italiano'], ['English', 'English'],
   // mesi (grafico per mese)
   ['gen', 'Jan'], ['feb', 'Feb'], ['mar', 'Mar'], ['apr', 'Apr'], ['mag', 'May'], ['giu', 'Jun'], ['lug', 'Jul'], ['ago', 'Aug'], ['set', 'Sep'], ['ott', 'Oct'], ['nov', 'Nov'], ['dic', 'Dec'],
 ];
@@ -156,6 +159,11 @@ window.FB_PAIRS.push(
   ['Stampe recenti', 'Recent prints'], ['Senza nome', 'Unnamed'], ['Nessuno slot', 'No slot'], ['rimanenti', 'remaining'], ['Ugello', 'Nozzle'], ['Piatto', 'Bed']
 );
 window.FB_RX = [
+  [/^Registrata (\d+) volte: probabilmente una sola stampa ripetuta da Home Assistant$/, 'Logged $1 times: probably one print that Home Assistant sent again', null, null],
+  [/^Tieni una, elimina le altre (\d+)$/, 'Keep one, delete the other $1', null, null],
+  [/^Eliminare questa stampa\? I ([\d.]+) g tornano alla bobina$/, 'Delete this print? The $1 g go back to the spool', null, null],
+  [/^Eliminare le altre (\d+) registrazioni\? Resta la più vecchia; i grammi tolti in più tornano alle bobine$/, 'Delete the other $1 entries? The oldest stays; the extra grams go back to the spools', null, null],
+  [/^Doppioni eliminati, (\d+) g restituiti$/, 'Duplicates deleted, $1 g given back', null, null],
   [/^(\d+) bobin[ae] finit[ae] · i grafici sono in Statistiche$/, '$1 finished · charts are in Statistics', null, null],
   [/^(\d+) in esaurimento$/, '$1 running low', /^(\d+) running low$/, '$1 in esaurimento'],
   [/^nessuna in esaurimento$/, 'none running low', null, null],

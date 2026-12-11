@@ -4,7 +4,7 @@ Le tue bobine in un posto solo, la stampante collegata e sei strumenti per crear
 
 ![FilamentBox su computer e telefono: il magazzino con la parete delle bobine e la pagina Crea](site/img/hero-it.webp)
 
-Versione **3.0.0** · Prismatica **1.13** · Tratto **0.9** · Strati **0.1.1** · QR **0.1** · Scatole **0.1** · Solido **0.1**
+Versione **3.0.1** · Prismatica **1.13** · Tratto **0.9** · Strati **0.1.1** · QR **0.1** · Scatole **0.1** · Solido **0.1**
 
 [Apri FilamentBox nel browser](https://lab.cobelli.uk/Filament-Prismatica/app/?lang=it) · [Pagina del progetto](https://lab.cobelli.uk/Filament-Prismatica/it/) · [☕ Supporta il progetto su Ko-fi](https://ko-fi.com/filippocobelli) · *[English page](https://lab.cobelli.uk/Filament-Prismatica/)*
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FilamentBox frontend v3.0.0 — v3.0.0: due edizioni (Lite e Server), barra a cinque voci (Magazzino con Bobine · Scaffali · Finite, Stampante con AMS e collegamenti, Crea come pagina con gli strumenti per tipo di lavoro, Statistiche, Impostazioni), grafica nei colori del marchio, parete delle bobine, italiano o inglese per tutta l'app · v2.6.0: nuova voce «Solido» in Crea (da STL/3MF/OBJ a STEP con facce vere, spigoli esatti, anteprima colorata per tipo di superficie) · v2.5.0: nuova voce «Scatole» in Crea (fustelle su misura con pieghe e tagli, PDF/SVG/DXF e 3MF per la taglierina UMTS) · v2.4.0: tasto «Bobina finita» nella scheda, archivio delle finite e statistiche (mesi, materiali, colori, marche, consumi non registrati) · v2.3.1: barra in basso più corta, Prismatica, Tratto, Strati e QR raccolti nella voce «Crea» · v2.3.0: nuova voce «QR» (piastrine e portachiavi con QR code, testo sotto, supporti da tavolo 90°/45°/30°, tasca NFC 25 mm con pausa, QR 0.1) · v2.2.0: nuova voce «Strati» (lettere con un'illustrazione dentro, a colori per altezza, Strati 0.1) · v2.1.11: il badge mostra subito la versione vera (prima restava «v2.0.4» finché non si caricavano le impostazioni Claude) · v2.1.10: Tratto 0.9 · v2.1.9: Tratto 0.8.2, ricerca e curve · v2.1.8: Tratto 0.8.1, mappe più veloci · v2.1.7: Tratto 0.8, piantine · v2.1.6: Tratto 0.7, effetti e nuovi stili · v2.1.5: Tratto 0.6, nuovi generativi · v2.1.4: Tratto 0.5 a più colori · v2.1.3: Tratto 0.4 anche in inglese · v2.1.2: titolo sito con Tratto · v2.1.1: Tratto 0.3, tavole tecniche · v2.1.0: nuova voce «Tratto» (plotter e taglio con il kit UMTS, Tratto 0.2) · v2.0.10: solo versione (Prismatica 1.13) · v2.0.9: solo versione (Prismatica 1.12) · v2.0.8: solo versione (Prismatica 1.11) · v2.0.7: solo versione (Prismatica 1.10) · v2.0.6: solo versione (Prismatica 1.9) · v2.0.5: solo versione (Prismatica 1.8) · v2.0.4: sezione «Supporta il progetto» (Ko-fi) in Settings · v2.0.3: solo versione · v2.0.2: solo versione · v2.0.1: solo versione · v2.0.0: edizioni Lite/Smart/Full (window.FB_EDITION), Claude AI e backup in Settings, entità HA configurabili, percorsi relativi · v1.7.0: v1.7.0: import bobine da fattura PDF (Bambu Lab) · v1.6.1: Prismatica v1.5 · v1.6.0: link a Prismatica nella barra in basso · v1.5.1: solo versione (fix consumi lato server) · v1.5.0: vista Scaffali + stato sigillata/aperta -->
+<!-- FilamentBox frontend v3.0.1 — v3.0.1: stampe ripetute raggruppate con «elimina doppioni», log eliminabili, avviso quando gli slot AMS non sono associati, suggerimento di bobina sugli slot liberi, parete delle bobine ordinata per colore, automazione HA che parte solo da una stampa in corso · v3.0.0: due edizioni (Lite e Server), barra a cinque voci (Magazzino con Bobine · Scaffali · Finite, Stampante con AMS e collegamenti, Crea come pagina con gli strumenti per tipo di lavoro, Statistiche, Impostazioni), grafica nei colori del marchio, parete delle bobine, italiano o inglese per tutta l'app · v2.6.0: nuova voce «Solido» in Crea (da STL/3MF/OBJ a STEP con facce vere, spigoli esatti, anteprima colorata per tipo di superficie) · v2.5.0: nuova voce «Scatole» in Crea (fustelle su misura con pieghe e tagli, PDF/SVG/DXF e 3MF per la taglierina UMTS) · v2.4.0: tasto «Bobina finita» nella scheda, archivio delle finite e statistiche (mesi, materiali, colori, marche, consumi non registrati) · v2.3.1: barra in basso più corta, Prismatica, Tratto, Strati e QR raccolti nella voce «Crea» · v2.3.0: nuova voce «QR» (piastrine e portachiavi con QR code, testo sotto, supporti da tavolo 90°/45°/30°, tasca NFC 25 mm con pausa, QR 0.1) · v2.2.0: nuova voce «Strati» (lettere con un'illustrazione dentro, a colori per altezza, Strati 0.1) · v2.1.11: il badge mostra subito la versione vera (prima restava «v2.0.4» finché non si caricavano le impostazioni Claude) · v2.1.10: Tratto 0.9 · v2.1.9: Tratto 0.8.2, ricerca e curve · v2.1.8: Tratto 0.8.1, mappe più veloci · v2.1.7: Tratto 0.8, piantine · v2.1.6: Tratto 0.7, effetti e nuovi stili · v2.1.5: Tratto 0.6, nuovi generativi · v2.1.4: Tratto 0.5 a più colori · v2.1.3: Tratto 0.4 anche in inglese · v2.1.2: titolo sito con Tratto · v2.1.1: Tratto 0.3, tavole tecniche · v2.1.0: nuova voce «Tratto» (plotter e taglio con il kit UMTS, Tratto 0.2) · v2.0.10: solo versione (Prismatica 1.13) · v2.0.9: solo versione (Prismatica 1.12) · v2.0.8: solo versione (Prismatica 1.11) · v2.0.7: solo versione (Prismatica 1.10) · v2.0.6: solo versione (Prismatica 1.9) · v2.0.5: solo versione (Prismatica 1.8) · v2.0.4: sezione «Supporta il progetto» (Ko-fi) in Settings · v2.0.3: solo versione · v2.0.2: solo versione · v2.0.1: solo versione · v2.0.0: edizioni Lite/Smart/Full (window.FB_EDITION), Claude AI e backup in Settings, entità HA configurabili, percorsi relativi · v1.7.0: v1.7.0: import bobine da fattura PDF (Bambu Lab) · v1.6.1: Prismatica v1.5 · v1.6.0: link a Prismatica nella barra in basso · v1.5.1: solo versione (fix consumi lato server) · v1.5.0: vista Scaffali + stato sigillata/aperta -->
 <html lang="it">
 <head>
 <meta charset="UTF-8">
@@ -15,7 +15,7 @@
 <script src="i18n.js"></script>
 <script>
   // Edizione (v3.0.0): Lite (nel browser, senza server) o Server. Il server o la build Lite la impostano.
-  window.FB_EDITION = window.FB_EDITION || { name: 'server', version: '3.0.0', features: ['ha', 'nfc', 'server', 'prismatica', 'tratto', 'strati', 'qr', 'scatole', 'solido'], createDefault: true };
+  window.FB_EDITION = window.FB_EDITION || { name: 'server', version: '3.0.1', features: ['ha', 'nfc', 'server', 'prismatica', 'tratto', 'strati', 'qr', 'scatole', 'solido'], createDefault: true };
   // «Crea» si può nascondere da Impostazioni (chi usa solo l'inventario)
   window.FB_SHOW_CREATE = () => { try { const v = localStorage.getItem('fb.showCreate'); if (v === '1' || v === '0') return v === '1'; } catch (e) {} return window.FB_EDITION.createDefault !== false; };
   window.FB_HAS = (f) => window.FB_EDITION.features.includes(f);
@@ -502,6 +502,21 @@ a{color:var(--accent)}
 .links summary::after{content:'›';margin-left:auto;font-size:18px;transition:transform .2s;color:var(--text3)}
 .links[open] summary::after{transform:rotate(90deg)}
 .links summary small{font-weight:500;color:var(--text3)}
+.count-badge{display:inline-block;background:var(--brass-soft);color:#6f5414;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700}
+.status-badge.warnb{position:static;display:inline-block;background:#d97706;color:#fff}
+.dup-note{font-size:12.5px;color:var(--text2);background:var(--brass-soft);border-radius:10px;padding:8px 10px;margin-top:8px;line-height:1.4}
+.log-acts{display:flex;gap:12px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.btn-outline.mini{width:auto;padding:5px 12px;font-size:12px}
+.link-btn{border:0;background:none;padding:0;font:700 12.5px var(--font);color:var(--accent);text-decoration:underline;cursor:pointer}
+.link-btn.quiet{color:var(--text3);font-weight:600}
+.notice{font-size:13.5px;line-height:1.45;background:var(--accent-soft);border:1px solid #cfe0d3;border-radius:12px;padding:10px 12px;margin:0 0 12px;color:var(--text)}
+.ams-suggest{display:flex;align-items:center;gap:10px;margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--accent-soft);font-size:13px}
+.ams-suggest i{width:14px;height:14px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.15)}
+.ams-suggest span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ams-suggest button{flex:none;border:0;border-radius:8px;background:var(--accent);color:#fff;font:700 12.5px var(--font);padding:6px 12px;cursor:pointer}
+.ams-row{justify-content:space-between;margin-top:10px;padding-top:8px}
+.ams-row .ams-select{flex:none;width:auto;min-width:120px;padding:5px 10px;font-size:12.5px;border-width:1px;border-radius:999px;background:var(--surface2)}
+.ams-row .ams-select:not(.has-slot){color:var(--text3)}
 .version-badge{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* schermi grandi: barra laterale verde con il marchio */
@@ -1134,9 +1149,9 @@ async function loadSpools(){
 }
 
 // v3.0.0: bobina vista di lato per la parete: il filamento è un anello che si assottiglia man mano che si consuma
-function wallSVG(color,pct){
+function wallSVG(color,pct,size){
   const R=22,hub=8.5,r=hub+(R-1.5-hub)*Math.max(0,Math.min(1,pct)),w=Math.max(.6,r-hub);
-  return `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="${R}" fill="#fff" stroke="rgba(28,36,32,.16)" stroke-width="1.2"/>`+
+  return `<svg viewBox="0 0 48 48"${size?` width="${size}" height="${size}"`:''} aria-hidden="true"><circle cx="24" cy="24" r="${R}" fill="#fff" stroke="rgba(28,36,32,.16)" stroke-width="1.2"/>`+
     `<circle cx="24" cy="24" r="${hub+w/2}" fill="none" stroke="${color}" stroke-width="${w}"/>`+
     `<circle cx="24" cy="24" r="${r}" fill="none" stroke="rgba(28,36,32,.18)" stroke-width=".8"/>`+
     `<circle cx="24" cy="24" r="${hub}" fill="#f1efe8" stroke="rgba(28,36,32,.22)" stroke-width="1"/><circle cx="24" cy="24" r="3.2" fill="#fff" stroke="rgba(28,36,32,.3)"/></svg>`;
@@ -1145,7 +1160,10 @@ function renderWall(){
   // v3.0.0: tutte le bobine in una riga, colore e quantità rimasta a colpo d'occhio
   const w=document.getElementById('spoolWall'); if(!w) return;
   const order=['PLA','PETG','ABS','TPU','ASA','Nylon'];
-  const list=spools.slice().sort((a,b)=>((order.indexOf(a.material)+99)%99)-((order.indexOf(b.material)+99)%99)||String(a.colorHex).localeCompare(String(b.colorHex)));
+  // ordinate per colore come una tavolozza: tinte dal rosso al viola, poi i neutri dal bianco al nero
+  const hsl=h=>{const m=/^#?([0-9a-f]{6})/i.exec(h||'');if(!m)return[0,0,.5];const n=parseInt(m[1],16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;if(!d)return[0,0,l];const sa=d/(1-Math.abs(2*l-1));let hu=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;return[(hu*60+360)%360,sa,l];};
+  const key=s=>{const [h,sa,l]=hsl(s.colorHex);return sa<.18||l<.1||l>.93?1000+(1-l)*100:h;};
+  const list=spools.slice().sort((a,b)=>key(a)-key(b));
   w.innerHTML=list.length>1&&currentFilter==='all'?list.map(s=>{const pct=s.totalWeight>0?s.remainingWeight/s.totalWeight:0;return `<button type="button" onclick="openDetail('${s.id}')" title="${(s.brand||'')+' '+(s.colorName||s.name||'')} · ${wLabel(s.remainingWeight)}">${wallSVG(s.colorHex,pct)}<span>${Math.round(pct*100)}%</span></button>`;}).join(''):'';
 }
 function renderSpools(){
@@ -1221,7 +1239,7 @@ function spoolCardHTML(s){
     ? `<span class="status-badge" style="background:var(--text);color:#fff;${badgeCount>0?`top:${14+badgeCount*30}px;`:''}">🏷️ Tag</span>` : '';
 
   // AMS slot select options
-  const slotOpts=['<option value="">— No slot —</option>',
+  const slotOpts=['<option value="">—</option>',
     [1,2,3,4].map(n=>`<option value="${n}" ${s.amsSlot===n?'selected':''}>AMS Slot ${n}</option>`).join(''),
     `<option value="ext" ${s.printerSlot==='p1s_ext'?'selected':''}>Bobina Esterna</option>`
   ].join('');
@@ -1241,17 +1259,16 @@ function spoolCardHTML(s){
         <div class="spool-weight">${wLabel(s.remainingWeight)} <span class="spool-weight-label">remaining</span></div>
         <div class="spool-bar"><div class="spool-bar-fill" style="width:${Math.max(2,pct*100)}%;background:${s.colorHex}"></div></div>
       </div>
-      <div class="spool-svg-wrap">${spoolSVG(s.colorHex,pct)}</div>
+      <div class="spool-svg-wrap">${wallSVG(s.colorHex,pct,80)}</div>
       ${badge}
       ${newBadge}
       ${tagBadge}
     </div>
     <div class="ams-row">
-      <div class="ams-row-label">🖨️ P1S:</div>
-      <select class="ams-select ${hasSlot?'has-slot':''}" id="amsSelect_${s.id}" onchange="onAmsSelectChange('${s.id}',this)">
+      <div class="ams-row-label">Nella stampante</div>
+      <select class="ams-select ${hasSlot||s.printerSlot==='p1s_ext'?'has-slot':''}" id="amsSelect_${s.id}" aria-label="Slot nella stampante" onchange="onAmsSelectChange('${s.id}',this);saveAmsSlot('${s.id}')">
         ${slotOpts}
       </select>
-      <button class="ams-save-btn" onclick="saveAmsSlot('${s.id}')">Save</button>
     </div>
   </div>`;
 }
@@ -1296,7 +1313,7 @@ async function openDetail(id){
       <div><div class="modal-subtitle">Filament Details</div><div class="modal-title">${s.name||s.material}</div></div>
       <button onclick="openEdit('${s.id}')" style="background:var(--surface2);border:none;border-radius:10px;padding:9px 13px;font-size:13px;font-weight:600;cursor:pointer;color:var(--text2)">Edit</button>
     </div>
-    <div style="display:flex;justify-content:center;padding:16px 0 8px">${spoolSVG(s.colorHex,pct,120)}</div>
+    <div style="display:flex;justify-content:center;padding:16px 0 8px">${wallSVG(s.colorHex,pct,130)}</div>
     <div style="text-align:center;font-size:19px;font-weight:800;margin-bottom:3px">${wLabel(s.remainingWeight)}</div>
     <div style="text-align:center;font-size:12px;color:var(--text3);margin-bottom:14px">Estimated remaining</div>
     ${slotInfo}
@@ -1626,7 +1643,7 @@ async function loadAMSView(){
 
   const [amsRes,spRes]=await Promise.all([fetch('/api/ha-ams-slots'),fetch('/api/spools')]);
   const amsData=await amsRes.json();
-  amsSpoolsCache=await spRes.json();
+  amsSpoolsCache=await spRes.json(); AMS_SUG.clear();
 
   { const lb=document.getElementById('linksBox'); if(lb&&amsData.error&&!lb.dataset.auto){lb.open=true;lb.dataset.auto='1';} }
   if(amsData.error){
@@ -1679,9 +1696,28 @@ async function loadAMSView(){
         <div class="ams-slot-pct">${pctLabel}</div>
       </div>
       ${pct!==null?`<div class="ams-slot-bar"><div class="ams-slot-bar-fill" style="width:${pct}%;background:${barColor}"></div></div>`:''}
-      <div class="ams-slot-tap-hint">Tocca per cambiare bobina associata</div>
+      ${bound?'':suggestHtml(slotNum,liveSlot)}
+      <div class="ams-slot-tap-hint">${bound?'Tocca per cambiare bobina associata':'Tocca per scegliere un\'altra bobina'}</div>
     </div>`;
   }).join('');
+}
+
+// v3.0.1: per uno slot non associato propone la bobina più simile (materiale, colore, nome) tra quelle libere
+function suggestFor(live){
+  const hx=h=>{const m=/^#?([0-9a-f]{6})/i.exec(h||'');if(!m)return null;const n=parseInt(m[1],16);return[n>>16&255,n>>8&255,n&255];};
+  const lc=hx(live.color),words=String(live.name||'').toLowerCase().split(/\s+/).filter(w=>w.length>2&&!['generic','pla','petg','abs','tpu','bambu','lab','basic'].includes(w));
+  let best=null,bs=0;
+  for(const sp of amsSpoolsCache){ if(sp.amsSlot||AMS_SUG.has(sp.id)) continue;
+    let sc=0; if(live.type&&sp.material&&sp.material.toUpperCase()===String(live.type).toUpperCase()) sc+=3; else if(live.type) continue;
+    const c=hx(sp.colorHex); if(lc&&c){const d=Math.hypot(lc[0]-c[0],lc[1]-c[1],lc[2]-c[2]); if(d<40) sc+=4; else if(d<90) sc+=2; else continue;}
+    const nm=((sp.brand||'')+' '+(sp.name||'')+' '+(sp.colorName||'')).toLowerCase(); sc+=words.filter(w=>nm.includes(w)).length*2;
+    if(sc>bs){bs=sc;best=sp;} }
+  return bs>=5?best:null;
+}
+const AMS_SUG=new Set();
+function suggestHtml(slotNum,live){
+  const sp=suggestFor(live); if(!sp) return ''; AMS_SUG.add(sp.id);
+  return `<div class="ams-suggest" onclick="event.stopPropagation()"><i style="background:${sp.colorHex}"></i><span>Forse è <b>${sp.brand||''} ${sp.name||sp.material}</b>${sp.colorName?' · '+sp.colorName:''}</span><button type="button" onclick="assignAMSSlot('${sp.id}',${slotNum})">Associa</button></div>`;
 }
 
 function openAMSPicker(slotNum){
@@ -1826,28 +1862,51 @@ async function loadStats(){
     return `<div class="bar-item"><div class="bar-label"><span>${m}</span><span>${wLabel(g)}</span></div>
       <div class="bar-bg"><div class="bar-fill" style="width:${(g/maxM*100).toFixed(1)}%;background:${MAT_COLORS[m]||'#888'}"></div></div></div>`;
   }).join('');
-  const logsHtml=logs.length?logs.map(l=>{
+  // v3.0.1: le stampe uguali una dopo l'altra (stesso nome, stessi grammi) diventano una riga sola con «×N»:
+  // spesso è Home Assistant che ha rimandato la fine stampa dopo una riconnessione
+  const groups=[];logs.forEach(l=>{const g=groups[groups.length-1];if(g&&(g[0].printName||'')===(l.printName||'')&&Math.abs((g[0].usedWeight||0)-(l.usedWeight||0))<.05)g.push(l);else groups.push([l]);});
+  const logRow=(l,count,ids)=>{
     const d=new Date(l.date).toLocaleDateString('it-IT');
     const tag=l.source==='ha_webhook_rfid'?'<span class="tag tag-rfid">📡 RFID</span>':
               l.source==='ha_webhook'?'<span class="tag tag-ha">🏠 HA</span>':'';
     const unassigned=!l.spoolId;
-    return `<div class="log-item">
-      <div><div class="log-name">${l.printName||'Unnamed'} ${tag}${unassigned?' <span class="status-badge" style="position:static;display:inline-block;background:#f59e0b;color:#fff">Non assegnato</span>':''}</div>
-        <div class="log-sub">${l.spoolName}${l.amsSlot?` · AMS ${l.amsSlot}`:''} · ${d}</div>
-        ${unassigned?`<button class="btn-outline" style="width:auto;padding:5px 12px;font-size:12px;margin-top:6px" onclick="openAssignLogPicker('${l.id}')">🔗 Assegna a bobina</button>`:''}
+    const where=l.spoolId?(l.spoolName+(l.amsSlot?` · AMS ${l.amsSlot}`:'')):(l.amsSlot?`AMS ${l.amsSlot}`:(l.slotName==='external'||!l.slotName?'Bobina esterna':l.slotName));
+    const dup=count>1?`<div class="dup-note">Registrata ${count} volte: probabilmente una sola stampa ripetuta da Home Assistant. <button class="link-btn" onclick="removeDuplicateLogs('${ids.slice(1).join(',')}',${count-1})">Tieni una, elimina le altre ${count-1}</button></div>`:'';
+    return `<div class="log-item${count>1?' dup':''}">
+      <div style="flex:1;min-width:0"><div class="log-name">${l.printName||'Unnamed'} ${tag}${count>1?` <span class="count-badge">×${count}</span>`:''}${unassigned?' <span class="status-badge warnb">Non assegnato</span>':''}</div>
+        <div class="log-sub">${where?where+' · ':''}${d}</div>
+        ${dup}
+        <div class="log-acts">${unassigned?`<button class="btn-outline mini" onclick="openAssignLogPicker('${l.id}')">🔗 Assegna a bobina</button>`:''}<button class="link-btn quiet" onclick="deleteLog('${l.id}',${l.spoolId&&l.source!=='ha_webhook_rfid'?1:0},${l.usedWeight||0})">Elimina</button></div>
       </div>
       <div class="log-used">−${l.usedWeight}g${l.meters?`<br><small style="font-size:10px;color:var(--text3)">${l.meters}m</small>`:''}</div>
     </div>`;
-  }).join(''):'<p style="color:var(--text3);font-size:14px;text-align:center;padding:16px">No prints logged yet.</p>';
+  };
+  // gli id del gruppo: il più vecchio resta (l'ultimo dell'elenco, che è dal più recente)
+  const logsHtml=groups.length?groups.map(g=>{const keep=g[g.length-1];return logRow(keep,g.length,[keep.id,...g.slice(0,-1).map(x=>x.id)]);}).join(''):'<p style="color:var(--text3);font-size:14px;text-align:center;padding:16px">No prints logged yet.</p>';
+  const unassignedN=logs.filter(l=>!l.spoolId).length;
+  const anyBound=all.some(s=>s.amsSlot);
+  const warn=FB_HAS('ha')&&unassignedN&&!anyBound?`<div class="notice">Nessuno slot dell'AMS è associato a una bobina: le stampe arrivano qui da assegnare a mano. <button class="link-btn" onclick="showView('AMS')">Associa gli slot in Stampante</button></div>`:'';
 
   document.getElementById('statsContent').innerHTML=tabs+`
     <div class="stats-strip" style="margin-bottom:14px">
       <div class="stat-card"><div class="stat-value">${all.length}</div><div class="stat-label">Total spools</div></div>
       <div class="stat-card"><div class="stat-value">${stats.totalWeight>=1000?(stats.totalWeight/1000).toFixed(1)+'kg':stats.totalWeight+'g'}</div><div class="stat-label">Total weight</div></div>
-      <div class="stat-card"><div class="stat-value">${logs.length}</div><div class="stat-label">Prints logged</div></div>
+      <div class="stat-card"><div class="stat-value">${stats.totalLogs!=null?stats.totalLogs:logs.length}</div><div class="stat-label">Prints logged</div></div>
     </div>
     <div class="section-card"><h3>By material</h3>${barsHtml||'<p style="color:var(--text3);font-size:13px">No data</p>'}</div>
-    <div class="section-card"><h3>Recent prints</h3>${logsHtml}</div>`;
+    <div class="section-card"><h3>Recent prints</h3>${warn}${logsHtml}</div>`;
+}
+
+async function deleteLog(id,restores,grams){
+  if(!confirm(restores?`Eliminare questa stampa? I ${grams} g tornano alla bobina.`:'Eliminare questa stampa dall\'elenco?'))return;
+  const r=await fetch(`/api/print-logs/${id}`,{method:'DELETE'});
+  if(!r.ok){showToast('Errore','error');return;}
+  showToast('Stampa eliminata','success');loadStats();loadSpools();
+}
+async function removeDuplicateLogs(ids,n){
+  if(!confirm(`Eliminare le altre ${n} registrazioni? Resta la più vecchia; i grammi tolti in più tornano alle bobine.`))return;
+  let g=0;for(const id of ids.split(',')){const r=await fetch(`/api/print-logs/${id}`,{method:'DELETE'});if(r.ok){const d=await r.json();g+=d.restored||0;}}
+  showToast(g?`Doppioni eliminati, ${Math.round(g)} g restituiti`:'Doppioni eliminati','success');loadStats();loadSpools();
 }
 
 // ── Settings ──────────────────────────────────────────────
@@ -1991,6 +2050,7 @@ alias: "FilamentBox - Registra stampa"
 trigger:
   - platform: state
     entity_id: ${E.printStatus}
+    from: "running"
     to: "finish"
 condition:
   - condition: template

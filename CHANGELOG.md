@@ -1,5 +1,13 @@
 # Storico delle versioni
 
+## FilamentBox 3.0.1
+
+- **Stampe registrate più volte**: Home Assistant rimanda la fine stampa quando la stampante si riconnette, e la stessa stampa finiva nell'elenco 5–10 volte (con i grammi tolti più volte se lo slot era associato). Ora il server la registra una volta sola e l'automazione generata parte solo da `running` a `finish`.
+- **Stampe recenti**: le ripetizioni diventano una riga sola con «×N» e il tasto «Tieni una, elimina le altre», che restituisce i grammi alle bobine. Ogni stampa si può eliminare.
+- Avviso in Statistiche quando nessuno slot AMS è associato a una bobina; sotto ogni slot libero, la bobina più simile da associare con un tocco.
+- Il conteggio «Stampe registrate» mostra il totale vero (prima si fermava a 50); lo slot letto durante la stampa non viene più chiamato «external».
+- Parete delle bobine ordinata per colore; stesso disegno della bobina nelle schede e nel dettaglio; slot della stampante nelle schede salvato appena lo scegli, senza tasto «Salva».
+
 ## FilamentBox 3.0.0
 
 Nuova organizzazione, nuova grafica, due edizioni.

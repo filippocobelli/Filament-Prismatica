@@ -34,11 +34,20 @@ L'indirizzo nel YAML è quello con cui hai aperto FilamentBox. Home Assistant de
 
 **Rigenera token** invalida il vecchio token del webhook: aggiorna anche il YAML in HA.
 
+### Stampe registrate più volte
+
+Home Assistant rimette lo stato a `finish` anche quando la stampante si riconnette (dopo lo standby o un riavvio), e prima della 3.0.1 ogni ripetizione diventava una stampa nuova. Ora succedono due cose:
+
+- l'automazione generata parte solo quando lo stato passa **da `running` a `finish`** (riga `from: "running"`): se hai un'automazione fatta prima della 3.0.1, copia di nuovo il YAML o aggiungi quella riga;
+- il server ignora una fine stampa con lo stesso nome e gli stessi grammi dell'ultima registrata, se nel frattempo non è partita un'altra stampa.
+
+Le ripetizioni già registrate si vedono in **Statistiche → Stampe recenti** come una riga sola con «×N»: **Tieni una, elimina le altre** le cancella e restituisce alle bobine i grammi tolti in più.
+
 ## Come viene scelta la bobina
 
 1. Durante la stampa il server legge ogni 20 secondi lo stato e gli slot, e si annota lo slot più usato (anche la bobina esterna).
 2. A fine stampa usa lo slot che HA indica come attivo; se nessuno lo è più, usa quello annotato.
 3. Toglie i grammi dalla bobina associata a quello slot. Per le Bambu Lab originali usa invece il residuo in percentuale letto dall'AMS.
-4. Se lo slot non ha una bobina associata, il consumo resta **da assegnare** in Statistics.
+4. Se lo slot non ha una bobina associata, il consumo resta **da assegnare** in Statistiche. Se nessuno slot è associato, Statistiche lo segnala; in **Stampante**, sotto ogni slot libero, FilamentBox propone la bobina più simile (materiale, colore, nome) da associare con un tocco.
 
 Il tracciamento mostra una stampa a un colore. Per le stampe multicolore il consumo viene attribuito allo slot più usato.
