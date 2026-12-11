@@ -4,7 +4,7 @@
 
 Scatole disegna la **fustella** di una scatola dalle misure interne: il contorno da tagliare e le linee da piegare. La stampi su carta in scala 1:1, la fai disegnare o tagliare dalla stampante con il kit UMTS di [Tratto](tratto.md), oppure la mandi a un laser.
 
-Versione 0.1. Si apre da **Crea → Scatole** in FilamentBox (edizioni Lite e Full) o da `scatole/index.html`. Interfaccia in italiano e inglese.
+Versione 0.1. Si apre da **Crea → Scatole** in FilamentBox (edizioni Lite e Server) o da `scatole/index.html`. Interfaccia in italiano e inglese.
 
 ## Tipi
 

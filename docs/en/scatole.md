@@ -4,7 +4,7 @@
 
 Scatole draws the **dieline** of a box from its inside size: the outline to cut and the lines to crease. Print it on paper at 1:1, let the printer draw or cut it with [Tratto](tratto.md)'s UMTS kit, or send it to a laser.
 
-Version 0.1. Open it from **Crea → Scatole** in FilamentBox (Lite and Full editions) or from `scatole/index.html`. Interface in Italian and English.
+Version 0.1. Open it from **Crea → Scatole** in FilamentBox (Lite and Server editions) or from `scatole/index.html`. Interface in Italian and English.
 
 ## Styles
 

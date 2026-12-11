@@ -47,7 +47,7 @@ Estrai i dati e rispondi SOLO con JSON valido, nessun testo fuori:
 Campi non visibili: null. Solo JSON.`;
   async function anthropic(body) {
     const c = claudeCfg();
-    if (!c.key) throw new Error('Chiave Claude non configurata: impostala in Settings → Claude AI');
+    if (!c.key) throw new Error('Chiave Claude non configurata: impostala in Impostazioni → Claude AI');
     const r = await origFetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-api-key': c.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
@@ -103,7 +103,7 @@ Campi non visibili: null. Solo JSON.`;
   }
 
   // ── rotte ──────────────────────────────────────────────
-  const NOT_IN_LITE = 'Non disponibile nell\'edizione Lite (serve l\'edizione Smart o Full con il server)';
+  const NOT_IN_LITE = 'Non disponibile nell\'edizione Lite (serve l\'edizione Server)';
   const R = [];
   const on = (method, pattern, fn) => R.push([method, new RegExp('^' + pattern.replace(/:[a-zA-Z]+/g, '([^/]+)') + '$'), fn]);
 

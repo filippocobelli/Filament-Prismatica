@@ -1,4 +1,4 @@
-# FilamentBox v2.6.0 — edizione FULL (Home Assistant + lettore NFC + Prismatica + Tratto + Strati + QR + Scatole + Solido)
+# FilamentBox v3.0.0 — edizione Server (inventario, Home Assistant, lettore NFC e tutti gli strumenti di «Crea»)
 # Copia il contenuto della cartella server/ in /opt/filamentbox sul server, poi crea lo stack.
 services:
   filamentbox:
@@ -10,9 +10,10 @@ services:
     ports:
       - "3025:3025"
     environment:
-      - FB_EDITION=full
-      # Chiave Claude per la scansione etichette (facoltativa, puoi anche inserirla da Settings)
+      # Chiave Claude per la scansione etichette (facoltativa, puoi anche inserirla da Impostazioni)
       - ANTHROPIC_API_KEY=
       # - ANTHROPIC_MODEL=claude-sonnet-5-5
+      # Solo inventario: togli il # qui sotto per partire con «Crea» nascosto (si riattiva da Impostazioni)
+      # - FB_SHOW_CREATE=0
     command: sh -c "npm install --omit=dev && node server.js"
     restart: unless-stopped

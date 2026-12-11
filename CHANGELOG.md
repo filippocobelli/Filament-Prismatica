@@ -1,5 +1,17 @@
 # Storico delle versioni
 
+## FilamentBox 3.0.0
+
+Nuova organizzazione, nuova grafica, due edizioni.
+
+- **Due edizioni**: Lite (nel browser) e Server. Smart e Full diventano una sola edizione Server con tutti gli strumenti; chi vuole solo l'inventario spegne «Mostra Crea» in Impostazioni. `FB_EDITION=smart` continua a funzionare e parte con Crea nascosto. Un solo `docker-compose.yml`.
+- **Barra a cinque voci**: Magazzino (schede Bobine, Scaffali, Finite), Stampante (AMS e Collegamenti con Home Assistant, lettore NFC e webhook), Crea, Statistiche, Impostazioni. Su computer diventa una barra laterale.
+- **Crea è una pagina**: strumenti divisi in *Stampa un oggetto* (Prismatica, Strati, QR), *Disegna e taglia* (Tratto, Scatole) e *File e CAD* (Solido), con gli ultimi usati in alto. Tornando da uno strumento si riapre la pagina da cui eri partito.
+- **Grafica nei colori del marchio** (verde bosco, carta, ottone) al posto del blu; caratteri di sistema, quindi niente più font scaricati da internet.
+- **Parete delle bobine**: tutte le bobine in una riga, ognuna col suo colore e l'anello di filamento che si assottiglia man mano che si consuma.
+- **Italiano o inglese per tutta l'app**: prima l'interfaccia mescolava le due lingue. La scelta in Impostazioni vale anche negli strumenti.
+- Statistiche e Finite con le stesse schede del Magazzino; i testi che rimandavano a «Settings» ora indicano dove sono davvero le cose.
+
 ## FilamentBox 2.6.0 · Solido 0.1
 
 Nuova voce **Solido** in «Crea»: da STL, 3MF o OBJ a un file **STEP** con facce vere, come se il pezzo fosse stato disegnato al CAD.

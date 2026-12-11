@@ -1,5 +1,6 @@
-// FilamentBox server — v2.6.0
+// FilamentBox server — v3.0.0
 // CHANGELOG
+// v3.0.0 — due edizioni sole: Lite (browser) e Server (questo file). FB_EDITION=smart non toglie più niente: nasconde solo «Crea» finché non lo riattivi in Impostazioni
 // v2.6.0 — Solido (da STL/3MF/OBJ a STEP con facce vere: piani, cilindri, coni, sfere, raccordi) su /solido/
 // v2.5.0 — Scatole (fustelle su misura: postale, americana, astuccio, vassoio; PDF 1:1, SVG, DXF, 3MF per la taglierina UMTS) su /scatole/
 // v2.4.0 — bobine finite: tasto «Finita» nella scheda, archivio /api/finished con grammi non registrati,
@@ -45,24 +46,20 @@ const crypto = require('crypto');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3025;
-const VERSION = '2.6.0';
-const EDITION = (process.env.FB_EDITION || 'full').toLowerCase() === 'smart' ? 'smart' : 'full';
-const FEATURES = EDITION === 'smart' ? ['ha', 'nfc', 'server'] : ['ha', 'nfc', 'server', 'prismatica', 'tratto', 'strati', 'qr', 'scatole', 'solido'];
+const VERSION = '3.0.0';
+// v3.0.0: una sola edizione server. Il vecchio FB_EDITION=smart resta valido e parte con «Crea» nascosto.
+const EDITION = 'server';
+const CREATE_DEFAULT = (process.env.FB_EDITION || '').toLowerCase() !== 'smart' && process.env.FB_SHOW_CREATE !== '0';
+const FEATURES = ['ha', 'nfc', 'server', 'prismatica', 'tratto', 'strati', 'qr', 'scatole', 'solido'];
 const DB_PATH = path.join(__dirname, 'db.json');
 
 app.use(express.json({ limit: '10mb' }));
 // Edizione: il frontend legge window.FB_EDITION per mostrare solo le funzioni disponibili
 app.get('/edition.js', (req, res) => {
   res.type('application/javascript').set('Cache-Control', 'no-store')
-    .send(`window.FB_EDITION=${JSON.stringify({ name: EDITION, version: VERSION, features: FEATURES })};`);
+    .send(`window.FB_EDITION=${JSON.stringify({ name: EDITION, version: VERSION, features: FEATURES, createDefault: CREATE_DEFAULT })};`);
 });
 // L'edizione Smart non include Prismatica
-app.use('/prismatica', (req, res, next) => EDITION === 'smart' ? res.status(404).send('Prismatica non è inclusa nell\'edizione Smart') : next());
-app.use('/tratto', (req, res, next) => EDITION === 'smart' ? res.status(404).send('Tratto non è incluso nell\'edizione Smart') : next());
-app.use('/scatole', (req, res, next) => EDITION === 'smart' ? res.status(404).send('Scatole non è incluso nell\'edizione Smart') : next());
-app.use('/solido', (req, res, next) => EDITION === 'smart' ? res.status(404).send('Solido non è incluso nell\'edizione Smart') : next());
-app.use('/qr', (req, res, next) => EDITION === 'smart' ? res.status(404).send('QR non è incluso nell\'edizione Smart') : next());
-app.use('/strati', (req, res, next) => EDITION === 'smart' ? res.status(404).send('Strati non è incluso nell\'edizione Smart') : next());
 app.use(express.static(path.join(__dirname, 'public')));
 
 function updateSpoolStatus(spool) {
@@ -543,7 +540,7 @@ app.post('/api/claude-config', (req, res) => {
 });
 async function claudeLabel(image, mediaType) {
   const c = readClaudeConfig();
-  if (!c.key) throw new Error('Chiave Claude non configurata: impostala in Settings → Claude AI');
+  if (!c.key) throw new Error('Chiave Claude non configurata: impostala in Impostazioni → Claude AI');
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-api-key': c.key, 'anthropic-version': '2023-06-01' },
@@ -649,7 +646,7 @@ app.get('/api/ha-test', async (req, res) => {
 app.post('/api/sync-remain-from-ha', async (req, res) => {
   const cfg = readHaConfig();
   if (!cfg.url || !cfg.token) {
-    return res.json({ error: 'Home Assistant non configurato. Inserisci URL e token in Settings.' });
+    return res.json({ error: 'Home Assistant non configurato: inserisci indirizzo e token in Stampante → Collegamenti.' });
   }
 
   const slotSensors = slotSensorsOf(cfg);
@@ -708,7 +705,7 @@ app.post('/api/sync-remain-from-ha', async (req, res) => {
 app.get('/api/ha-ams-slots', async (req, res) => {
   const cfg = readHaConfig();
   if (!cfg.url || !cfg.token) {
-    return res.json({ error: 'Home Assistant non configurato. Inserisci URL e token in Settings.' });
+    return res.json({ error: 'Home Assistant non configurato: inserisci indirizzo e token in Stampante → Collegamenti.' });
   }
 
   const slotSensors = slotSensorsOf(cfg);
@@ -1057,6 +1054,6 @@ app.get('/api/nfc-write-job/status', (req, res) => {
 app.listen(PORT, '0.0.0.0', () => {
   initDB();
   const db = readDB();
-  console.log(`FilamentBox v${VERSION} (${EDITION}) in ascolto sulla porta ${PORT}${EDITION === 'full' ? ' · Prismatica su /prismatica/ · Tratto su /tratto/ · Strati su /strati/ · QR su /qr/ · Scatole su /scatole/ · Solido su /solido/' : ''}`);
+  console.log(`FilamentBox v${VERSION} (server) in ascolto sulla porta ${PORT} · strumenti su /prismatica/ /tratto/ /strati/ /qr/ /scatole/ /solido/${CREATE_DEFAULT ? '' : ' · «Crea» nascosto (FB_EDITION=smart o FB_SHOW_CREATE=0)'}`);
   console.log(`Webhook: http://<indirizzo-del-server>:${PORT}/api/webhook/print-done?token=${db.webhookToken}`);
 });

@@ -4,7 +4,7 @@
 
 Solido trasforma una mesh (STL, 3MF o OBJ) in un file **STEP** con facce vere: piani, cilindri, coni, sfere e raccordi, con spigoli esatti. Il pezzo si apre in Fusion, FreeCAD, Onshape, SolidWorks o nello slicer e si lavora come se fosse stato disegnato al CAD: selezioni un foro e leggi il diametro, sposti una faccia, aggiungi uno smusso.
 
-Versione 0.1. Si apre da **Crea → Solido** in FilamentBox (edizioni Lite e Full) o da `solido/index.html`. Interfaccia in italiano e inglese. Tutto avviene nel browser: il file non viene caricato da nessuna parte.
+Versione 0.1. Si apre da **Crea → Solido** in FilamentBox (edizioni Lite e Server) o da `solido/index.html`. Interfaccia in italiano e inglese. Tutto avviene nel browser: il file non viene caricato da nessuna parte.
 
 ## Come si usa
 

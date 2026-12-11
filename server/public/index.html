@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- FilamentBox frontend v2.6.0 — v2.6.0: nuova voce «Solido» in Crea (da STL/3MF/OBJ a STEP con facce vere, spigoli esatti, anteprima colorata per tipo di superficie) · v2.5.0: nuova voce «Scatole» in Crea (fustelle su misura con pieghe e tagli, PDF/SVG/DXF e 3MF per la taglierina UMTS) · v2.4.0: tasto «Bobina finita» nella scheda, archivio delle finite e statistiche (mesi, materiali, colori, marche, consumi non registrati) · v2.3.1: barra in basso più corta, Prismatica, Tratto, Strati e QR raccolti nella voce «Crea» · v2.3.0: nuova voce «QR» (piastrine e portachiavi con QR code, testo sotto, supporti da tavolo 90°/45°/30°, tasca NFC 25 mm con pausa, QR 0.1) · v2.2.0: nuova voce «Strati» (lettere con un'illustrazione dentro, a colori per altezza, Strati 0.1) · v2.1.11: il badge mostra subito la versione vera (prima restava «v2.0.4» finché non si caricavano le impostazioni Claude) · v2.1.10: Tratto 0.9 · v2.1.9: Tratto 0.8.2, ricerca e curve · v2.1.8: Tratto 0.8.1, mappe più veloci · v2.1.7: Tratto 0.8, piantine · v2.1.6: Tratto 0.7, effetti e nuovi stili · v2.1.5: Tratto 0.6, nuovi generativi · v2.1.4: Tratto 0.5 a più colori · v2.1.3: Tratto 0.4 anche in inglese · v2.1.2: titolo sito con Tratto · v2.1.1: Tratto 0.3, tavole tecniche · v2.1.0: nuova voce «Tratto» (plotter e taglio con il kit UMTS, Tratto 0.2) · v2.0.10: solo versione (Prismatica 1.13) · v2.0.9: solo versione (Prismatica 1.12) · v2.0.8: solo versione (Prismatica 1.11) · v2.0.7: solo versione (Prismatica 1.10) · v2.0.6: solo versione (Prismatica 1.9) · v2.0.5: solo versione (Prismatica 1.8) · v2.0.4: sezione «Supporta il progetto» (Ko-fi) in Settings · v2.0.3: solo versione · v2.0.2: solo versione · v2.0.1: solo versione · v2.0.0: edizioni Lite/Smart/Full (window.FB_EDITION), Claude AI e backup in Settings, entità HA configurabili, percorsi relativi · v1.7.0: v1.7.0: import bobine da fattura PDF (Bambu Lab) · v1.6.1: Prismatica v1.5 · v1.6.0: link a Prismatica nella barra in basso · v1.5.1: solo versione (fix consumi lato server) · v1.5.0: vista Scaffali + stato sigillata/aperta -->
-<html lang="en">
+<!-- FilamentBox frontend v3.0.0 — v3.0.0: due edizioni (Lite e Server), barra a cinque voci (Magazzino con Bobine · Scaffali · Finite, Stampante con AMS e collegamenti, Crea come pagina con gli strumenti per tipo di lavoro, Statistiche, Impostazioni), grafica nei colori del marchio, parete delle bobine, italiano o inglese per tutta l'app · v2.6.0: nuova voce «Solido» in Crea (da STL/3MF/OBJ a STEP con facce vere, spigoli esatti, anteprima colorata per tipo di superficie) · v2.5.0: nuova voce «Scatole» in Crea (fustelle su misura con pieghe e tagli, PDF/SVG/DXF e 3MF per la taglierina UMTS) · v2.4.0: tasto «Bobina finita» nella scheda, archivio delle finite e statistiche (mesi, materiali, colori, marche, consumi non registrati) · v2.3.1: barra in basso più corta, Prismatica, Tratto, Strati e QR raccolti nella voce «Crea» · v2.3.0: nuova voce «QR» (piastrine e portachiavi con QR code, testo sotto, supporti da tavolo 90°/45°/30°, tasca NFC 25 mm con pausa, QR 0.1) · v2.2.0: nuova voce «Strati» (lettere con un'illustrazione dentro, a colori per altezza, Strati 0.1) · v2.1.11: il badge mostra subito la versione vera (prima restava «v2.0.4» finché non si caricavano le impostazioni Claude) · v2.1.10: Tratto 0.9 · v2.1.9: Tratto 0.8.2, ricerca e curve · v2.1.8: Tratto 0.8.1, mappe più veloci · v2.1.7: Tratto 0.8, piantine · v2.1.6: Tratto 0.7, effetti e nuovi stili · v2.1.5: Tratto 0.6, nuovi generativi · v2.1.4: Tratto 0.5 a più colori · v2.1.3: Tratto 0.4 anche in inglese · v2.1.2: titolo sito con Tratto · v2.1.1: Tratto 0.3, tavole tecniche · v2.1.0: nuova voce «Tratto» (plotter e taglio con il kit UMTS, Tratto 0.2) · v2.0.10: solo versione (Prismatica 1.13) · v2.0.9: solo versione (Prismatica 1.12) · v2.0.8: solo versione (Prismatica 1.11) · v2.0.7: solo versione (Prismatica 1.10) · v2.0.6: solo versione (Prismatica 1.9) · v2.0.5: solo versione (Prismatica 1.8) · v2.0.4: sezione «Supporta il progetto» (Ko-fi) in Settings · v2.0.3: solo versione · v2.0.2: solo versione · v2.0.1: solo versione · v2.0.0: edizioni Lite/Smart/Full (window.FB_EDITION), Claude AI e backup in Settings, entità HA configurabili, percorsi relativi · v1.7.0: v1.7.0: import bobine da fattura PDF (Bambu Lab) · v1.6.1: Prismatica v1.5 · v1.6.0: link a Prismatica nella barra in basso · v1.5.1: solo versione (fix consumi lato server) · v1.5.0: vista Scaffali + stato sigillata/aperta -->
+<html lang="it">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,28 +12,33 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2d5a3d">
 <script src="edition.js"></script>
+<script src="i18n.js"></script>
 <script>
-  // Edizione: Lite (senza server), Smart (HA + NFC) o Full (tutto). Il server o la build Lite la impostano.
-  window.FB_EDITION = window.FB_EDITION || { name: 'full', version: '2.6.0', features: ['ha', 'nfc', 'server', 'prismatica', 'tratto', 'strati', 'qr', 'scatole', 'solido'] };
+  // Edizione (v3.0.0): Lite (nel browser, senza server) o Server. Il server o la build Lite la impostano.
+  window.FB_EDITION = window.FB_EDITION || { name: 'server', version: '3.0.0', features: ['ha', 'nfc', 'server', 'prismatica', 'tratto', 'strati', 'qr', 'scatole', 'solido'], createDefault: true };
+  // «Crea» si può nascondere da Impostazioni (chi usa solo l'inventario)
+  window.FB_SHOW_CREATE = () => { try { const v = localStorage.getItem('fb.showCreate'); if (v === '1' || v === '0') return v === '1'; } catch (e) {} return window.FB_EDITION.createDefault !== false; };
   window.FB_HAS = (f) => window.FB_EDITION.features.includes(f);
-  document.addEventListener('DOMContentLoaded', () => { for (const f of ['ha', 'nfc', 'server', 'prismatica', 'tratto', 'strati', 'qr', 'scatole', 'solido']) document.body.classList.toggle('f-' + f, FB_HAS(f)); document.body.classList.toggle('f-tools', ['prismatica', 'tratto', 'strati', 'qr', 'scatole'].some(FB_HAS)); document.body.classList.add('ed-' + FB_EDITION.name); });
+  document.addEventListener('DOMContentLoaded', () => { for (const f of ['ha', 'nfc', 'server', 'prismatica', 'tratto', 'strati', 'qr', 'scatole', 'solido']) document.body.classList.toggle('f-' + f, FB_HAS(f)); document.body.classList.toggle('f-anytools', ['prismatica', 'tratto', 'strati', 'qr', 'scatole', 'solido'].some(FB_HAS)); document.body.classList.toggle('f-tools', ['prismatica', 'tratto', 'strati', 'qr', 'scatole', 'solido'].some(FB_HAS) && FB_SHOW_CREATE()); document.body.classList.add('ed-' + FB_EDITION.name); });
 </script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect x='0' y='0' width='40' height='40' rx='8' fill='%232d5a3d'/><path d='M8 30 Q8 10 20 10 Q32 10 32 20 Q32 30 20 30 Q12 30 12 22 Q12 17 20 17' fill='none' stroke='%23f5f0e8' stroke-width='2.5' stroke-linecap='round'/><circle cx='20' cy='17' r='2.5' fill='%23b8913a'/></svg>">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
 <style>
 /* ── Edizioni (v2.0.0): nasconde ciò che l'edizione non include ── */
-body:not(.f-ha) .need-ha, body:not(.f-nfc) .need-nfc, body:not(.f-prismatica) .need-prismatica, body:not(.f-tratto) .need-tratto, body:not(.f-strati) .need-strati, body:not(.f-qr) .need-qr, body:not(.f-scatole) .need-scatole, body:not(.f-solido) .need-solido, body:not(.f-tools) .need-tools, body:not(.f-server) .need-server { display: none !important; }
+body:not(.f-ha) .need-ha, body:not(.f-nfc) .need-nfc, body:not(.f-prismatica) .need-prismatica, body:not(.f-tratto) .need-tratto, body:not(.f-strati) .need-strati, body:not(.f-qr) .need-qr, body:not(.f-scatole) .need-scatole, body:not(.f-solido) .need-solido, body:not(.f-tools) .need-tools, body:not(.f-anytools) .need-anytools, body:not(.f-server) .need-server { display: none !important; }
 body.f-server .need-local { display: none !important; }
 :root{
-  --bg:#e8edf5;--surface:#fff;--surface2:#f0f4fa;--border:rgba(0,0,0,.07);
-  --text:#0d1b2a;--text2:#4a5568;--text3:#94a3b8;
-  --accent:#2563eb;--accent2:#0ea5e9;--green:#10b981;--yellow:#f59e0b;--red:#ef4444;
-  --r:20px;--rs:12px;
+  /* v3.0.0: colori del marchio (verde bosco, carta, ottone) al posto del blu */
+  --bg:#f1efe8;--surface:#fffefb;--surface2:#f4f2ec;--border:#e2ded3;
+  --text:#1c2420;--text2:#4f5752;--text3:#8a8f88;
+  --accent:#2d5a3d;--accent2:#3f7a55;--accent-soft:#e6efe8;--brass:#b8913a;--brass-soft:#f6eedb;
+  --green:#2f8a55;--yellow:#c28a12;--red:#c0392b;
+  --r:18px;--rs:12px;
+  --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --round:ui-rounded,"SF Pro Rounded","Nunito","Varela Round",var(--font);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:110px}
-body::before{content:'';position:fixed;top:0;left:0;right:0;height:380px;
-  background:linear-gradient(160deg,#c7d8f5 0%,#dce8f8 40%,#f0e8f5 100%);z-index:0;pointer-events:none}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:110px}
+
 .app{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:0 16px}
 
 /* ── Header ── */
@@ -141,7 +146,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:380px;
 .loc-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}
 .loc-title{font-size:24px;font-weight:800;line-height:1.1}
 .loc-sub{font-size:13px;color:var(--text3);margin-top:3px}
-.loc-count{margin-left:auto;font-family:'Space Mono',monospace;font-size:15px;color:var(--text2);padding-top:4px}
+.loc-count{margin-left:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;color:var(--text2);padding-top:4px}
 .loc-count.full{color:var(--red)}
 .loc-edit{background:none;border:none;cursor:pointer;font-size:17px;color:var(--accent);padding:2px 4px}
 .shelf{position:relative;margin:0 -16px;padding:0 16px}
@@ -257,7 +262,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:380px;
 .fin-acts button{padding:4px 11px;font-size:12px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text2);cursor:pointer}
 .log-used{font-size:14px;font-weight:800;color:var(--accent);text-align:right}
 .tag{font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;margin-left:4px}
-.tag-ha{background:#dbeafe;color:#1d4ed8}
+.tag-ha{background:var(--accent-soft);color:var(--accent)}
 .tag-rfid{background:#dcfce7;color:#166534}
 
 /* ── Settings view ── */
@@ -265,11 +270,11 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:380px;
 .settings-section h3{font-size:15px;font-weight:700;margin-bottom:6px}
 .settings-section p{font-size:13px;color:var(--text2);margin-bottom:14px;line-height:1.5}
 .token-box{background:var(--surface2);border-radius:var(--rs);padding:11px 13px;
-  font-family:'Space Mono',monospace;font-size:11px;color:var(--text2);word-break:break-all;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--text2);word-break:break-all;
   margin-bottom:10px;border:1px solid var(--border)}
 .token-box strong{display:block;font-size:10px;color:var(--text3);margin-bottom:3px;letter-spacing:.08em;text-transform:uppercase}
 .ha-yaml{background:#0d1117;color:#e6edf3;border-radius:var(--rs);
-  padding:13px;font-family:'Space Mono',monospace;font-size:10.5px;line-height:1.6;
+  padding:13px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;line-height:1.6;
   overflow-x:auto;margin-bottom:10px;white-space:pre}
 .copy-btn{padding:8px 14px;border-radius:var(--rs);background:var(--surface2);
   border:1.5px solid var(--border);font-family:inherit;font-size:12px;font-weight:600;
@@ -329,7 +334,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:380px;
 .toast.show{transform:translateX(-50%) translateY(0)}
 .toast.success{background:var(--green)}.toast.error{background:var(--red)}
 
-.version-badge{position:fixed;bottom:80px;right:12px;font-family:'Space Mono',monospace;
+.version-badge{position:fixed;bottom:80px;right:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
   font-size:10px;color:var(--text3);background:var(--surface);padding:3px 7px;border-radius:6px;opacity:.5;pointer-events:none;z-index:50}
 
 /* ── FAB menu ── */
@@ -402,105 +407,216 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:380px;
 .btn-scan-secondary{width:100%;padding:12px;border-radius:var(--rs);
   background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);border:1.5px solid rgba(255,255,255,.15);
   font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;margin-top:8px}
+
+/* ══ v3.0.0 · nuova grafica e navigazione ═════════════════════════════════════ */
+h1,h2,.modal-title,.spool-name,.loc-title,.stat-value,.brand b{font-family:var(--round)}
+.brand{display:flex;align-items:center;gap:10px;padding:18px 0 0}
+.brand svg{width:34px;height:34px;flex:none}
+.brand b{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.brand .ed{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--text2);border:1px solid var(--border);border-radius:999px;padding:3px 10px;background:var(--surface)}
+.header{padding:22px 0 14px}
+.header h1{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
+.header-sub{font-size:14px;color:var(--text2)}
+.head-row{display:flex;align-items:flex-end;gap:10px}
+.head-row>div{flex:1;min-width:0}
+/* schede del Magazzino */
+.seg{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:4px;gap:4px;margin:4px 0 18px}
+.seg button{flex:1;border:0;background:none;border-radius:10px;padding:9px 6px;font:600 14px var(--font);color:var(--text2);cursor:pointer}
+.seg button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(28,36,32,.12)}
+/* la parete di bobine: tutti i colori a colpo d'occhio */
+.wall{display:flex;gap:6px;overflow-x:auto;padding:12px 12px 10px;margin:0 0 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);scrollbar-width:none}
+.wall::-webkit-scrollbar{display:none}
+.wall button{flex:none;width:52px;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 10px var(--font);color:var(--text3)}
+.wall button svg{width:48px;height:48px}
+.wall:empty{display:none}
+@media (min-width:960px){.wall{flex-wrap:wrap}}
+/* card e superfici */
+.stat-card,.section-card,.settings-section,.spool-card,.log-item{box-shadow:none;border:1px solid var(--border)}
+.stat-card{background:var(--surface)}
+.stat-value{font-size:21px}
+.stat-label{font-size:12px;color:var(--text2)}
+.spool-card{border-radius:var(--r)}
+.spool-card:hover{border-color:#cfc9ba}
+.spool-name{font-size:22px}
+.vtab{box-shadow:none;border:1px solid var(--border);font-size:13.5px}
+.vtab.active{background:var(--accent);border-color:var(--accent);box-shadow:none}
+.search-bar{border:1px solid var(--border);border-radius:14px}
+.mat-title{text-transform:none;letter-spacing:0;font-size:15px;color:var(--text)}
+.badge-slot{background:var(--brass-soft);color:#7a5c17}
+.fab{background:var(--accent);box-shadow:0 8px 22px rgba(45,90,61,.35)}
+.fab-item-btn.scan,.fab-item-btn.manual,.fab-item-btn.invoice{background:var(--surface);border:1px solid var(--border)}
+.fab-item-label{background:var(--text)}
+.btn-primary{background:var(--accent)}
+.btn-scan-primary{background:var(--accent)}
+.btn-outline{color:var(--accent);border-color:var(--accent)}
+.ams-select.has-slot,.sync-candidate.selected{background:var(--accent-soft)}
+.ams-slot-card{background:var(--surface);border:1px solid var(--border)}
+.ams-slot-card.empty{border:1.5px dashed var(--border)}
+.ams-slot-num{background:var(--accent)}
+.stab{box-shadow:none;border:1px solid var(--border)}
+.stab.active{background:var(--accent)}
+.month-bar{background:var(--accent2)}
+.chip.active{background:var(--accent);border-color:var(--accent)}
+.modal-subtitle{color:var(--accent2);text-transform:none;letter-spacing:0;font-size:13px}
+.toast{background:var(--text)}
+a{color:var(--accent)}
+:focus-visible{outline:2.5px solid var(--brass);outline-offset:2px}
+.group-title{font:700 13px var(--font);color:var(--text2);margin:22px 2px 10px}
+.view>.group-title:first-of-type{margin-top:6px}
+/* barra in basso */
+.bottom-nav{background:rgba(255,254,251,.96);border-radius:22px 22px 0 0;box-shadow:0 -1px 0 var(--border),0 -8px 30px rgba(28,36,32,.06);padding:8px 4px 16px}
+.nav-btn{font-size:11px;color:var(--text3);padding:6px 2px;border-radius:12px}
+.nav-btn.active{color:var(--accent)}
+@media (max-width:430px){.nav-btn{font-size:10.5px;padding:6px 0;letter-spacing:-.1px}}
+.nav-btn.active svg{background:var(--accent-soft);border-radius:10px;box-shadow:0 0 0 5px var(--accent-soft)}
+/* pagina Crea */
+.tool-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.tool{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:14px;padding:14px;border-radius:var(--r);background:var(--surface);border:1px solid var(--border);color:var(--text);text-decoration:none;position:relative;overflow:hidden}
+.tool:hover{border-color:var(--tc)}
+.tool::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--tc)}
+.tool .ic{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--tc) 13%,#fff);color:var(--tc)}
+.tool .ic svg{width:26px;height:26px}
+.tool b{display:block;font:800 17px var(--round)}
+.tool small{display:block;font-size:13px;color:var(--text2);margin-top:2px;line-height:1.35}
+.tool .v{font-size:11px;color:var(--text3);font-weight:600;align-self:start}
+.recent{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.recent a{flex:none;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--border);text-decoration:none;color:var(--text);font-weight:700;font-size:14px}
+.recent a i{width:26px;height:26px;border-radius:50%;background:var(--tc);display:inline-block}
+.recent:empty,.recent:empty+.group-title{display:none}
+/* impostazioni: riga di un'opzione */
+.opt-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--border)}
+.opt-row:first-of-type{border-top:0}
+.opt-row>div{flex:1}
+.opt-row b{display:block;font-size:15px}
+.opt-row small{display:block;font-size:12.5px;color:var(--text2);margin-top:2px}
+.opt-row select{font:600 14px var(--font);padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--text)}
+.switch{position:relative;width:46px;height:28px;flex:none}
+.switch input{opacity:0;width:0;height:0}
+.switch span{position:absolute;inset:0;border-radius:999px;background:#cfcabd;transition:background .2s;cursor:pointer}
+.switch span::after{content:'';position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
+.switch input:checked+span{background:var(--accent)}
+.switch input:checked+span::after{transform:translateX(18px)}
+.switch input:focus-visible+span{outline:2.5px solid var(--brass);outline-offset:2px}
+.links summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.links summary::-webkit-details-marker{display:none}
+.links summary::after{content:'›';margin-left:auto;font-size:18px;transition:transform .2s;color:var(--text3)}
+.links[open] summary::after{transform:rotate(90deg)}
+.links summary small{font-weight:500;color:var(--text3)}
+.version-badge{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* schermi grandi: barra laterale verde con il marchio */
+.rail-brand{display:none}
+@media (min-width:960px){
+  body{padding-bottom:40px;padding-left:232px}
+  .app{max-width:980px;padding:0 36px}
+  .brand{display:none}
+  .header{padding-top:40px}
+  .bottom-nav{left:0;top:0;bottom:0;transform:none;width:232px;max-width:none;border-radius:0;flex-direction:column;justify-content:flex-start;gap:4px;padding:22px 14px;background:var(--accent);box-shadow:none}
+  .rail-brand{display:flex;align-items:center;gap:10px;color:#f5f0e8;padding:4px 8px 26px}
+  .rail-brand b{font:800 18px var(--round)}
+  .rail-brand svg{width:36px;height:36px}
+  .nav-btn{flex:none;flex-direction:row;gap:12px;font-size:15px;padding:11px 12px;color:rgba(245,240,232,.72);justify-content:flex-start}
+  .nav-btn:hover{color:#f5f0e8;background:rgba(255,255,255,.06)}
+  .nav-btn.active{color:#fff;background:rgba(255,255,255,.12)}
+  .nav-btn.active svg{background:none;box-shadow:none}
+  .mat-body{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .mat-body .spool-card{margin-bottom:0}
+  .tool-grid{grid-template-columns:1fr 1fr}
+  .fab{bottom:32px;right:36px}
+  .fab-menu{bottom:96px;right:36px}
+  .modal-overlay{align-items:center}
+  .modal,.scan-modal{border-radius:24px;max-width:520px}
+}
 </style>
+<script>
+// ── Lingua (v3.0.0): italiano o inglese per tutta l'app, la stessa scelta vale negli strumenti ──
+// Il testo dell'interfaccia resta scritto nel codice; qui una tabella di coppie [italiano, inglese]
+// traduce quello che compare nella pagina (anche ciò che viene disegnato dopo) nella lingua scelta.
+window.I18N=(function(){
+  let lang=null; try{lang=localStorage.getItem('tratto.lang');}catch(e){}
+  if(lang!=='it'&&lang!=='en') lang=/^it\b/i.test(navigator.language||'')?'it':'en';
+  const q=new URLSearchParams(location.search).get('lang'); if(q==='it'||q==='en'){lang=q;try{localStorage.setItem('tratto.lang',q);}catch(e){}}
+  document.documentElement.lang=lang;
+  const PAIRS=window.FB_PAIRS||[], RX=window.FB_RX||[];
+  const map=new Map(); for(const [it,en] of PAIRS){ if(lang==='en'){ if(!map.has(it)) map.set(it,en); } else { if(!map.has(en)) map.set(en,it); } }
+  const rx=RX.map(([a,b,c,d])=>lang==='en'?[a,b]:[c,d]).filter(x=>x[0]&&x[1]!=null);
+  const AFF=/^([:\s←-⯿☀-➿️\u{1F000}-\u{1FAFF}+•·–—…\-]*)([\s\S]*?)([\s:.…!?,·—]*)$/u;
+  function tr(str){
+    if(!str||typeof str!=='string') return str;
+    const m=AFF.exec(str); if(!m) return str; const core=m[2]; if(!core) return str;
+    if(map.has(core)) return m[1]+map.get(core)+m[3];
+    for(const [re,to] of rx){ if(re.test(core)) return m[1]+core.replace(re,to)+m[3]; }
+    return str;
+  }
+  const SKIP=new Set(['SCRIPT','STYLE','CODE','TEXTAREA','PRE']);
+  function walk(root){
+    if(!root) return;
+    if(root.nodeType===3){ const v=root.nodeValue; if(v&&v.trim()){ const t=tr(v); if(t!==v) root.nodeValue=t; } return; }
+    if(root.nodeType!==1||SKIP.has(root.tagName)||root.classList.contains('ha-yaml')||root.classList.contains('token-box')||root.hasAttribute('data-noi18n')) return;
+    for(const a of ['placeholder','title','aria-label']){ const v=root.getAttribute(a); if(v){ const t=tr(v); if(t!==v) root.setAttribute(a,t); } }
+    for(let c=root.firstChild;c;c=c.nextSibling) walk(c);
+  }
+  function attr(el){ for(const a of ['placeholder','title','aria-label']){ const v=el.getAttribute&&el.getAttribute(a); if(v){ const t=tr(v); if(t!==v) el.setAttribute(a,t); } } }
+  function start(){
+    walk(document.body);
+    new MutationObserver(ms=>{ for(const m of ms){ if(m.type==='characterData') walk(m.target); else if(m.type==='attributes') attr(m.target); else m.addedNodes.forEach(walk); } }).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label']});
+  }
+  if(lang!=='it'||PAIRS.length){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start(); }
+  for(const f of ['alert','confirm','prompt']){ const o=window[f].bind(window); window[f]=(m,...r)=>o(tr(String(m)),...r); }
+  return { get lang(){return lang;}, tr };
+})();
+function setLang(l){ try{localStorage.setItem('tratto.lang',l);}catch(e){} const u=new URL(location.href); if(u.searchParams.has('lang')){u.searchParams.set('lang',l);location.replace(u.href);} else location.reload(); }
+</script>
 </head>
 <body>
 <div class="app">
 
-<!-- ── HOME VIEW ── -->
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#2d5a3d"/><path d="M8 30 Q8 10 20 10 Q32 10 32 20 Q32 30 20 30 Q12 30 12 22 Q12 17 20 17" fill="none" stroke="#f5f0e8" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="17" r="2.5" fill="#b8913a"/></svg><b>FilamentBox</b><span class="ed" id="edPill"></span></div>
+
+<!-- ── MAGAZZINO · BOBINE ── -->
 <div class="view active" id="viewHome">
-  <div class="header">
-    <div class="header-label">Smart Inventory</div>
-    <h1>Filament Box</h1>
-    <div class="header-sub" id="headerSub">Loading...</div>
-  </div>
+  <div class="header"><h1>Magazzino</h1><div class="header-sub" id="headerSub">Caricamento…</div></div>
+  <div class="seg" role="tablist" aria-label="Magazzino"><button type="button" role="tab" data-v="Home" class="on" aria-selected="true" onclick="showView('Home')">Bobine</button><button type="button" role="tab" data-v="Storage" class="" aria-selected="false" onclick="showView('Storage')">Scaffali</button><button type="button" role="tab" data-v="Finished" class="" aria-selected="false" onclick="showView('Finished')">Finite</button></div>
+  <div class="wall" id="spoolWall" aria-label="Tutte le bobine"></div>
   <div class="stats-strip">
-    <div class="stat-card"><div class="stat-value" id="statWeight">—</div><div class="stat-label">Available</div></div>
-    <div class="stat-card"><div class="stat-value" id="statMost">—</div><div class="stat-label">Most used</div></div>
-    <div class="stat-card"><div class="stat-value" id="statReorder">—</div><div class="stat-label">To reorder</div></div>
+    <div class="stat-card"><div class="stat-value" id="statWeight">—</div><div class="stat-label">Disponibili</div></div>
+    <div class="stat-card"><div class="stat-value" id="statMost">—</div><div class="stat-label">Più usato</div></div>
+    <div class="stat-card"><div class="stat-value" id="statReorder">—</div><div class="stat-label">Da ricomprare</div></div>
   </div>
   <div class="view-tabs" id="viewTabs">
-    <button class="vtab active" data-mat="all">All</button>
+    <button class="vtab active" data-mat="all">Tutte</button>
     <button class="vtab" data-mat="PLA">PLA</button>
     <button class="vtab" data-mat="PETG">PETG</button>
     <button class="vtab" data-mat="ABS">ABS</button>
     <button class="vtab" data-mat="TPU">TPU</button>
   </div>
-  <input class="search-bar" id="spoolSearch" placeholder="🔍 Cerca per nome, marca, colore..." oninput="renderSpools()">
+  <input class="search-bar" id="spoolSearch" placeholder="Cerca per nome, marca, colore o posizione" aria-label="Cerca bobine" oninput="renderSpools()">
   <div id="spoolList"></div>
 </div>
 
-<!-- ── AMS VIEW ── -->
-<div class="view" id="viewAMS">
-  <div class="header">
-    <div class="header-label">Caricamento rapido</div>
-    <h1>AMS</h1>
-    <div class="header-sub" id="amsHeaderSub">Stato live da Home Assistant</div>
-  </div>
-  <button class="btn-outline need-ha" style="width:100%;margin-bottom:16px" onclick="syncRemainFromHA()">
-    🔄 Sincronizza pesi reali da HA
-  </button>
-  <div id="amsContent"></div>
-</div>
-
-<!-- ── SCAFFALI VIEW (v1.5.0) ── -->
+<!-- ── MAGAZZINO · SCAFFALI ── -->
 <div class="view" id="viewStorage">
-  <div class="header" style="display:flex;align-items:flex-end;gap:10px">
-    <div style="flex:1">
-      <div class="header-label">Magazzino</div>
-      <h1>Scaffali</h1>
-      <div class="header-sub" id="storageSub">Caricamento...</div>
-    </div>
-    <button class="btn-outline" style="flex-shrink:0;margin-bottom:6px" onclick="openLocationEdit('')">+ Posizione</button>
-  </div>
+  <div class="header head-row"><div><h1>Magazzino</h1><div class="header-sub" id="storageSub">Caricamento…</div></div>
+    <button class="btn-outline" style="flex-shrink:0;margin-bottom:4px" onclick="openLocationEdit('')">+ Posizione</button></div>
+  <div class="seg" role="tablist" aria-label="Magazzino"><button type="button" role="tab" data-v="Home" class="" aria-selected="false" onclick="showView('Home')">Bobine</button><button type="button" role="tab" data-v="Storage" class="on" aria-selected="true" onclick="showView('Storage')">Scaffali</button><button type="button" role="tab" data-v="Finished" class="" aria-selected="false" onclick="showView('Finished')">Finite</button></div>
   <div id="storageContent"></div>
 </div>
 
-<!-- ── STATS VIEW ── -->
-<div class="view" id="viewStats">
-  <div class="header"><div class="header-label">Analytics</div><h1>Statistics</h1></div>
-  <div id="statsContent"></div>
+<!-- ── MAGAZZINO · FINITE ── -->
+<div class="view" id="viewFinished">
+  <div class="header"><h1>Magazzino</h1><div class="header-sub" id="finishedSub">Le bobine che hai segnato come finite</div></div>
+  <div class="seg" role="tablist" aria-label="Magazzino"><button type="button" role="tab" data-v="Home" class="" aria-selected="false" onclick="showView('Home')">Bobine</button><button type="button" role="tab" data-v="Storage" class="" aria-selected="false" onclick="showView('Storage')">Scaffali</button><button type="button" role="tab" data-v="Finished" class="on" aria-selected="true" onclick="showView('Finished')">Finite</button></div>
+  <div id="finishedContent"></div>
 </div>
 
-<!-- ── SETTINGS VIEW ── -->
-<div class="view" id="viewSettings">
-  <div class="header"><div class="header-label">Configuration</div><h1>Settings</h1></div>
-
-  <div class="settings-section">
-    <h3>🤖 Claude AI · scansione etichette</h3>
-    <p>Con una chiave API di Anthropic puoi fotografare l'etichetta di una bobina e far compilare i campi a Claude. <span class="need-server">La chiave resta sul tuo server.</span><span class="need-local">La chiave resta solo in questo browser e viene inviata direttamente ad Anthropic.</span></p>
-    <div id="claudeStatus" style="padding:10px 12px;border-radius:10px;background:var(--surface2);font-size:13px;margin-bottom:10px">Caricamento...</div>
-    <div class="form-group">
-      <label class="form-label">Chiave API (sk-ant-…)</label>
-      <input class="form-input" id="claudeKey" type="password" placeholder="Incolla la chiave da console.anthropic.com" autocomplete="off">
-    </div>
-    <div class="form-group">
-      <label class="form-label">Modello</label>
-      <select class="form-input" id="claudeModel"></select>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn-primary" style="margin-top:0" onclick="saveClaudeConfig()">💾 Salva</button>
-      <button class="btn-secondary" style="margin-top:0;flex:0 0 auto;width:auto;padding:13px 18px" onclick="testClaude()">🔌 Test</button>
-      <button class="btn-secondary" style="margin-top:0;flex:0 0 auto;width:auto;padding:13px 18px" onclick="removeClaudeKey()">🗑️ Rimuovi chiave</button>
-    </div>
-    <div id="claudeTestResult" style="margin-top:10px;font-size:13px;font-weight:600"></div>
-  </div>
-
-  <div class="settings-section">
-    <h3>☕ Supporta il progetto</h3>
-    <p>FilamentBox e Prismatica sono gratuiti e open source. Se ti sono utili, puoi offrirmi un caffè su Ko-fi: aiuta a pagare il tempo e i filamenti per le prove.</p>
-    <a class="btn-outline" style="display:block;text-align:center;text-decoration:none" href="https://ko-fi.com/filippocobelli" target="_blank" rel="noopener">☕ Dona su Ko-fi</a>
-  </div>
-
-  <div class="settings-section">
-    <h3>💾 Backup dei dati</h3>
-    <p>Esporta bobine, posizioni, consumi e fatture importate in un file JSON (senza token né chiavi). Puoi ripristinarlo qui o in un'altra edizione di FilamentBox.<span class="need-local"> Nell'edizione Lite i dati vivono solo in questo browser: fai un backup ogni tanto.</span></p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn-outline" style="flex:1" onclick="exportBackup()">⬇️ Esporta backup</button>
-      <label class="btn-outline" style="flex:1;text-align:center;cursor:pointer">⬆️ Ripristina<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></label>
-    </div>
-  </div>
-
+<!-- ── STAMPANTE ── -->
+<div class="view" id="viewAMS">
+  <div class="header"><h1>Stampante</h1><div class="header-sub" id="amsHeaderSub">Stato live da Home Assistant</div></div>
+  <button class="btn-outline need-ha" style="width:100%;margin-bottom:16px" onclick="syncRemainFromHA()">🔄 Sincronizza pesi reali da HA</button>
+  <div class="group-title">AMS</div>
+  <div id="amsContent"></div>
+  <details class="links need-ha" id="linksBox">
+    <summary class="group-title">Collegamenti <small>Home Assistant, lettore NFC, webhook di fine stampa</small></summary>
   <div class="settings-section need-ha">
     <h3>🏠 Connessione Home Assistant</h3>
     <p>Necessario per la sincronizzazione AMS. Inserisci l'URL interno di HA e un Long-Lived Access Token (Profilo → Token di accesso a lungo termine).</p>
@@ -549,13 +665,76 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:380px;
     <div class="ha-yaml" id="haYaml">Loading...</div>
     <button class="copy-btn" id="copyYamlBtn" onclick="copyYaml()">📋 Copy YAML</button>
   </div>
+  </details>
+</div>
+
+<!-- ── CREA ── -->
+<div class="view" id="viewCreate">
+  <div class="header"><h1>Crea</h1><div class="header-sub">Strumenti che usano le tue bobine e la tua stampante</div></div>
+  <div class="group-title" id="recentTitle">Usati di recente</div>
+  <div class="recent" id="recentTools"></div>
+  <div id="createContent"></div>
+</div>
+
+<!-- ── STATISTICHE ── -->
+<div class="view" id="viewStats">
+  <div class="header"><h1>Statistiche</h1><div class="header-sub">Cosa hai in magazzino e cosa consumi</div></div>
+  <div id="statsContent"></div>
+</div>
+
+<!-- ── IMPOSTAZIONI ── -->
+<div class="view" id="viewSettings">
+  <div class="header"><h1>Impostazioni</h1><div class="header-sub" id="settingsSub"></div></div>
+  <div class="settings-section">
+    <h3>Generale</h3>
+    <div class="opt-row"><div><b>Lingua</b><small>Vale per FilamentBox e per tutti gli strumenti</small></div>
+      <select id="langSel" aria-label="Lingua" onchange="setLang(this.value)"><option value="it">Italiano</option><option value="en">English</option></select></div>
+    <div class="opt-row need-anytools"><div><b>Mostra «Crea»</b><small>Spegnilo se usi FilamentBox solo come inventario</small></div>
+      <label class="switch"><input type="checkbox" id="showCreate" onchange="setShowCreate(this.checked)"><span></span></label></div>
+    <div class="opt-row"><div><b>Edizione</b><small id="edInfo"></small></div></div>
+  </div>
+  <div class="settings-section">
+    <h3>🤖 Claude AI · scansione etichette</h3>
+    <p>Con una chiave API di Anthropic puoi fotografare l'etichetta di una bobina e far compilare i campi a Claude. <span class="need-server">La chiave resta sul tuo server.</span><span class="need-local">La chiave resta solo in questo browser e viene inviata direttamente ad Anthropic.</span></p>
+    <div id="claudeStatus" style="padding:10px 12px;border-radius:10px;background:var(--surface2);font-size:13px;margin-bottom:10px">Caricamento...</div>
+    <div class="form-group">
+      <label class="form-label">Chiave API (sk-ant-…)</label>
+      <input class="form-input" id="claudeKey" type="password" placeholder="Incolla la chiave da console.anthropic.com" autocomplete="off">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Modello</label>
+      <select class="form-input" id="claudeModel"></select>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn-primary" style="margin-top:0" onclick="saveClaudeConfig()">💾 Salva</button>
+      <button class="btn-secondary" style="margin-top:0;flex:0 0 auto;width:auto;padding:13px 18px" onclick="testClaude()">🔌 Test</button>
+      <button class="btn-secondary" style="margin-top:0;flex:0 0 auto;width:auto;padding:13px 18px" onclick="removeClaudeKey()">🗑️ Rimuovi chiave</button>
+    </div>
+    <div id="claudeTestResult" style="margin-top:10px;font-size:13px;font-weight:600"></div>
+  </div>
+
+  <div class="settings-section">
+    <h3>💾 Backup dei dati</h3>
+    <p>Esporta bobine, posizioni, consumi e fatture importate in un file JSON (senza token né chiavi). Puoi ripristinarlo qui o in un'altra edizione di FilamentBox.<span class="need-local"> Nell'edizione Lite i dati vivono solo in questo browser: fai un backup ogni tanto.</span></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn-outline" style="flex:1" onclick="exportBackup()">⬇️ Esporta backup</button>
+      <label class="btn-outline" style="flex:1;text-align:center;cursor:pointer">⬆️ Ripristina<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></label>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <h3>☕ Supporta il progetto</h3>
+    <p>FilamentBox e i suoi strumenti sono gratuiti e open source. Se ti sono utili, puoi offrirmi un caffè su Ko-fi: aiuta a pagare il tempo e i filamenti per le prove.</p>
+    <a class="btn-outline" style="display:block;text-align:center;text-decoration:none" href="https://ko-fi.com/filippocobelli" target="_blank" rel="noopener">☕ Dona su Ko-fi</a>
+  </div>
+
 </div>
 
 </div><!-- /app -->
 
 <div class="fab-menu" id="fabMenu">
   <div class="fab-item" id="fabScanItem">
-    <div class="fab-item-label">Scan barcode / label</div>
+    <div class="fab-item-label">Scansiona codice o etichetta</div>
     <button class="fab-item-btn scan" onclick="openScanner(event)">📷</button>
   </div>
   <div class="fab-item" id="fabInvoiceItem">
@@ -563,64 +742,34 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:380px;
     <button class="fab-item-btn invoice" onclick="openInvoiceImport(event)">🧾</button>
   </div>
   <div class="fab-item" id="fabManualItem">
-    <div class="fab-item-label">Add manually</div>
+    <div class="fab-item-label">Aggiungi a mano</div>
     <button class="fab-item-btn manual" onclick="openManual(event)">✏️</button>
   </div>
 </div>
 <button class="fab" id="fabBtn" onclick="toggleFab(event)">+</button>
 
-<nav class="bottom-nav">
+<nav class="bottom-nav" aria-label="Sezioni">
+  <div class="rail-brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#2d5a3d"/><path d="M8 30 Q8 10 20 10 Q32 10 32 20 Q32 30 20 30 Q12 30 12 22 Q12 17 20 17" fill="none" stroke="#f5f0e8" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="17" r="2.5" fill="#b8913a"/></svg><b>FilamentBox</b></div>
   <button class="nav-btn active" id="navHome" onclick="showView('Home')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>Home
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/></svg>Magazzino
   </button>
   <button class="nav-btn" id="navAMS" onclick="showView('AMS')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3v4M8 3v4"/><circle cx="8" cy="14" r="2"/><circle cx="16" cy="14" r="2"/></svg>AMS
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M3 8h18"/><path d="M9 12h6l-1 4h-4z"/><path d="M6 21v-2M18 21v-2"/></svg>Stampante
   </button>
-  <button class="nav-btn" id="navStorage" onclick="showView('Storage')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="6" rx="1"/><path d="M5 10v10h14V10"/><line x1="10" y1="14" x2="14" y2="14"/></svg>Scaffali
+  <button class="nav-btn need-tools" id="navCreate" onclick="showView('Create')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3l2.2 5.3L19.5 9l-4 3.7 1.1 5.6L12 15.6 7.4 18.3l1.1-5.6-4-3.7 5.3-.7z"/></svg>Crea
   </button>
   <button class="nav-btn" id="navStats" onclick="showView('Stats')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Statistics
-  </button>
-  <button class="nav-btn need-tools" id="navCreate" onclick="document.getElementById('createModal').classList.add('open')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg>Crea
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Statistiche
   </button>
   <button class="nav-btn" id="navSettings" onclick="showView('Settings')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Settings
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Impostazioni
   </button>
 </nav>
 
-<div class="version-badge" id="versionBadge">v2.6.0</div>
-<script>(function(){var e=window.FB_EDITION||{},b=document.getElementById('versionBadge');if(b&&e.version)b.textContent='v'+e.version+(e.name?' · '+e.name[0].toUpperCase()+e.name.slice(1):'');})();</script>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- ── IMPORT FATTURA MODAL (v1.7.0) ── -->
-<div class="modal-overlay" id="createModal">
-  <div class="modal">
-    <div class="modal-handle"></div>
-    <div class="modal-subtitle">Stampa con le tue bobine</div>
-    <div class="modal-title">Crea</div>
-    <a class="create-item need-prismatica" id="navPrismatica" href="prismatica/index.html">
-      <span class="create-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3l9 16H3z"/><path d="M12 3v16M7.5 11h9"/></svg></span><span><b>Prismatica</b><small>Wall art 3D a triangoli da un'immagine, con le tue bobine</small></span>
-    </a>
-    <a class="create-item need-tratto" id="navTratto" href="tratto/index.html">
-      <span class="create-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 21c3-1 5-3 7-6"/><path d="M14.5 4.5l5 5L10 19l-6 2 2-6z"/></svg></span><span><b>Tratto</b><small>Plotter a penna e da taglio con il kit UMTS</small></span>
-    </a>
-    <a class="create-item need-strati" id="navStrati" href="strati/index.html">
-      <span class="create-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 18l8 3 8-3"/><path d="M4 13.5l8 3 8-3"/><path d="M12 3l8 3.5-8 3-8-3z"/></svg></span><span><b>Strati</b><small>Lettere a colori in rilievo con un'illustrazione dentro</small></span>
-    </a>
-    <a class="create-item need-qr" id="navQr" href="qr/index.html">
-      <span class="create-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></span><span><b>QR</b><small>Piastrine, portachiavi e targhette con QR code e NFC</small></span>
-    </a>
-    <a class="create-item need-scatole" id="navScatole" href="scatole/index.html">
-      <span class="create-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8l9-4 9 4-9 4z"/><path d="M3 8v8l9 4 9-4V8"/><path d="M12 12v8"/></svg></span><span><b>Scatole</b><small>Fustelle su misura da stampare, piegare e tagliare (anche con l'UMTS)</small></span>
-    </a>
-    <a class="create-item need-solido" id="navSolido" href="solido/index.html">
-      <span class="create-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/><circle cx="12" cy="7" r="1.2"/></svg></span><span><b>Solido</b><small>Da STL a STEP: la mesh diventa un solido CAD con facce vere</small></span>
-    </a>
-  </div>
-</div>
-
 <div class="modal-overlay" id="invoiceModal">
   <div class="modal">
     <div class="modal-handle"></div>
@@ -905,20 +1054,70 @@ function closeModal(id){document.getElementById(id).classList.remove('open')}
 function wLabel(g){return g>=1000?(g/1000).toFixed(2)+' kg':g+'g'}
 
 // ── Views ─────────────────────────────────────────────────
+// v3.0.0: cinque voci in barra; Bobine, Scaffali e Finite sono schede del Magazzino
+const NAV_OF={Home:'Home',Storage:'Home',Finished:'Home',AMS:'AMS',Create:'Create',Stats:'Stats',Settings:'Settings'};
 function showView(name){
+  if(!document.getElementById('view'+name)) name='Home';
+  if(name==='Create'&&!document.body.classList.contains('f-tools')) name='Home';
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>{b.classList.remove('active');b.removeAttribute('aria-current');});
   document.getElementById('view'+name).classList.add('active');
-  document.getElementById('nav'+name).classList.add('active');
+  const nb=document.getElementById('nav'+NAV_OF[name]); if(nb){nb.classList.add('active');nb.setAttribute('aria-current','page');}
+  document.querySelectorAll('.seg button[data-v]').forEach(b=>{const on=b.dataset.v===name;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
   document.getElementById('fabBtn').style.display=name==='Home'?'flex':'none';
-  if(name==='AMS') loadAMSView();
+  try{sessionStorage.setItem('fb.view',name);}catch(e){}
+  window.scrollTo(0,0);
+  if(name==='AMS'){loadAMSView();loadSettings();}
   if(name==='Storage') loadStorage();
+  if(name==='Finished') loadFinished();
+  if(name==='Create') renderCreate();
   if(name==='Stats') loadStats();
   if(name==='Settings') loadSettings();
 }
 
+// ── Crea (v3.0.0): strumenti per tipo di lavoro, i più usati in alto ──────────
+const TOOLS=[
+  {id:'prismatica',name:'Prismatica',g:0,c:'#c2410c',d:'Wall art 3D a triangoli da un\'immagine, con i colori delle tue bobine',ic:'<path d="M12 3l9 16H3z"/><path d="M12 3v16M7.5 11h9"/>'},
+  {id:'strati',name:'Strati',g:0,c:'#7a3fa0',d:'Lettere a colori in rilievo con un\'illustrazione dentro',ic:'<path d="M4 18l8 3 8-3"/><path d="M4 13.5l8 3 8-3"/><path d="M12 3l8 3.5-8 3-8-3z"/>'},
+  {id:'qr',name:'QR',g:0,c:'#1f6f5c',d:'Piastrine, portachiavi e targhette con QR code e tag NFC',ic:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>'},
+  {id:'tratto',name:'Tratto',g:1,c:'#2563a8',d:'La stampante diventa un plotter a penna o da taglio, con il kit UMTS',ic:'<path d="M3 21c3-1 5-3 7-6"/><path d="M14.5 4.5l5 5L10 19l-6 2 2-6z"/>'},
+  {id:'scatole',name:'Scatole',g:1,c:'#9a6b12',d:'Fustelle su misura da stampare, piegare e tagliare',ic:'<path d="M3 8l9-4 9 4-9 4z"/><path d="M3 8v8l9 4 9-4V8"/><path d="M12 12v8"/>'},
+  {id:'solido',name:'Solido',g:2,c:'#3d5a80',d:'Da STL a STEP: la mesh diventa un solido CAD con facce vere',ic:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/>'},
+];
+const TOOL_GROUPS=['Stampa un oggetto','Disegna e taglia','File e CAD'];
+const toolCard=t=>`<a class="tool" style="--tc:${t.c}" href="${t.id}/index.html" onclick="rememberTool('${t.id}')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">${t.ic}</svg></span><span><b>${t.name}</b><small>${t.d}</small></span></a>`;
+function rememberTool(id){try{const r=JSON.parse(localStorage.getItem('fb.recentTools')||'[]').filter(x=>x!==id);r.unshift(id);localStorage.setItem('fb.recentTools',JSON.stringify(r.slice(0,4)));}catch(e){}}
+function renderCreate(){
+  const tools=TOOLS.filter(t=>FB_HAS(t.id));
+  let rec=[];try{rec=JSON.parse(localStorage.getItem('fb.recentTools')||'[]');}catch(e){}
+  rec=rec.map(id=>tools.find(t=>t.id===id)).filter(Boolean);
+  document.getElementById('recentTools').innerHTML=rec.map(t=>`<a href="${t.id}/index.html" style="--tc:${t.c}" onclick="rememberTool('${t.id}')"><i></i>${t.name}</a>`).join('');
+  document.getElementById('recentTitle').hidden=!rec.length;
+  document.getElementById('createContent').innerHTML=TOOL_GROUPS.map((g,gi)=>{const list=tools.filter(t=>t.g===gi);return list.length?`<div class="group-title">${g}</div><div class="tool-grid">${list.map(toolCard).join('')}</div>`:'';}).join('');
+}
+
+// ── Magazzino · Finite (v3.0.0) ─────────────────────────────────────────────
+async function loadFinished(){
+  const el=document.getElementById('finishedContent');
+  try{const fin=await(await fetch('/api/finished')).json();const list=Array.isArray(fin)?fin:[];
+    document.getElementById('finishedSub').textContent=list.length?`${list.length} ${list.length===1?'bobina finita':'bobine finite'} · i grafici sono in Statistiche`:'Le bobine che hai segnato come finite';
+    el.innerHTML=list.length?finishedListHtml(list):emptyFinishedHtml();
+  }catch(e){el.innerHTML='';}
+}
+function refreshFinished(){ if(document.getElementById('viewFinished').classList.contains('active')) loadFinished(); else loadStats(); }
+
+// ── Impostazioni generali (v3.0.0) ─────────────────────────────────────────
+function setShowCreate(on){try{localStorage.setItem('fb.showCreate',on?'1':'0');}catch(e){}document.body.classList.toggle('f-tools',on&&['prismatica','tratto','strati','qr','scatole','solido'].some(FB_HAS));showToast(on?'«Crea» visibile':'«Crea» nascosto','success');}
+function renderGeneral(){
+  const ed=FB_EDITION.name==='lite'?'Lite':'Server';
+  document.getElementById('langSel').value=I18N.lang;
+  document.getElementById('showCreate').checked=FB_SHOW_CREATE();
+  document.getElementById('edInfo').textContent=`${ed} · versione ${FB_EDITION.version}`+(ed==='Lite'?' · i dati restano in questo browser':' · i dati restano sul tuo server');
+  document.getElementById('settingsSub').textContent=`FilamentBox ${FB_EDITION.version} · edizione ${ed}`;
+}
+
 // ── Material colors ───────────────────────────────────────
-const MAT_COLORS={PLA:'#22c55e',PETG:'#3b82f6',ABS:'#f59e0b',TPU:'#a855f7',ASA:'#ef4444',Nylon:'#06b6d4'};
+const MAT_COLORS={PLA:'#3f8a5a',PETG:'#3d6fb5',ABS:'#c28a12',TPU:'#8a5bb8',ASA:'#c0392b',Nylon:'#2a8c9c'};
 
 // ── Load & render spools ──────────────────────────────────
 async function loadSpools(){
@@ -929,15 +1128,31 @@ async function loadSpools(){
     document.getElementById('statWeight').textContent=s.totalWeight>=1000?(s.totalWeight/1000).toFixed(1)+' kg':s.totalWeight+'g';
     document.getElementById('statMost').textContent=s.mostUsed;
     document.getElementById('statReorder').textContent=s.toReorder;
-    const low=s.runningLow>0?`<span class="warn">${s.runningLow} running low</span>`:'0 running low';
-    document.getElementById('headerSub').innerHTML=`${s.totalSpools} saved spools · ${low}`;
+    const low=s.runningLow>0?`<span class="warn">${s.runningLow} in esaurimento</span>`:'nessuna in esaurimento';
+    document.getElementById('headerSub').innerHTML=`${s.totalSpools} ${s.totalSpools===1?'bobina':'bobine'} · ${low}`;
   }catch(e){console.error(e)}
 }
 
+// v3.0.0: bobina vista di lato per la parete: il filamento è un anello che si assottiglia man mano che si consuma
+function wallSVG(color,pct){
+  const R=22,hub=8.5,r=hub+(R-1.5-hub)*Math.max(0,Math.min(1,pct)),w=Math.max(.6,r-hub);
+  return `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="${R}" fill="#fff" stroke="rgba(28,36,32,.16)" stroke-width="1.2"/>`+
+    `<circle cx="24" cy="24" r="${hub+w/2}" fill="none" stroke="${color}" stroke-width="${w}"/>`+
+    `<circle cx="24" cy="24" r="${r}" fill="none" stroke="rgba(28,36,32,.18)" stroke-width=".8"/>`+
+    `<circle cx="24" cy="24" r="${hub}" fill="#f1efe8" stroke="rgba(28,36,32,.22)" stroke-width="1"/><circle cx="24" cy="24" r="3.2" fill="#fff" stroke="rgba(28,36,32,.3)"/></svg>`;
+}
+function renderWall(){
+  // v3.0.0: tutte le bobine in una riga, colore e quantità rimasta a colpo d'occhio
+  const w=document.getElementById('spoolWall'); if(!w) return;
+  const order=['PLA','PETG','ABS','TPU','ASA','Nylon'];
+  const list=spools.slice().sort((a,b)=>((order.indexOf(a.material)+99)%99)-((order.indexOf(b.material)+99)%99)||String(a.colorHex).localeCompare(String(b.colorHex)));
+  w.innerHTML=list.length>1&&currentFilter==='all'?list.map(s=>{const pct=s.totalWeight>0?s.remainingWeight/s.totalWeight:0;return `<button type="button" onclick="openDetail('${s.id}')" title="${(s.brand||'')+' '+(s.colorName||s.name||'')} · ${wLabel(s.remainingWeight)}">${wallSVG(s.colorHex,pct)}<span>${Math.round(pct*100)}%</span></button>`;}).join(''):'';
+}
 function renderSpools(){
+  renderWall();
   const el=document.getElementById('spoolList');
   if(!spools.length){
-    el.innerHTML='<div class="empty-state"><div class="icon">🧵</div><p>No spools yet. Tap + to add your first filament.</p></div>';
+    el.innerHTML='<div class="empty-state"><div class="icon">🧵</div><p>Nessuna bobina. Tocca + per aggiungere la prima: dal codice a barre, da una foto dell\'etichetta o da una fattura.</p></div>';
     return;
   }
 
@@ -1003,7 +1218,7 @@ function spoolCardHTML(s){
 
   const badgeCount = (hasOtherBadge?1:0) + (s.createdViaNfc && !s.location?1:0);
   const tagBadge = s.nfcUid
-    ? `<span class="status-badge" style="background:#6366f1;color:#fff;${badgeCount>0?`top:${14+badgeCount*30}px;`:''}">🏷️ Tag</span>` : '';
+    ? `<span class="status-badge" style="background:var(--text);color:#fff;${badgeCount>0?`top:${14+badgeCount*30}px;`:''}">🏷️ Tag</span>` : '';
 
   // AMS slot select options
   const slotOpts=['<option value="">— No slot —</option>',
@@ -1074,7 +1289,7 @@ function findSpool(id){return spools.find(sp=>sp.id===id)||storageSpools.find(sp
 async function openDetail(id){
   const s=findSpool(id);if(!s)return;
   const pct=s.totalWeight>0?s.remainingWeight/s.totalWeight:0;
-  const slotInfo=s.amsSlot?`<div style="background:#dbeafe;color:#1d4ed8;border-radius:8px;padding:9px 13px;margin-bottom:14px;font-size:13px;font-weight:600">🖨️ Assegnata ad <strong>AMS Slot ${s.amsSlot}</strong></div>`:'';
+  const slotInfo=s.amsSlot?`<div style="background:var(--brass-soft);color:#6f5414;border-radius:10px;padding:9px 13px;margin-bottom:14px;font-size:13px;font-weight:600">🖨️ Assegnata ad <strong>AMS Slot ${s.amsSlot}</strong></div>`:'';
   document.getElementById('detailContent').innerHTML=`
     <div class="modal-handle"></div>
     <div style="display:flex;justify-content:space-between;align-items:center">
@@ -1123,7 +1338,7 @@ async function openDetail(id){
     </div>
     <div class="finish-box ${s.status==='empty'||s.remainingWeight<=30?'due':''}">
       <button class="btn-finish" onclick="finishSpool('${s.id}')">✅ Bobina finita</button>
-      <p>${s.status==='empty'?'Il sistema la dà per vuota: spostala nell\'archivio.':`Anche se risultano ancora ${wLabel(s.remainingWeight)}: quei grammi finiscono nell'archivio come consumo non registrato.`} La trovi in Statistics → Finite, da dove puoi anche ripristinarla.</p>
+      <p>${s.status==='empty'?'Il sistema la dà per vuota: spostala nell\'archivio.':`Anche se risultano ancora ${wLabel(s.remainingWeight)}: quei grammi finiscono nell'archivio come consumo non registrato.`} La trovi in Magazzino → Finite, da dove puoi anche ripristinarla.</p>
     </div>
     <button class="btn-secondary" onclick="closeModal('detailModal')" style="margin-top:8px">Close</button>`;
   document.getElementById('detailModal').classList.add('open');
@@ -1148,11 +1363,11 @@ async function finishSpool(id){
 }
 async function restoreFinished(id){
   if(!confirm('Rimettere questa bobina nell\'inventario?'))return;
-  await fetch(`/api/finished/${id}/restore`,{method:'POST'});loadSpools();loadStats();showToast('Bobina ripristinata','success');
+  await fetch(`/api/finished/${id}/restore`,{method:'POST'});loadSpools();refreshFinished();showToast('Bobina ripristinata','success');
 }
 async function deleteFinished(id){
   if(!confirm('Eliminare la bobina dall\'archivio? Sparirà anche dalle statistiche.'))return;
-  await fetch(`/api/finished/${id}`,{method:'DELETE'});loadStats();showToast('Eliminata dall\'archivio');
+  await fetch(`/api/finished/${id}`,{method:'DELETE'});refreshFinished();showToast('Eliminata dall\'archivio');
 }
 let statsTab='now';
 function setStatsTab(t){statsTab=t;loadStats();}
@@ -1164,8 +1379,19 @@ function groupBars(rows,keyFn,colorFn,labelFn){
   return list.map(e=>`<div class="bar-item"><div class="bar-label"><span>${labelFn(e.r)} <span style="color:var(--text3);font-weight:500">· ${e.n}</span></span><span>${kgLabel(e.g)}</span></div>
     <div class="bar-bg"><div class="bar-fill sw" style="width:${(e.g/max*100).toFixed(1)}%;background:${colorFn(e.r)}"></div></div></div>`).join('');
 }
+const FIN_ROW=(f,tr)=>{ return `<div class="log-item" style="align-items:flex-start;gap:12px">
+      <div class="fin-sw" style="background:${f.colorHex||'#888'}"></div>
+      <div style="flex:1;min-width:0"><div class="log-name">${[f.brand,f.name||f.colorName].filter(Boolean).join(' ')||f.material}</div>
+        <div class="log-sub">${f.material}${f.colorName?' · '+f.colorName:''} · finita il ${new Date(f.finishedAt).toLocaleDateString('it-IT')} · ${f.daysInUse||0} gg · ${f.printCount||0} stampe</div>
+        <div class="log-sub">${f.leftoverWeight?`registrato ${tr}% · ${f.leftoverWeight} g non registrati`:'consumo registrato tutto'}</div>
+        <div class="fin-acts"><button onclick="restoreFinished('${f.id}')">↩︎ Ripristina</button><button onclick="deleteFinished('${f.id}')">Elimina</button></div></div>
+      <div class="log-used">${kgLabel(f.totalWeight||0)}</div></div>`; };
+function emptyFinishedHtml(){ return `<div class="section-card"><h3>Nessuna bobina finita</h3><p style="font-size:13px;color:var(--text3)">Quando una bobina è finita aprila e tocca «Bobina finita»: verrà spostata qui e comparirà nei grafici di consumo per mese, materiale, colore e marca.</p></div>`; }
+function finishedListHtml(fin){ return fin.map(f=>{
+    const tr=f.totalWeight?Math.round((f.totalWeight-(f.leftoverWeight||0))/f.totalWeight*100):100;
+    return FIN_ROW(f,tr);}).join(''); }
 function renderFinished(fin){
-  if(!fin.length) return `<div class="section-card"><h3>Nessuna bobina finita</h3><p style="font-size:13px;color:var(--text3)">Quando una bobina è finita aprila e tocca «Bobina finita»: verrà spostata qui e comparirà nei grafici di consumo per mese, materiale, colore e marca.</p></div>`;
+  if(!fin.length) return emptyFinishedHtml();
   const tot=fin.reduce((a,f)=>a+(f.totalWeight||0),0),left=fin.reduce((a,f)=>a+(f.leftoverWeight||0),0);
   const acc=tot?Math.round((tot-left)/tot*100):100,days=Math.round(fin.reduce((a,f)=>a+(f.daysInUse||0),0)/fin.length);
   const spent=fin.reduce((a,f)=>a+(Number(f.purchasePrice)||0),0);
@@ -1175,15 +1401,7 @@ function renderFinished(fin){
   fin.forEach(f=>{const d=new Date(f.finishedAt),m=months.find(x=>x.k===d.getFullYear()+'-'+d.getMonth());if(m)m.g+=f.totalWeight||0;});
   const mMax=Math.max(1,...months.map(m=>m.g));
   const monthHtml=`<div class="month-chart">${months.map(m=>`<div class="month-col"><div class="month-val">${m.g?kgLabel(m.g):''}</div><div class="month-bar" style="height:${(m.g/mMax*80).toFixed(1)}%;${m.g?'':'opacity:.25'}"></div><div class="month-lbl">${m.l}</div></div>`).join('')}</div>`;
-  const listHtml=fin.map(f=>{
-    const tr=f.totalWeight?Math.round((f.totalWeight-(f.leftoverWeight||0))/f.totalWeight*100):100;
-    return `<div class="log-item" style="align-items:flex-start;gap:12px">
-      <div class="fin-sw" style="background:${f.colorHex||'#888'}"></div>
-      <div style="flex:1;min-width:0"><div class="log-name">${[f.brand,f.name||f.colorName].filter(Boolean).join(' ')||f.material}</div>
-        <div class="log-sub">${f.material}${f.colorName?' · '+f.colorName:''} · finita il ${new Date(f.finishedAt).toLocaleDateString('it-IT')} · ${f.daysInUse||0} gg · ${f.printCount||0} stampe</div>
-        <div class="log-sub">${f.leftoverWeight?`registrato ${tr}% · ${f.leftoverWeight} g non registrati`:'consumo registrato tutto'}</div>
-        <div class="fin-acts"><button onclick="restoreFinished('${f.id}')">↩︎ Ripristina</button><button onclick="deleteFinished('${f.id}')">Elimina</button></div></div>
-      <div class="log-used">${kgLabel(f.totalWeight||0)}</div></div>`;}).join('');
+  const listHtml=finishedListHtml(fin);
   return `
     <div class="stats-strip" style="margin-bottom:10px">
       <div class="stat-card"><div class="stat-value">${fin.length}</div><div class="stat-label">Bobine finite</div></div>
@@ -1287,7 +1505,7 @@ async function loadStorage(){
   const unplaced=storageSpools.filter(s=>!(s.location||'').trim());
   const placed=storageSpools.length-unplaced.length;
   document.getElementById('storageSub').textContent=
-    `${storageLocations.length} posizioni · ${placed} riposte${unplaced.length?` · ${unplaced.length} senza posizione`:''}`;
+    `${storageLocations.length} ${storageLocations.length===1?'posizione':'posizioni'} · ${placed} ${placed===1?'riposta':'riposte'}${unplaced.length?` · ${unplaced.length} senza posizione`:''}`;
 
   if(!storageLocations.length && !unplaced.length){
     el.innerHTML='<div class="empty-state"><div class="icon">🗄️</div><p>Nessuna posizione. Tocca “+ Posizione” o assegna una posizione alle bobine.</p></div>';
@@ -1410,12 +1628,12 @@ async function loadAMSView(){
   const amsData=await amsRes.json();
   amsSpoolsCache=await spRes.json();
 
+  { const lb=document.getElementById('linksBox'); if(lb&&amsData.error&&!lb.dataset.auto){lb.open=true;lb.dataset.auto='1';} }
   if(amsData.error){
     content.innerHTML=`
       <div style="text-align:center;padding:30px">
         <div style="font-size:32px;margin-bottom:12px">⚠️</div>
         <div style="font-size:14px;font-weight:600;color:var(--red);margin-bottom:8px">${amsData.error}</div>
-        <div style="font-size:13px;color:var(--text3)">Vai in Settings e configura URL e token di Home Assistant.</div>
       </div>`;
     document.getElementById('amsHeaderSub').textContent='Home Assistant non connesso';
     return;
@@ -1594,7 +1812,7 @@ async function assignLogToSpool(spoolId){
 }
 
 async function loadStats(){
-  const tabs=`<div class="stabs"><button class="stab ${statsTab==='now'?'active':''}" onclick="setStatsTab('now')">Inventario</button><button class="stab ${statsTab==='fin'?'active':''}" onclick="setStatsTab('fin')">Finite</button></div>`;
+  const tabs=`<div class="seg" role="tablist" aria-label="Statistiche"><button type="button" role="tab" class="${statsTab==='now'?'on':''}" aria-selected="${statsTab==='now'}" onclick="setStatsTab('now')">Inventario</button><button type="button" role="tab" class="${statsTab==='fin'?'on':''}" aria-selected="${statsTab==='fin'}" onclick="setStatsTab('fin')">Finite</button></div>`;
   if(statsTab==='fin'){
     const fin=await(await fetch('/api/finished')).json();
     document.getElementById('statsContent').innerHTML=tabs+renderFinished(Array.isArray(fin)?fin:[]);
@@ -1654,6 +1872,7 @@ async function testHaConnection(){
 }
 
 async function loadSettings(){
+  renderGeneral();
   loadClaudeConfig();
   if(!FB_HAS('ha')) { if(FB_HAS('nfc')) loadReaderStatus(); return; }
   const [tokenRes, haRes]=await Promise.all([fetch('/api/webhook-token'), fetch('/api/ha-config')]);
@@ -1680,7 +1899,6 @@ async function loadClaudeConfig(){
     el.innerHTML=c.hasKey?`🟢 <strong>Chiave attiva</strong> ${c.keyHint||''} · ${c.source==='env'?'da variabile d\'ambiente':(c.source==='browser'?'salvata in questo browser':'salvata sul server')} · modello <code>${c.model}</code>`:'⚪ <strong>Nessuna chiave</strong>: la scansione con Claude è disattivata. Barcode e inserimento manuale funzionano comunque.';
     el.style.color=c.hasKey?'var(--green)':'';
     document.getElementById('claudeKey').placeholder=c.hasKey?'Chiave salvata — incolla per sostituirla':'Incolla la chiave da console.anthropic.com';
-    const vb=document.getElementById('versionBadge'); if(vb) vb.textContent=`v${FB_EDITION.version} · ${FB_EDITION.name[0].toUpperCase()+FB_EDITION.name.slice(1)} · ${c.model}`;
   }catch(e){ el.textContent='❌ Impossibile leggere la configurazione'; }
 }
 async function saveClaudeConfig(){
@@ -1818,7 +2036,7 @@ async function openAmsSync(){
       <div style="text-align:center;padding:20px">
         <div style="font-size:32px;margin-bottom:12px">⚠️</div>
         <div style="font-size:14px;font-weight:600;color:var(--red);margin-bottom:8px">${amsData.error}</div>
-        <div style="font-size:13px;color:var(--text3)">Vai in Settings e configura URL e token di Home Assistant.</div>
+        <div style="font-size:13px;color:var(--text3)">Configura indirizzo e token di Home Assistant in Stampante → Collegamenti.</div>
       </div>`;
     return;
   }
@@ -1865,7 +2083,7 @@ async function openAmsSync(){
       <div class="sync-candidates">${candHtml}</div>
       <div style="margin-top:8px">
         <div class="sync-candidate" id="cand_${sg.slot}_none" onclick="selectCandidate(${sg.slot},null)"
-          style="${!bound?'border-color:var(--accent);background:#eff6ff':''}">
+          style="${!bound?'border-color:var(--accent);background:var(--accent-soft)':''}">
           <div style="font-size:18px">❌</div>
           <div class="sync-cand-info" style="color:var(--text3)">Nessun binding</div>
         </div>
@@ -2274,6 +2492,9 @@ function resizeAndEncode(file, maxSize, quality){
 
 setupChips('addMatChips','PLA');
 loadSpools();
+// v3.0.0: edizione nell'intestazione e ritorno alla vista di prima
+document.getElementById('edPill').textContent=FB_EDITION.name==='lite'?'Lite':'Server';
+(function(){let v=new URLSearchParams(location.search).get('view');if(!v){try{v=sessionStorage.getItem('fb.view');}catch(e){}}const ok={home:'Home',bobine:'Home',scaffali:'Storage',storage:'Storage',finite:'Finished',finished:'Finished',stampante:'AMS',ams:'AMS',crea:'Create',create:'Create',statistiche:'Stats',stats:'Stats',impostazioni:'Settings',settings:'Settings'};const n=v&&(ok[v.toLowerCase()]||(document.getElementById('view'+v)?v:null));if(n&&n!=='Home'){const go=()=>showView(n);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();}})();
 
 async function removeNFCTag(spoolId){
   try{

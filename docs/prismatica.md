@@ -2,7 +2,7 @@
 
 Prismatica trasforma un'immagine in una **wall art 3D a triangoli**: un telaio a incastro con centinaia di pezzi in rilievo, ognuno con un colore e una punta orientata, che insieme ricompongono l'immagine. Genera i file di stampa già divisi in **piatti numerati, uno per colore**, quindi l'AMS non serve.
 
-Versione 1.13. È inclusa nelle edizioni **Full** e **Lite**. Si può usare anche da sola, senza inventario.
+Versione 1.13. È inclusa nelle edizioni **Server** e **Lite**. Si può usare anche da sola, senza inventario.
 
 ## Il flusso
 
@@ -50,7 +50,7 @@ Per i colori che nessun filamento rende bene, Prismatica propone un **mix** di 2
 
 - Ogni colore ha il suo switch **Mix Bambu**: lo accendi solo dove ti serve.
 - Se il mix migliora molto il colore compare il consiglio, con la stima di **spurgo** (grammi) e **tempo** in più con AMS.
-- Con lo switch acceso Prismatica ti dice **quali filamenti caricare nell'AMS** e in che rapporto, e nella Full se sono già caricati e in quale slot.
+- Con lo switch acceso Prismatica ti dice **quali filamenti caricare nell'AMS** e in che rapporto, e nell'edizione Server se sono già caricati e in quale slot.
 - Nel 3MF il colore del piatto è il risultato stimato del mix: in Bambu Studio crei il filamento misto (*Aggiungi filamento misto*) con il rapporto indicato e lo assegni al piatto.
 - Su una stampante a ugello singolo con AMS ogni cambio comporta uno spurgo: per questo il mix è facoltativo, colore per colore.
 
@@ -58,7 +58,7 @@ Per i colori che nessun filamento rende bene, Prismatica propone un **mix** di 2
 
 | | Inventario | Aggiornamento |
 |---|---|---|
-| **Full** | dal server (`/api/spools`) | in tempo reale (eventi dal server, consumi di Home Assistant compresi) |
+| **Server** | dal server (`/api/spools`) | in tempo reale (eventi dal server, consumi di Home Assistant compresi) |
 | **Lite** | dal browser (stessi dati di FilamentBox Lite) | in tempo reale tra schede dello stesso browser |
 | **Da sola** | nessuno: colori dall'immagine, oppure "Carica elenco JSON" | — |
 

@@ -4,7 +4,7 @@
 
 Solido turns a mesh (STL, 3MF or OBJ) into a **STEP** file with real faces: planes, cylinders, cones, spheres and fillets, with exact edges. Open the part in Fusion, FreeCAD, Onshape, SolidWorks or your slicer and work on it as if it had been drawn in CAD: pick a hole and read its diameter, move a face, add a chamfer.
 
-Version 0.1. Open it from **Crea → Solido** in FilamentBox (Lite and Full editions) or from `solido/index.html`. Interface in Italian and English. Everything runs in the browser: the file is not uploaded anywhere.
+Version 0.1. Open it from **Crea → Solido** in FilamentBox (Lite and Server editions) or from `solido/index.html`. Interface in Italian and English. Everything runs in the browser: the file is not uploaded anywhere.
 
 ## How to use it
 

@@ -4,7 +4,7 @@
 
 Strati turns a word into **colour relief lettering**: every letter holds an illustration, and every colour sits at its own height. The printer changes filament only at those heights, so a few changes are enough even with 4–5 colours, with an AMS or by hand.
 
-Version 0.1. It opens from **Crea** → **Strati** in FilamentBox (Lite and Full editions) or from `strati/index.html`. Interface in English and Italian.
+Version 0.1. It opens from **Create** (Crea) → **Strati** in FilamentBox (Lite and Server editions) or from `strati/index.html`. Interface in English and Italian.
 
 ## How it works
 

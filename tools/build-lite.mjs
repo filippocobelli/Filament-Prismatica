@@ -77,5 +77,5 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((r) => r || fetch(e.request)));
 });
 `);
-fs.writeFileSync(path.join(OUT, 'README.txt'), `FilamentBox Lite v${VERSION}\r\n\r\nApri index.html con Chrome, Edge o Firefox: funziona senza server e senza internet.\r\nI dati restano in questo browser: fai un backup da Settings -> Backup dei dati.\r\nGuida completa: docs/edizione-lite.md nel repository.\r\n`);
+fs.writeFileSync(path.join(OUT, 'README.txt'), `FilamentBox Lite v${VERSION}\r\n\r\nApri index.html con Chrome, Edge o Firefox: funziona senza server e senza internet.\r\nI dati restano in questo browser: fai un backup da Impostazioni -> Backup dei dati.\r\nGuida completa: docs/edizione-lite.md nel repository.\r\n`);
 console.log(`Lite v${VERSION} generata in ${path.relative(ROOT, OUT)}/ (${files.length} file)`);

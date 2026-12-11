@@ -17,23 +17,23 @@ Ogni scansione è una foto ridotta a 900 px più una risposta breve: costa una f
 
 ### Edizione Lite
 
-1. **Settings → Claude AI**.
+1. **Impostazioni → Claude AI**.
 2. Incolla la chiave, scegli il modello, premi **Salva** e poi **Test**.
 
 La chiave viene salvata **solo in quel browser** (localStorage) e la foto parte dal browser direttamente verso `api.anthropic.com`, senza passare da altri server. Su ogni dispositivo la inserisci di nuovo. Chi usa quel browser può usare la chiave: non salvarla su computer condivisi e tieni basso il tetto di spesa. **Rimuovi chiave** la cancella.
 
-### Edizioni Smart e Full
+### Edizione Server
 
 Due modi, a scelta:
 
-- **Variabile d'ambiente (consigliato)**: nello stack Docker imposta `ANTHROPIC_API_KEY=sk-ant-…` e riavvia. La chiave non passa mai dal browser e ha la precedenza su quella di Settings.
-- **Da Settings**: Settings → Claude AI → incolla → Salva. Viene salvata sul server in `claude_config.json` (escluso da git).
+- **Variabile d'ambiente (consigliato)**: nello stack Docker imposta `ANTHROPIC_API_KEY=sk-ant-…` e riavvia. La chiave non passa mai dal browser e ha la precedenza su quella di Impostazioni.
+- **Da Impostazioni**: Impostazioni → Claude AI → incolla → Salva. Viene salvata sul server in `claude_config.json` (escluso da git).
 
 In entrambi i casi la foto va dal browser al tuo server, che la inoltra ad Anthropic. Il telefono non vede mai la chiave.
 
 ## 3. Scegliere il modello
 
-In Settings → Claude AI c'è il selettore del modello, e il modello attivo compare anche in basso a destra accanto alla versione. Nelle edizioni con server il predefinito si cambia anche con `ANTHROPIC_MODEL`.
+In Impostazioni → Claude AI c'è il selettore del modello. Nelle edizioni con server il predefinito si cambia anche con `ANTHROPIC_MODEL`.
 
 | Modello | Quando |
 |---|---|

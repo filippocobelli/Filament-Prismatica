@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Filament-Prismatica · Tratto · Strati · QR · Scatole · Solido · lab.cobelli.uk</title>
-<meta name="description" content="FilamentBox, l'inventario dei filamenti per la stampa 3D, e Prismatica, che trasforma un'immagine in una wall art 3D a triangoli, e Tratto, plotter a penna e da taglio per Bambu Lab X1C, P1S, P1P, A1 e A1 mini con il kit UMTS, Strati, lettere a colori in rilievo con un'illustrazione dentro ogni lettera, e QR, piastrine, portachiavi e supporti da tavolo con un QR code, e Scatole, fustelle su misura, e Solido, da STL a STEP con facce CAD vere. Funziona nel browser senza server o sul tuo server di casa con Home Assistant.">
+<title>FilamentBox · Filament-Prismatica · lab.cobelli.uk</title>
+<meta name="description" content="FilamentBox: le tue bobine in un posto solo, la stampante collegata con Home Assistant e sei strumenti per creare con i filamenti che hai: Prismatica, Strati, QR, Tratto, Scatole e Solido. Gratis e open source.">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="it" href="https://lab.cobelli.uk/Filament-Prismatica/it/">
 <link rel="alternate" hreflang="en" href="https://lab.cobelli.uk/Filament-Prismatica/">
@@ -43,7 +43,12 @@ h1{font:700 clamp(52px,10vw,104px)/.88 "Barlow Condensed",sans-serif;margin:0 0 
 .btn{display:inline-block;padding:10px 16px;border-radius:8px;border:1px solid var(--line);text-decoration:none;font-weight:600;background:var(--card)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .btn.primary:hover{color:var(--on-accent);filter:brightness(1.07)}
-.shot{display:block;width:100%;height:auto;margin:0 0 20px}
+.shot{display:block;width:100%;height:auto;margin:0 0 20px;border-radius:12px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:720px){.gallery{grid-template-columns:1fr 1fr}}
+.gallery figure{margin:0}
+.gallery img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.gallery figcaption{color:var(--soft);margin-top:8px;font-size:13px}
 h2{font:700 34px/1.1 "Barlow Condensed",sans-serif;margin:0 0 10px;text-wrap:balance}
 h3{font:700 26px/1.1 "Barlow Condensed",sans-serif;margin:0 0 8px}
 section{padding:30px 0}
@@ -90,38 +95,49 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px}
 <main class="wrap">
   <section class="hero">
     <p class="prompt mono"><b>~/lab/filament-prismatica</b> $ ./open</p>
-    <h1>Filament-Prismatica · Tratto · Strati · QR · Scatole · Solido</h1>
-    <span class="status mono" data-repo="filippocobelli/Filament-Prismatica" data-extra="Prismatica 1.13 · Tratto 0.9 · Strati 0.1.1 · QR 0.1 · Scatole 0.1 · Solido 0.1">v2.6.0 · Prismatica 1.13 · Tratto 0.9 · Strati 0.1.1 · QR 0.1 · Scatole 0.1 · Solido 0.1 · live</span>
-    <p class="lead">L'inventario dei filamenti per la stampa 3D, più uno strumento che trasforma un'immagine in una wall art 3D a triangoli, stampata un colore per piatto con i filamenti che hai davvero, uno che usa la stampante come plotter a penna e da taglio e uno per le lettere a colori in rilievo.</p>
+    <h1>FilamentBox</h1>
+    <span class="status mono" data-repo="filippocobelli/Filament-Prismatica" data-extra="Prismatica 1.13 · Tratto 0.9 · Strati 0.1.1 · QR 0.1 · Scatole 0.1 · Solido 0.1">v3.0.0 · Prismatica 1.13 · Tratto 0.9 · Strati 0.1.1 · QR 0.1 · Scatole 0.1 · Solido 0.1 · live</span>
+    <p class="lead">Le tue bobine in un posto solo, la stampante collegata e sei strumenti per creare con i filamenti che hai davvero. Gratis e open source, nel browser o su un server di casa.</p>
     <div class="cta">
-      <a class="btn primary" href="../app/">Apri FilamentBox</a>
-      <a class="btn" href="../app/prismatica/index.html">Apri Prismatica</a>
-      <a class="btn" href="../app/tratto/index.html?lang=it">Apri Tratto</a>
-      <a class="btn" href="../app/strati/index.html?lang=it">Apri Strati</a>
-      <a class="btn" href="../app/qr/index.html?lang=it">Apri QR</a>
-      <a class="btn" href="../app/scatole/index.html?lang=it">Apri Scatole</a>
-      <a class="btn" href="../app/solido/index.html?lang=it">Apri Solido</a>
+      <a class="btn primary" href="../app/?lang=it">Apri FilamentBox</a>
       <a class="btn" href="https://github.com/filippocobelli/Filament-Prismatica/archive/refs/heads/main.zip">Scarica (zip)</a>
-      <a class="btn" href="https://ko-fi.com/filippocobelli">☕ Supportami su Ko-fi</a>
-      <a class="btn" href="https://github.com/filippocobelli/Filament-Prismatica">Codice</a>
+      <a class="btn" href="https://github.com/filippocobelli/Filament-Prismatica">Sorgente</a>
+      <a class="btn" href="https://ko-fi.com/filippocobelli">☕ Supporta su Ko-fi</a>
     </div>
-    <img class="shot" src="../img/hero.webp" alt="Anteprima 3D di Prismatica con una wall art a triangoli corallo, viola e bianchi, Tratto con un disegno generativo a linee pronto per il plotter, e FilamentBox su un telefono con la libreria delle bobine" width="1600" height="1200">
+    <img class="shot" src="../img/hero-it.webp" alt="FilamentBox su un computer con la parete delle bobine e le schede, e su un telefono con la pagina Crea e i suoi strumenti" width="1600" height="1200">
   </section>
 
   <section>
-    <p class="label mono">quattro strumenti, un inventario</p>
+    <p class="label mono">tre aree, un solo inventario</p>
     <div class="two">
       <div class="card">
-        <h3>FilamentBox</h3>
-        <p>Tiene traccia di ogni bobina: quanto ne resta, dov'è, se è ancora sigillata.</p>
+        <h3>Magazzino</h3>
+        <p>Ogni bobina, dove si trova e quanto ne resta.</p>
         <ul>
-          <li>Bobine aggiunte a mano, dal barcode, da una foto dell'etichetta (Claude AI) o in blocco da una fattura Bambu Lab (PDF)</li>
-          <li>Vista scaffali, slot AMS, registro delle stampe e statistiche</li>
-          <li>Con Home Assistant i grammi usati vengono tolti da soli dalla bobina giusta dopo ogni stampa</li>
-          <li>Tag NFC OpenTag3D, scritti con il telefono o con un lettore D1 Mini + PN532</li>
+          <li>La parete delle bobine: tutti i colori a colpo d'occhio, ognuno con quanto ne resta</li>
+          <li>Aggiungi bobine a mano, dal codice a barre, da una foto dell'etichetta (Claude AI) o in blocco da una fattura Bambu Lab (PDF)</li>
+          <li>Scaffali disegnati come scaffali veri, sigillate o aperte, archivio delle bobine finite</li>
+          <li>Tag NFC OpenTag3D, scritti col telefono o con un lettore D1 Mini + PN532</li>
         </ul>
-        <ul class="tags mono"><li>PWA</li><li>Node.js</li><li>Home Assistant</li><li>NFC</li></ul>
       </div>
+      <div class="card">
+        <h3>Stampante</h3>
+        <p>Gli slot dell'AMS e cosa c'è caricato.</p>
+        <ul>
+          <li>Con Home Assistant: a fine stampa i grammi usati si tolgono da soli dalla bobina giusta</li>
+          <li>Slot AMS in tempo reale, sincronizzazione dei pesi veri dall'AMS</li>
+          <li>Collegamenti in un posto solo: Home Assistant, lettore NFC, webhook di fine stampa</li>
+          <li>Nell'edizione Lite gli slot li assegni a mano</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="create">
+    <h2>Crea</h2>
+    <p class="label">Sei strumenti, divisi per il lavoro che fanno. Leggono i colori delle tue bobine e i profili della tua stampante.</p>
+    <p class="label mono" style="margin-top:22px">stampa un oggetto</p>
+    <div class="two">
       <div class="card">
         <h3>Prismatica</h3>
         <p>Trasforma un'immagine in una wall art fatta di centinaia di triangoli stampati in 3D che si incastrano in un telaio.</p>
@@ -132,8 +148,39 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px}
           <li>Dima di montaggio 1:1 per stampanti A4 e color mixing Bambu facoltativo</li>
         </ul>
         <ul class="tags mono"><li>three.js</li><li>3MF · STL</li><li>Bambu Studio</li><li>dima A4</li></ul>
+        <p style="margin:14px 0 0"><a href="../app/prismatica/index.html">Apri Prismatica</a></p>
       </div>
-      <div class="card" style="grid-column:1/-1">
+      <div class="card">
+        <h3>Strati</h3>
+        <p>Trasforma una parola in lettere a colori in rilievo: un'illustrazione dentro ogni lettera, ogni colore alla sua altezza, così la stampante cambia filamento poche volte.</p>
+        <ul>
+          <li>Un'illustrazione per lettera, oppure un'immagine sola ritagliata da tutta la scritta</li>
+          <li>Lettere unite (una scritta grande quanto il piatto) o separate (una per piatto, molto più grandi)</li>
+          <li>Da 2 a 6 colori presi dalle immagini o dalle tue bobine di FilamentBox, nell'ordine di altezza che scegli</li>
+          <li>Bordo in cima attorno a ogni lettera, pulizia dei puntini troppo piccoli per l'ugello</li>
+          <li>3MF per Bambu Studio e Orca con filamenti e cambi colore per strato già impostati: AMS o pause a mano</li>
+          <li>Cinque caratteri da insegna, interfaccia in italiano e inglese</li>
+        </ul>
+        <ul class="tags mono"><li>rilievo</li><li>multicolore</li><li>3MF</li><li>AMS</li></ul>
+        <p style="margin:14px 0 0"><a href="../app/strati/index.html?lang=it">Apri Strati</a></p>
+      </div>
+      <div class="card">
+        <h3>QR</h3>
+        <p>Piastrine stampabili con un QR code: portachiavi, targhette da tavolo, il Wi‑Fi per gli ospiti. Due colori, un testo sotto e, se vuoi, un tag NFC chiuso dentro.</p>
+        <ul>
+          <li>Link, testo qualsiasi o rete Wi‑Fi (il telefono si collega senza digitare la password)</li>
+          <li>Piastrina o portachiavi; QR in rilievo (un cambio, anche a mano) o a filo, stampato a faccia in giù</li>
+          <li>Supporti da tavolo: cubo con faccia dritta o cuneo tagliato a 45° o 30°</li>
+          <li>Tasca per un tag NFC da 25 mm con la pausa per inserirlo</li>
+          <li>Verifica di lettura sull'anteprima, controllo di moduli, contrasto e piatto</li>
+        </ul>
+        <ul class="tags mono"><li>QR code</li><li>NFC</li><li>portachiavi</li><li>3MF</li></ul>
+        <p style="margin:14px 0 0"><a href="../app/qr/index.html?lang=it">Apri QR</a></p>
+      </div>
+    </div>
+    <p class="label mono" style="margin-top:22px">disegna e taglia</p>
+    <div class="two">
+      <div class="card">
         <h3>Tratto</h3>
         <p>Trasforma una Bambu Lab X1C, P1S o P1P (A1 e A1 mini da verificare) in plotter a penna o da taglio con il kit UMTS di Falu, e crea il file pronto per Orca Slicer.</p>
         <ul>
@@ -149,31 +196,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px}
           <li>Guida passo passo: montaggio dell'utensile, posizione del foglio, taratura e prime prove</li>
         </ul>
         <ul class="tags mono"><li>plotter</li><li>taglio</li><li>3MF</li><li>Orca Slicer</li></ul>
-      </div>
-      <div class="card" style="grid-column:1/-1">
-        <h3>Strati</h3>
-        <p>Trasforma una parola in lettere a colori in rilievo: un'illustrazione dentro ogni lettera, ogni colore alla sua altezza, così la stampante cambia filamento poche volte.</p>
-        <ul>
-          <li>Un'illustrazione per lettera, oppure un'immagine sola ritagliata da tutta la scritta</li>
-          <li>Lettere unite (una scritta grande quanto il piatto) o separate (una per piatto, molto più grandi)</li>
-          <li>Da 2 a 6 colori presi dalle immagini o dalle tue bobine di FilamentBox, nell'ordine di altezza che scegli</li>
-          <li>Bordo in cima attorno a ogni lettera, pulizia dei puntini troppo piccoli per l'ugello</li>
-          <li>3MF per Bambu Studio e Orca con filamenti e cambi colore per strato già impostati: AMS o pause a mano</li>
-          <li>Cinque caratteri da insegna, interfaccia in italiano e inglese</li>
-        </ul>
-        <ul class="tags mono"><li>rilievo</li><li>multicolore</li><li>3MF</li><li>AMS</li></ul>
-      </div>
-      <div class="card" style="grid-column:1/-1">
-        <h3>QR</h3>
-        <p>Piastrine stampabili con un QR code: portachiavi, targhette da tavolo, il Wi‑Fi per gli ospiti. Due colori, un testo sotto e, se vuoi, un tag NFC chiuso dentro.</p>
-        <ul>
-          <li>Link, testo qualsiasi o rete Wi‑Fi (il telefono si collega senza digitare la password)</li>
-          <li>Piastrina o portachiavi; QR in rilievo (un cambio, anche a mano) o a filo, stampato a faccia in giù</li>
-          <li>Supporti da tavolo: cubo con faccia dritta o cuneo tagliato a 45° o 30°</li>
-          <li>Tasca per un tag NFC da 25 mm con la pausa per inserirlo</li>
-          <li>Verifica di lettura sull'anteprima, controllo di moduli, contrasto e piatto</li>
-        </ul>
-        <ul class="tags mono"><li>QR code</li><li>NFC</li><li>portachiavi</li><li>3MF</li></ul>
+        <p style="margin:14px 0 0"><a href="../app/tratto/index.html?lang=it">Apri Tratto</a></p>
       </div>
       <div class="card">
         <h3>Scatole</h3>
@@ -185,7 +208,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px}
           <li>3MF per la taglierina UMTS: penna sul cartone, lama sul cartoncino, con la taratura di Tratto</li>
         </ul>
         <ul class="tags mono"><li>fustella</li><li>packaging</li><li>PDF</li><li>UMTS</li></ul>
+        <p style="margin:14px 0 0"><a href="../app/scatole/index.html?lang=it">Apri Scatole</a></p>
       </div>
+    </div>
+    <p class="label mono" style="margin-top:22px">file e cad</p>
+    <div class="two">
       <div class="card">
         <h3>Solido</h3>
         <p>Da STL a STEP: la mesh diventa un solido CAD con facce vere, come se il pezzo fosse stato disegnato al CAD. Selezioni un foro e leggi il diametro, sposti una faccia, aggiungi uno smusso.</p>
@@ -196,64 +223,72 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px}
           <li>Anteprima 3D colorata per tipo di superficie; gira nel browser, anche offline</li>
         </ul>
         <ul class="tags mono"><li>STEP</li><li>STL</li><li>reverse engineering</li><li>CAD</li></ul>
+        <p style="margin:14px 0 0"><a href="../app/solido/index.html?lang=it">Apri Solido</a></p>
       </div>
     </div>
   </section>
 
-  <section id="edizioni">
-    <h2>Tre edizioni</h2>
-    <p class="label">Stessa app, stesse schermate. Scegli quella adatta a quello che hai in casa.</p>
+  <section id="screens">
+    <h2>Schermate</h2>
+    <div class="gallery">
+      <figure><img src="../img/shot-magazzino-it.webp" alt="Magazzino: la parete delle bobine e le schede" width="390" height="844" loading="lazy"><figcaption class="mono">Magazzino: la parete delle bobine e le schede</figcaption></figure>
+      <figure><img src="../img/shot-stampante-it.webp" alt="Stampante: i quattro slot dell'AMS" width="390" height="844" loading="lazy"><figcaption class="mono">Stampante: i quattro slot dell'AMS</figcaption></figure>
+      <figure><img src="../img/shot-crea-it.webp" alt="Crea: gli strumenti divisi per lavoro" width="390" height="844" loading="lazy"><figcaption class="mono">Crea: gli strumenti divisi per lavoro</figcaption></figure>
+      <figure><img src="../img/shot-statistiche-it.webp" alt="Statistiche: magazzino e consumi" width="390" height="844" loading="lazy"><figcaption class="mono">Statistiche: magazzino e consumi</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="editions">
+    <h2>Due edizioni</h2>
+    <p class="label">Stessa app, stesse schermate. Scegli quella che va bene per quello che hai in casa.</p>
     <div class="table">
       <table>
-        <thead><tr><th></th><th>Lite</th><th>Smart</th><th>Full</th></tr></thead>
+        <thead><tr><th></th><th>Lite</th><th>Server</th></tr></thead>
         <tbody>
-          <tr><td>Serve un server</td><td class="y">no</td><td>Docker</td><td>Docker</td></tr>
-          <tr><td>Dove stanno i dati</td><td>nel browser</td><td>sul tuo server</td><td>sul tuo server</td></tr>
-          <tr><td>Inventario, scaffali, fatture, barcode</td><td class="y">sì</td><td class="y">sì</td><td class="y">sì</td></tr>
-          <tr><td>Scansione etichette con Claude AI</td><td class="y">sì</td><td class="y">sì</td><td class="y">sì</td></tr>
-          <tr><td>Consumi automatici da Home Assistant</td><td class="n">no</td><td class="y">sì</td><td class="y">sì</td></tr>
-          <tr><td>Lettore NFC (D1 Mini + PN532)</td><td class="n">no</td><td class="y">sì</td><td class="y">sì</td></tr>
-          <tr><td>Prismatica</td><td class="y">sì</td><td class="n">no</td><td class="y">sì, collegata all'inventario</td></tr>
-          <tr><td>Tratto: plotter a penna e da taglio con il kit UMTS (X1C, P1S, P1P, A1)</td><td class="y">sì</td><td class="n">no</td><td class="y">sì</td></tr>
-          <tr><td>Strati: lettere a colori in rilievo</td><td class="y">sì</td><td class="n">no</td><td class="y">sì, con le tue bobine</td></tr>
-          <tr><td>QR: piastrine, portachiavi, NFC</td><td class="y">sì</td><td class="n">no</td><td class="y">sì, con le tue bobine</td></tr>
-          <tr><td>Scatole: fustelle su misura</td><td class="y">sì</td><td class="n">no</td><td class="y">sì</td></tr>
-          <tr><td>Solido: da STL a STEP con facce vere</td><td class="y">sì</td><td class="n">no</td><td class="y">sì</td></tr>
+          <tr><td>Serve un server</td><td class="n">no</td><td class="y">Docker</td></tr>
+          <tr><td>Dove stanno i dati</td><td class="y">nel browser</td><td class="y">sul tuo server</td></tr>
+          <tr><td>Magazzino: bobine, scaffali, fatture, barcode, finite</td><td class="y">sì</td><td class="y">sì</td></tr>
+          <tr><td>Scansione etichette con Claude AI</td><td class="y">sì</td><td class="y">sì</td></tr>
+          <tr><td>Stampante: slot AMS</td><td class="y">a mano</td><td class="y">in tempo reale da Home Assistant</td></tr>
+          <tr><td>Consumi automatici a fine stampa</td><td class="n">no</td><td class="y">sì</td></tr>
+          <tr><td>Lettore NFC (D1 Mini + PN532)</td><td class="n">no</td><td class="y">sì</td></tr>
+          <tr><td>Crea: tutti e sei gli strumenti</td><td class="y">sì</td><td class="y">sì, collegati al magazzino</td></tr>
+          <tr><td>Più dispositivi vedono gli stessi dati</td><td class="n">no (backup e ripristino)</td><td class="y">sì</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <section id="inizia">
-    <h2>Come iniziare</h2>
+  <section id="start">
+    <h2>Per iniziare</h2>
     <div class="two">
       <div class="card">
         <h3>Lite: niente da installare</h3>
         <ol class="steps">
-          <li><b>Nel browser:</b> premi «Apri FilamentBox» qui sopra. Con Chrome o Edge puoi installarla come app e usarla anche offline.</li>
-          <li><b>Sul PC senza internet:</b> scarica lo zip, estrailo e apri <code>lite/index.html</code>.</li>
-          <li>Le bobine restano in quel browser: ogni tanto esporta un backup da Settings.</li>
+          <li><b>Nel browser:</b> premi «Apri FilamentBox» qui sopra. In Chrome o Edge puoi installarla come app e usarla offline.</li>
+          <li><b>Su un PC senza internet:</b> scarica lo zip, scompattalo e apri <code>lite/index.html</code>.</li>
+          <li>Le bobine restano in quel browser: ogni tanto esporta un backup da Impostazioni.</li>
         </ol>
       </div>
       <div class="card">
-        <h3>Smart e Full: server di casa</h3>
+        <h3>Server: in casa</h3>
         <ol class="steps">
           <li>Copia la cartella <code>server/</code> su un computer con Docker (NAS, mini PC, Raspberry Pi).</li>
-          <li>Avvia lo stack di <code>docker-compose.full.yml</code> o <code>docker-compose.smart.yml</code>.</li>
-          <li>Collega Home Assistant da Settings e incolla in HA il YAML del webhook generato.</li>
+          <li>Avvia lo stack di <code>docker-compose.yml</code>.</li>
+          <li>Collega Home Assistant in Stampante → Collegamenti e incolla il YAML del webhook già pronto.</li>
         </ol>
       </div>
     </div>
-    <p style="margin:18px 0 0;color:var(--soft)">Per la scansione delle etichette serve una chiave API di Anthropic, da inserire in Settings → Claude AI. Le guide passo passo sono nella <a href="https://github.com/filippocobelli/Filament-Prismatica/tree/main/docs">cartella docs</a>.</p>
+    <p style="margin:18px 0 0;color:var(--soft)">La scansione delle etichette richiede una chiave API di Anthropic, da inserire in Impostazioni → Claude AI. Se vuoi solo l'inventario, spegni «Mostra Crea» in Impostazioni. Le guide passo passo sono nella cartella <a href="https://github.com/filippocobelli/Filament-Prismatica/tree/main/docs">docs</a>.</p>
   </section>
 
   <section>
     <div class="card" style="display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin:0 0 18px">
-      <p style="margin:0;max-width:34em">FilamentBox e Prismatica sono gratuiti e open source. Se ti sono utili, puoi offrirmi un caffè: aiuta a pagare il tempo e i filamenti spesi per le prove di stampa.</p>
+      <p style="margin:0;max-width:34em">FilamentBox e i suoi strumenti sono gratuiti e open source. Se ti sono utili, puoi offrirmi un caffè: aiuta a pagare il tempo e i filamenti spesi per le prove di stampa.</p>
       <a class="btn primary" href="https://ko-fi.com/filippocobelli">☕ Supportami su Ko-fi</a>
     </div>
     <div class="about">
-      <p>Non sono un programmatore. Ho pensato FilamentBox e Prismatica per la mia stampante e i miei scaffali e li ho costruiti con l'AI (Claude): io decido cosa devono fare e li provo in casa, l'AI scrive il codice. Segnalazioni e pull request sono benvenute su <a href="https://github.com/filippocobelli/Filament-Prismatica">GitHub</a>.</p>
+      <p>Non sono un programmatore. Ho pensato FilamentBox e i suoi strumenti per la mia stampante e i miei scaffali e li ho costruiti con l'AI (Claude): io decido cosa devono fare e li provo in casa, l'AI scrive il codice. Segnalazioni e pull request sono benvenute su <a href="https://github.com/filippocobelli/Filament-Prismatica">GitHub</a>.</p>
     </div>
   </section>
 </main>

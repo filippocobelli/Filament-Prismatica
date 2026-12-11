@@ -1,4 +1,4 @@
-# Lettore NFC fisico (edizioni Smart e Full)
+# Lettore NFC fisico (edizione Server)
 
 Un piccolo lettore da mettere vicino alla stampante. Avvicini la bobina con il tag: FilamentBox la riconosce, e con un pulsante la assegni a uno slot dell'AMS. Il lettore sa anche scrivere i tag al posto del telefono.
 
@@ -10,7 +10,7 @@ Firmware: [`nfc-reader/FilamentBoxNFC/FilamentBoxNFC.ino`](../nfc-reader/Filamen
 - **Legge i tag RFID originali Bambu Lab** (Mifare Classic): materiale, tipo, colore, peso e temperature. Le chiavi di lettura si ricavano dall'UID del tag, come descritto dal [Bambu Research Group](https://github.com/Bambu-Research-Group/RFID-Tag-Guide). Una bobina Bambu nuova viene creata in libreria da sola.
 - **Assegna lo slot AMS**: dopo una lettura riuscita hai 4 secondi per premere il pulsante 1, 2, 3 o 4 volte. La bobina viene associata a quello slot.
 - **Scrive i tag**: dal dettaglio di una bobina in FilamentBox premi **📟 Scrivi via lettore fisico (PN532)** e avvicini un tag vuoto entro 2 minuti.
-- **Heartbeat ogni 30 secondi**: in Settings → Lettore NFC fisico vedi se è collegato, il segnale WiFi e se il PN532 risponde.
+- **Heartbeat ogni 30 secondi**: in Stampante → Collegamenti → Lettore NFC fisico vedi se è collegato, il segnale WiFi e se il PN532 risponde.
 
 ## Hardware
 
@@ -60,7 +60,7 @@ Non usare **D8** per SS: è un pin di avvio dell'ESP8266 e, se non è basso all'
    const char* WIFI_SSID     = "NOME_RETE_WIFI";
    const char* WIFI_PASSWORD = "PASSWORD_WIFI";
    const String FILAMENTBOX_URL = "http://192.168.1.50:3025";   // IP del server FilamentBox
-   const String WEBHOOK_TOKEN = "INCOLLA_QUI_IL_TOKEN";        // Settings → Home Assistant Webhook
+   const String WEBHOOK_TOKEN = "INCOLLA_QUI_IL_TOKEN";        // Stampante → Collegamenti → Home Assistant Webhook
    ```
 
    Usa l'indirizzo interno del server (IP e porta), non un indirizzo pubblico: il lettore parla in HTTP sulla rete di casa.

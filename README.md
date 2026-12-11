@@ -1,66 +1,85 @@
-# Filament-Prismatica
+# FilamentBox
 
-**FilamentBox**, l'inventario dei filamenti per la stampa 3D, con **Prismatica**, il generatore di wall art 3D a triangoli che usa i filamenti che hai davvero, e **Tratto**, che trasforma una Bambu Lab X1C, P1S o P1P (A1 e A1 mini da verificare) in plotter a penna e da taglio con il kit UMTS, **Strati**, che trasforma una parola in lettere a colori in rilievo con un'illustrazione dentro ogni lettera, **QR**, che crea piastrine, portachiavi e targhette da tavolo con un QR code (anche con un tag NFC dentro), **Scatole**, che disegna fustelle su misura da stampare, piegare e tagliare (anche con la taglierina UMTS), e **Solido**, che trasforma un STL in un file STEP con facce vere (piani, cilindri, coni, sfere, raccordi) da modificare al CAD.
+Le tue bobine in un posto solo, la stampante collegata e sei strumenti per creare con i filamenti che hai davvero. Gratis e open source, nel browser o su un server di casa. *Repository: Filament-Prismatica.*
 
-Versione **2.6.0** · Prismatica **1.13** · Tratto **0.9** · Strati **0.1.1** · QR **0.1** · Scatole **0.1** · Solido **0.1**
+![FilamentBox su computer e telefono: il magazzino con la parete delle bobine e la pagina Crea](site/img/hero-it.webp)
 
-[☕ Supporta il progetto su Ko-fi](https://ko-fi.com/filippocobelli)
+Versione **3.0.0** · Prismatica **1.13** · Tratto **0.9** · Strati **0.1.1** · QR **0.1** · Scatole **0.1** · Solido **0.1**
 
-FilamentBox esiste in tre edizioni. L'interfaccia è la stessa: cambia solo cosa c'è dietro.
+[Apri FilamentBox nel browser](https://lab.cobelli.uk/Filament-Prismatica/app/?lang=it) · [Pagina del progetto](https://lab.cobelli.uk/Filament-Prismatica/it/) · [☕ Supporta il progetto su Ko-fi](https://ko-fi.com/filippocobelli) · *[English page](https://lab.cobelli.uk/Filament-Prismatica/)*
 
-| | **Lite** | **Smart** | **Full** |
-|---|---|---|---|
-| Serve un server | No | Sì (Docker) | Sì (Docker) |
-| Dove gira | Browser su PC, tablet o telefono, anche offline | Server di casa (NAS, mini PC, Raspberry Pi) | Server di casa |
-| Dove stanno i dati | Nel browser (localStorage) | `db.json` sul server | `db.json` sul server |
-| Libreria bobine, scaffali, sigillata/aperta | ✅ | ✅ | ✅ |
-| Import da fattura Bambu Lab (PDF) | ✅ | ✅ | ✅ |
-| Scanner barcode | ✅ | ✅ | ✅ |
-| Scansione etichetta con Claude AI | ✅ chiave nel browser | ✅ chiave sul server | ✅ chiave sul server |
-| Slot AMS | Assegnati a mano | Letti da Home Assistant | Letti da Home Assistant |
-| Consumi automatici a fine stampa | — (si registrano a mano) | ✅ webhook Home Assistant | ✅ webhook Home Assistant |
-| Lettore NFC fisico (D1 Mini + PN532) | — | ✅ | ✅ |
-| File tag OpenTag3D da scrivere col telefono | ✅ | ✅ | ✅ |
-| Prismatica | ✅ | — | ✅ |
-| Tratto (plotter e taglio UMTS) | ✅ | — | ✅ |
-| Strati (lettere a colori in rilievo) | ✅ | — | ✅ con le tue bobine |
-| QR (piastrine, portachiavi, NFC) | ✅ | — | ✅ con le tue bobine |
-| Scatole (fustelle su misura) | ✅ | — | ✅ |
-| Solido (da STL a STEP) | ✅ | — | ✅ |
-| Più dispositivi vedono gli stessi dati | No (backup/ripristino manuale) | ✅ | ✅ |
+## Cosa c'è dentro
 
-## Quale scegliere
+L'app ha cinque voci: **Magazzino**, **Stampante**, **Crea**, **Statistiche**, **Impostazioni**. In basso sul telefono, a sinistra sul computer.
 
-- **Lite**: vuoi solo l'inventario e Prismatica, senza installare niente. Apri `lite/index.html` dallo zip del repository oppure la versione online su GitHub Pages (`https://<utente>.github.io/Filament-Prismatica/app/`). → [docs/edizione-lite.md](docs/edizione-lite.md)
-- **Smart**: hai Home Assistant con una stampante Bambu Lab e vuoi che i consumi si scalino da soli, con il lettore NFC vicino all'AMS. → [docs/edizione-smart.md](docs/edizione-smart.md)
-- **Full**: come Smart, più Prismatica collegata all'inventario in tempo reale. → [docs/edizione-full.md](docs/edizione-full.md)
+| Area | Cosa fa |
+|---|---|
+| **Magazzino** | Bobine, Scaffali e Finite. La parete delle bobine mostra tutti i colori e quanto ne resta. Aggiungi bobine a mano, dal codice a barre, da una foto dell'etichetta (Claude AI) o in blocco da una fattura Bambu Lab |
+| **Stampante** | Gli slot dell'AMS. Con Home Assistant i grammi usati si tolgono da soli a fine stampa; in **Collegamenti** ci sono Home Assistant, lettore NFC e webhook |
+| **Crea** | Sei strumenti divisi per lavoro, che leggono i colori delle tue bobine |
+| **Statistiche** | Magazzino per materiale, stampe recenti, bobine finite per mese, colore e marca |
+| **Impostazioni** | Lingua (italiano o inglese, vale anche negli strumenti), «Mostra Crea», Claude AI, backup |
+
+### Gli strumenti di Crea
+
+| Gruppo | Strumento | Cosa fa |
+|---|---|---|
+| Stampa un oggetto | [Prismatica](docs/prismatica.md) | Wall art 3D a triangoli da un'immagine, un colore per piatto, con i filamenti che hai |
+| | [Strati](docs/strati.md) | Lettere a colori in rilievo con un'illustrazione dentro ogni lettera |
+| | [QR](docs/qr.md) | Piastrine, portachiavi e targhette con QR code, anche con un tag NFC dentro |
+| Disegna e taglia | [Tratto](docs/tratto.md) | La stampante (X1C, P1S, P1P; A1 e A1 mini da verificare) diventa un plotter a penna o da taglio con il kit UMTS |
+| | [Scatole](docs/scatole.md) | Fustelle su misura da stampare, piegare e tagliare, anche con la taglierina UMTS |
+| File e CAD | [Solido](docs/solido.md) | Da STL a STEP: la mesh diventa un solido CAD con facce vere da modificare |
+
+<p>
+<img src="site/img/shot-magazzino-it.webp" width="23%" alt="Magazzino: la parete delle bobine e le schede">
+<img src="site/img/shot-stampante-it.webp" width="23%" alt="Stampante: i quattro slot dell'AMS">
+<img src="site/img/shot-crea-it.webp" width="23%" alt="Crea: gli strumenti divisi per lavoro">
+<img src="site/img/shot-statistiche-it.webp" width="23%" alt="Statistiche: magazzino e consumi">
+</p>
+
+## Due edizioni
+
+L'interfaccia è la stessa: cambia dove stanno i dati e cosa si collega.
+
+| | **Lite** | **Server** |
+|---|---|---|
+| Serve un server | No | Sì (Docker) |
+| Dove gira | Browser su PC, tablet o telefono, anche offline | Computer di casa sempre acceso (NAS, mini PC, Raspberry Pi) |
+| Dove stanno i dati | Nel browser | `db.json` sul server |
+| Magazzino: bobine, scaffali, finite, fatture, barcode | ✅ | ✅ |
+| Scansione etichetta con Claude AI | ✅ chiave nel browser | ✅ chiave sul server |
+| Stampante: slot AMS | Assegnati a mano | Letti da Home Assistant |
+| Consumi automatici a fine stampa | — (si registrano a mano) | ✅ webhook Home Assistant |
+| Lettore NFC fisico (D1 Mini + PN532) | — | ✅ |
+| Crea: tutti e sei gli strumenti | ✅ | ✅ collegati al magazzino in tempo reale |
+| Più dispositivi vedono gli stessi dati | No (backup e ripristino) | ✅ |
+
+- **Lite**: niente da installare. Apri la [versione online](https://lab.cobelli.uk/Filament-Prismatica/app/?lang=it) oppure `lite/index.html` dallo zip del repository. → [docs/edizione-lite.md](docs/edizione-lite.md)
+- **Server**: hai un computer sempre acceso e magari Home Assistant con una stampante Bambu Lab. → [docs/edizione-server.md](docs/edizione-server.md)
+
+Fino alla 2.6 c'erano tre edizioni (Lite, Smart, Full). Dalla 3.0 Smart e Full sono una sola edizione **Server**: chi vuole solo l'inventario spegne «Mostra Crea» in Impostazioni. Il vecchio `FB_EDITION=smart` continua a funzionare.
 
 ## Guide
 
 - [Edizione Lite](docs/edizione-lite.md): uso dal web, da PC senza internet, installazione come app, backup
-- [Edizione Smart](docs/edizione-smart.md): installazione con Docker, Home Assistant, lettore NFC
-- [Edizione Full](docs/edizione-full.md): Smart + Prismatica
-- [Come funziona FilamentBox](docs/funzionamento.md): bobine, scaffali, AMS, consumi, fatture, statistiche
-- [Prismatica](docs/prismatica.md): dall'immagine ai piatti di stampa numerati
-- [Tratto](docs/tratto.md): plotter a penna e da taglio con il kit UMTS su X1C, P1S, P1P, A1 e A1 mini ([English](docs/en/tratto.md)) · [Serve la modalità LAN?](docs/tratto-lan.md) ([English](docs/en/tratto-lan.md))
-- [Strati](docs/strati.md): lettere a colori in rilievo, un'illustrazione dentro ogni lettera e un colore per altezza ([English](docs/en/strati.md))
-- [QR](docs/qr.md): piastrine e portachiavi con QR code, testo, supporti da tavolo e tasca NFC ([English](docs/en/qr.md))
-- [Scatole](docs/scatole.md): fustelle su misura, PDF 1:1, SVG, DXF e 3MF per la taglierina UMTS ([English](docs/en/scatole.md))
-- [Solido](docs/solido.md): da STL, 3MF o OBJ a STEP con facce vere e spigoli esatti ([English](docs/en/solido.md))
-- [Chiave API Claude](docs/claude-api.md): scansione intelligente delle etichette in tutte le edizioni
+- [Edizione Server](docs/edizione-server.md): Docker, Home Assistant, lettore NFC, aggiornamento dalla 2.x
+- [Come funziona FilamentBox](docs/funzionamento.md): magazzino, stampante, consumi, fatture, statistiche, impostazioni
+- Strumenti: [Prismatica](docs/prismatica.md) · [Strati](docs/strati.md) ([English](docs/en/strati.md)) · [QR](docs/qr.md) ([English](docs/en/qr.md)) · [Tratto](docs/tratto.md) ([English](docs/en/tratto.md)) e [modalità LAN](docs/tratto-lan.md) ([English](docs/en/tratto-lan.md)) · [Scatole](docs/scatole.md) ([English](docs/en/scatole.md)) · [Solido](docs/solido.md) ([English](docs/en/solido.md))
+- [Chiave API Claude](docs/claude-api.md): scansione delle etichette
 - [Home Assistant](docs/home-assistant.md): entità, webhook, automazione
 - [Lettore NFC](docs/lettore-nfc.md): hardware, collegamenti, firmware e protocollo
-- [Backup e migrazione tra edizioni](docs/backup.md)
+- [Backup e passaggio tra edizioni](docs/backup.md)
 - [Storico delle versioni](CHANGELOG.md)
 
 ## Struttura del repository
 
 ```
-server/            edizioni Smart e Full (Node.js + Express, un solo file server.js)
-  public/          interfaccia web, Prismatica, Tratto, Strati, QR, Scatole, Solido, librerie (pdf.js, ZXing)
-  docker-compose.full.yml / docker-compose.smart.yml
+server/            edizione Server (Node.js + Express, un solo file server.js)
+  public/          interfaccia web (index.html + i18n.js per l'inglese), gli strumenti di Crea, librerie (pdf.js, ZXing)
+  docker-compose.yml
 lite/              edizione Lite pronta all'uso (generata, non modificarla a mano)
-site/              pagina del progetto (italiano e inglese) pubblicata con GitHub Pages
+site/              pagina del progetto (italiano e inglese) pubblicata con GitHub Pages; img/ contiene le schermate
 prismatica/src/    sorgenti di Prismatica (app.html + core.js)
 tratto/src/        sorgenti di Tratto (app.html + core.js + tavola.js + i18n inglese + profili Orca delle stampanti)
 strati/src/        sorgenti di Strati (app.html + core.js + caratteri; librerie e profili Orca presi da tratto/src)
@@ -80,7 +99,7 @@ Nel repository non ci sono dati personali: niente inventario, token, chiavi, ind
 
 ## Supporta il progetto
 
-FilamentBox e Prismatica sono gratuiti e open source. Se ti sono utili puoi offrirmi un caffè su [Ko-fi](https://ko-fi.com/filippocobelli): aiuta a coprire il tempo e i filamenti per le prove. Lo trovi anche in Settings → Supporta il progetto e in alto a destra in Prismatica e Tratto.
+FilamentBox e i suoi strumenti sono gratuiti e open source. Se ti sono utili puoi offrirmi un caffè su [Ko-fi](https://ko-fi.com/filippocobelli): aiuta a coprire il tempo e i filamenti per le prove. Lo trovi anche in Impostazioni → Supporta il progetto e in alto a destra negli strumenti.
 
 ## Licenza
 

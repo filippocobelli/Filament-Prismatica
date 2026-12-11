@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Filament-Prismatica · Tratto · Strati · QR · Scatole · Solido · lab.cobelli.uk</title>
-<meta name="description" content="FilamentBox, a filament inventory for 3D printing, and Prismatica, a generator of 3D triangle wall art from any picture, and Tratto, a pen plotter and cutter for Bambu Lab X1C, P1S, P1P, A1 and A1 mini with the UMTS kit, Strati, colour relief lettering with an illustration inside every letter, and QR, tiles, keychains and desk stands with a QR code, Scatole, custom box dielines, and Solido, STL to STEP with real CAD faces. Works in the browser with no server, or on your home server with Home Assistant.">
+<title>FilamentBox · Filament-Prismatica · lab.cobelli.uk</title>
+<meta name="description" content="FilamentBox: your filament spools in one place, your printer connected through Home Assistant, and six tools that make things with the filament you own: Prismatica, Strati, QR, Tratto, Scatole and Solido. Free and open source.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="it" href="https://lab.cobelli.uk/Filament-Prismatica/it/">
 <link rel="alternate" hreflang="en" href="https://lab.cobelli.uk/Filament-Prismatica/">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-/* Filament-Prismatica site v2.1.11 — same style as lab.cobelli.uk */
+/* Filament-Prismatica site v3.0.0 — same style as lab.cobelli.uk */
 @font-face{font-family:"Barlow";src:url(/fonts/Barlow-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Barlow";src:url(/fonts/Barlow-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Barlow Condensed";src:url(/fonts/BarlowCondensed-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -43,7 +43,12 @@ h1{font:700 clamp(52px,10vw,104px)/.88 "Barlow Condensed",sans-serif;margin:0 0 
 .btn{display:inline-block;padding:10px 16px;border-radius:8px;border:1px solid var(--line);text-decoration:none;font-weight:600;background:var(--card)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .btn.primary:hover{color:var(--on-accent);filter:brightness(1.07)}
-.shot{display:block;width:100%;height:auto;margin:0 0 20px}
+.shot{display:block;width:100%;height:auto;margin:0 0 20px;border-radius:12px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:720px){.gallery{grid-template-columns:1fr 1fr}}
+.gallery figure{margin:0}
+.gallery img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.gallery figcaption{color:var(--soft);margin-top:8px;font-size:13px}
 h2{font:700 34px/1.1 "Barlow Condensed",sans-serif;margin:0 0 10px;text-wrap:balance}
 h3{font:700 26px/1.1 "Barlow Condensed",sans-serif;margin:0 0 8px}
 section{padding:30px 0}
@@ -79,6 +84,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px}
 <header><div class="wrap">
   <a class="home" href="/"><span class="mono">lab.cobelli.uk</span><span class="cursor" aria-hidden="true"></span></a>
   <nav class="mono">
+    <a class="opt" href="#create">create</a>
     <a class="opt" href="#editions">editions</a>
     <a class="opt" href="#start">get started</a>
     <a href="https://github.com/filippocobelli/Filament-Prismatica">github</a>
@@ -90,38 +96,49 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px}
 <main class="wrap">
   <section class="hero">
     <p class="prompt mono"><b>~/lab/filament-prismatica</b> $ ./open</p>
-    <h1>Filament-Prismatica · Tratto · Strati · QR · Scatole · Solido</h1>
-    <span class="status mono" data-repo="filippocobelli/Filament-Prismatica" data-extra="Prismatica 1.13 · Tratto 0.9 · Strati 0.1.1 · QR 0.1 · Scatole 0.1 · Solido 0.1">v2.6.0 · Prismatica 1.13 · Tratto 0.9 · Strati 0.1.1 · QR 0.1 · Scatole 0.1 · Solido 0.1 · live</span>
-    <p class="lead">A filament inventory for 3D printing, plus a tool that turns any picture into 3D triangle wall art, printed one colour per plate with the filaments you actually own, one that turns the printer into a pen plotter and cutter, and one for colour relief lettering.</p>
+    <h1>FilamentBox</h1>
+    <span class="status mono" data-repo="filippocobelli/Filament-Prismatica" data-extra="Prismatica 1.13 · Tratto 0.9 · Strati 0.1.1 · QR 0.1 · Scatole 0.1 · Solido 0.1">v3.0.0 · Prismatica 1.13 · Tratto 0.9 · Strati 0.1.1 · QR 0.1 · Scatole 0.1 · Solido 0.1 · live</span>
+    <p class="lead">Your filament spools in one place, your printer connected, and six tools that make things with what you actually have. Free and open source, in your browser or on a home server.</p>
     <div class="cta">
-      <a class="btn primary" href="app/">Open FilamentBox</a>
-      <a class="btn" href="app/prismatica/index.html">Open Prismatica</a>
-      <a class="btn" href="app/tratto/index.html?lang=en">Open Tratto</a>
-      <a class="btn" href="app/strati/index.html?lang=en">Open Strati</a>
-      <a class="btn" href="app/qr/index.html?lang=en">Open QR</a>
-      <a class="btn" href="app/scatole/index.html?lang=en">Open Scatole</a>
-      <a class="btn" href="app/solido/index.html?lang=en">Open Solido</a>
+      <a class="btn primary" href="app/?lang=en">Open FilamentBox</a>
       <a class="btn" href="https://github.com/filippocobelli/Filament-Prismatica/archive/refs/heads/main.zip">Download (zip)</a>
-      <a class="btn" href="https://ko-fi.com/filippocobelli">☕ Support on Ko-fi</a>
       <a class="btn" href="https://github.com/filippocobelli/Filament-Prismatica">Source</a>
+      <a class="btn" href="https://ko-fi.com/filippocobelli">☕ Support on Ko-fi</a>
     </div>
-    <img class="shot" src="img/hero.webp" alt="Prismatica's 3D preview of a triangle wall art in coral, purple and white, Tratto with a generative line drawing ready for the plotter, and FilamentBox on a phone with the spool library" width="1600" height="1200">
+    <img class="shot" src="img/hero.webp" alt="FilamentBox on a computer with the spool wall and the spool cards, and on a phone with the Create page and its tools" width="1600" height="1200">
   </section>
 
   <section>
-    <p class="label mono">four tools, one inventory</p>
+    <p class="label mono">three areas, one inventory</p>
     <div class="two">
       <div class="card">
-        <h3>FilamentBox</h3>
-        <p>Keeps track of every spool: how much is left, where it is, whether it is still sealed.</p>
+        <h3>Storage</h3>
+        <p>Every spool, where it is and how much is left.</p>
         <ul>
+          <li>The spool wall: all your colours at a glance, each showing what is left</li>
           <li>Add spools by hand, from a barcode, from a photo of the label (Claude AI) or in bulk from a Bambu Lab invoice (PDF)</li>
-          <li>Shelves view, AMS slots, print log and statistics</li>
-          <li>With Home Assistant: used grams come off the right spool automatically after every print</li>
+          <li>Shelves drawn as real shelves, sealed or opened, finished spools archive</li>
           <li>OpenTag3D NFC tags, written with your phone or a D1 Mini + PN532 reader</li>
         </ul>
-        <ul class="tags mono"><li>PWA</li><li>Node.js</li><li>Home Assistant</li><li>NFC</li></ul>
       </div>
+      <div class="card">
+        <h3>Printer</h3>
+        <p>The AMS slots and what is loaded in them.</p>
+        <ul>
+          <li>With Home Assistant: used grams come off the right spool after every print</li>
+          <li>Live AMS slots, sync of the real weights from the AMS</li>
+          <li>Connections in one place: Home Assistant, NFC reader, end-of-print webhook</li>
+          <li>In the Lite edition you assign slots by hand</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="create">
+    <h2>Create</h2>
+    <p class="label">Six tools, grouped by the job they do. They read your spools for colours and your printer profiles.</p>
+    <p class="label mono" style="margin-top:22px">print an object</p>
+    <div class="two">
       <div class="card">
         <h3>Prismatica</h3>
         <p>Turns a picture into a wall art made of hundreds of 3D-printed triangles that snap into a frame.</p>
@@ -132,8 +149,39 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px}
           <li>1:1 assembly template for an A4 printer and optional Bambu color mixing</li>
         </ul>
         <ul class="tags mono"><li>three.js</li><li>3MF · STL</li><li>Bambu Studio</li><li>A4 template</li></ul>
+        <p style="margin:14px 0 0"><a href="app/prismatica/index.html">Open Prismatica</a></p>
       </div>
-      <div class="card" style="grid-column:1/-1">
+      <div class="card">
+        <h3>Strati</h3>
+        <p>Turns a word into colour relief lettering: an illustration inside every letter, each colour at its own height, so the printer changes filament only a few times.</p>
+        <ul>
+          <li>One illustration per letter, or one picture cut out by the whole text</li>
+          <li>Joined letters (one sign as big as the bed) or separate letters (one per bed, much bigger)</li>
+          <li>2–6 colours from the pictures or from your FilamentBox spools, in the height order you choose</li>
+          <li>Top rim around every letter, clean-up of specks too small for the nozzle</li>
+          <li>3MF for Bambu Studio and Orca with filaments and per-layer colour changes already set: AMS or manual pauses</li>
+          <li>Five display typefaces, interface in English and Italian</li>
+        </ul>
+        <ul class="tags mono"><li>relief</li><li>multicolour</li><li>3MF</li><li>AMS</li></ul>
+        <p style="margin:14px 0 0"><a href="app/strati/index.html?lang=en">Open Strati</a></p>
+      </div>
+      <div class="card">
+        <h3>QR</h3>
+        <p>Printable tiles with a QR code: keychains, desk signs, guest Wi‑Fi. Two colours, a text underneath and, if you like, an NFC tag sealed inside.</p>
+        <ul>
+          <li>Link, any text or a Wi‑Fi network (phones join without typing the password)</li>
+          <li>Tile or keychain; QR raised (one colour change, also by hand) or flush, printed face down</li>
+          <li>Desk stands: cube with an upright face, or wedge cut at 45° or 30°</li>
+          <li>Pocket for a 25 mm NFC tag with a pause to drop it in</li>
+          <li>Scan check on the preview, module size, contrast and bed checks</li>
+        </ul>
+        <ul class="tags mono"><li>QR code</li><li>NFC</li><li>keychain</li><li>3MF</li></ul>
+        <p style="margin:14px 0 0"><a href="app/qr/index.html?lang=en">Open QR</a></p>
+      </div>
+    </div>
+    <p class="label mono" style="margin-top:22px">draw and cut</p>
+    <div class="two">
+      <div class="card">
         <h3>Tratto</h3>
         <p>Turns a Bambu Lab X1C, P1S or P1P (A1 and A1 mini unverified) into a pen plotter or a vinyl cutter with Falu's UMTS kit, and builds the file ready for Orca Slicer.</p>
         <ul>
@@ -149,31 +197,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px}
           <li>Step-by-step guide: mounting the tool, placing the sheet, calibration and first tests</li>
         </ul>
         <ul class="tags mono"><li>plotter</li><li>cutter</li><li>3MF</li><li>Orca Slicer</li></ul>
-      </div>
-      <div class="card" style="grid-column:1/-1">
-        <h3>Strati</h3>
-        <p>Turns a word into colour relief lettering: an illustration inside every letter, each colour at its own height, so the printer changes filament only a few times.</p>
-        <ul>
-          <li>One illustration per letter, or one picture cut out by the whole text</li>
-          <li>Joined letters (one sign as big as the bed) or separate letters (one per bed, much bigger)</li>
-          <li>2–6 colours from the pictures or from your FilamentBox spools, in the height order you choose</li>
-          <li>Top rim around every letter, clean-up of specks too small for the nozzle</li>
-          <li>3MF for Bambu Studio and Orca with filaments and per-layer colour changes already set: AMS or manual pauses</li>
-          <li>Five display typefaces, interface in English and Italian</li>
-        </ul>
-        <ul class="tags mono"><li>relief</li><li>multicolour</li><li>3MF</li><li>AMS</li></ul>
-      </div>
-      <div class="card" style="grid-column:1/-1">
-        <h3>QR</h3>
-        <p>Printable tiles with a QR code: keychains, desk signs, guest Wi‑Fi. Two colours, a text underneath and, if you like, an NFC tag sealed inside.</p>
-        <ul>
-          <li>Link, any text or a Wi‑Fi network (phones join without typing the password)</li>
-          <li>Tile or keychain; QR raised (one colour change, also by hand) or flush, printed face down</li>
-          <li>Desk stands: cube with an upright face, or wedge cut at 45° or 30°</li>
-          <li>Pocket for a 25 mm NFC tag with a pause to drop it in</li>
-          <li>Scan check on the preview, module size, contrast and bed checks</li>
-        </ul>
-        <ul class="tags mono"><li>QR code</li><li>NFC</li><li>keychain</li><li>3MF</li></ul>
+        <p style="margin:14px 0 0"><a href="app/tratto/index.html?lang=en">Open Tratto</a></p>
       </div>
       <div class="card">
         <h3>Scatole</h3>
@@ -185,7 +209,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px}
           <li>3MF for the UMTS cutter: pen on board, blade on card, using Tratto’s calibration</li>
         </ul>
         <ul class="tags mono"><li>dieline</li><li>packaging</li><li>PDF</li><li>UMTS</li></ul>
+        <p style="margin:14px 0 0"><a href="app/scatole/index.html?lang=en">Open Scatole</a></p>
       </div>
+    </div>
+    <p class="label mono" style="margin-top:22px">files and cad</p>
+    <div class="two">
       <div class="card">
         <h3>Solido</h3>
         <p>STL to STEP: a mesh becomes a CAD solid with real faces, as if the part had been drawn in CAD. Pick a hole and read its diameter, move a face, add a chamfer.</p>
@@ -196,29 +224,37 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px}
           <li>3D preview coloured by surface type; runs in the browser, offline too</li>
         </ul>
         <ul class="tags mono"><li>STEP</li><li>STL</li><li>reverse engineering</li><li>CAD</li></ul>
+        <p style="margin:14px 0 0"><a href="app/solido/index.html?lang=en">Open Solido</a></p>
       </div>
     </div>
   </section>
 
+  <section id="screens">
+    <h2>Screens</h2>
+    <div class="gallery">
+      <figure><img src="img/shot-magazzino-en.webp" alt="Storage: the spool wall and the spool cards" width="390" height="844" loading="lazy"><figcaption class="mono">Storage: the spool wall and the spool cards</figcaption></figure>
+      <figure><img src="img/shot-stampante-en.webp" alt="Printer: the four AMS slots" width="390" height="844" loading="lazy"><figcaption class="mono">Printer: the four AMS slots</figcaption></figure>
+      <figure><img src="img/shot-crea-en.webp" alt="Create: the tools grouped by job" width="390" height="844" loading="lazy"><figcaption class="mono">Create: the tools grouped by job</figcaption></figure>
+      <figure><img src="img/shot-statistiche-en.webp" alt="Statistics: stock and usage" width="390" height="844" loading="lazy"><figcaption class="mono">Statistics: stock and usage</figcaption></figure>
+    </div>
+  </section>
+
   <section id="editions">
-    <h2>Three editions</h2>
+    <h2>Two editions</h2>
     <p class="label">Same app, same screens. Pick the one that fits what you have at home.</p>
     <div class="table">
       <table>
-        <thead><tr><th></th><th>Lite</th><th>Smart</th><th>Full</th></tr></thead>
+        <thead><tr><th></th><th>Lite</th><th>Server</th></tr></thead>
         <tbody>
-          <tr><td>Needs a server</td><td class="y">no</td><td>Docker</td><td>Docker</td></tr>
-          <tr><td>Where your data lives</td><td>your browser</td><td>your server</td><td>your server</td></tr>
-          <tr><td>Inventory, shelves, invoices, barcode</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td></tr>
-          <tr><td>Label scan with Claude AI</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td></tr>
-          <tr><td>Automatic usage from Home Assistant</td><td class="n">no</td><td class="y">yes</td><td class="y">yes</td></tr>
-          <tr><td>NFC reader (D1 Mini + PN532)</td><td class="n">no</td><td class="y">yes</td><td class="y">yes</td></tr>
-          <tr><td>Prismatica</td><td class="y">yes</td><td class="n">no</td><td class="y">yes, live with your stock</td></tr>
-          <tr><td>Tratto: pen plotter and cutter with the UMTS kit (X1C, P1S, P1P, A1)</td><td class="y">yes</td><td class="n">no</td><td class="y">yes</td></tr>
-          <tr><td>Strati: colour relief lettering</td><td class="y">yes</td><td class="n">no</td><td class="y">yes, with your spools</td></tr>
-          <tr><td>QR: tiles, keychains, NFC</td><td class="y">yes</td><td class="n">no</td><td class="y">yes, with your spools</td></tr>
-          <tr><td>Scatole: custom box dielines</td><td class="y">yes</td><td class="n">no</td><td class="y">yes</td></tr>
-          <tr><td>Solido: STL to STEP with real faces</td><td class="y">yes</td><td class="n">no</td><td class="y">yes</td></tr>
+          <tr><td>Needs a server</td><td class="n">no</td><td class="y">Docker</td></tr>
+          <tr><td>Where your data lives</td><td class="y">your browser</td><td class="y">your server</td></tr>
+          <tr><td>Storage: spools, shelves, invoices, barcode, finished</td><td class="y">yes</td><td class="y">yes</td></tr>
+          <tr><td>Label scan with Claude AI</td><td class="y">yes</td><td class="y">yes</td></tr>
+          <tr><td>Printer: AMS slots</td><td class="y">by hand</td><td class="y">live from Home Assistant</td></tr>
+          <tr><td>Automatic usage after every print</td><td class="n">no</td><td class="y">yes</td></tr>
+          <tr><td>NFC reader (D1 Mini + PN532)</td><td class="n">no</td><td class="y">yes</td></tr>
+          <tr><td>Create: all six tools</td><td class="y">yes</td><td class="y">yes, live with your stock</td></tr>
+          <tr><td>Several devices see the same data</td><td class="n">no (backup and restore)</td><td class="y">yes</td></tr>
         </tbody>
       </table>
     </div>
@@ -236,24 +272,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px}
         </ol>
       </div>
       <div class="card">
-        <h3>Smart and Full: home server</h3>
+        <h3>Server: home server</h3>
         <ol class="steps">
           <li>Copy the <code>server/</code> folder to a machine with Docker (NAS, mini PC, Raspberry Pi).</li>
-          <li>Start the stack in <code>docker-compose.full.yml</code> or <code>docker-compose.smart.yml</code>.</li>
-          <li>Connect Home Assistant in Settings and paste the generated webhook YAML.</li>
+          <li>Start the stack in <code>docker-compose.yml</code>.</li>
+          <li>Connect Home Assistant in Printer → Connections and paste the generated webhook YAML.</li>
         </ol>
       </div>
     </div>
-    <p style="margin:18px 0 0;color:var(--soft)">Label scanning needs an Anthropic API key, which you add in Settings → Claude AI. Step-by-step guides, in Italian, are in the <a href="https://github.com/filippocobelli/Filament-Prismatica/tree/main/docs">docs folder</a>.</p>
+    <p style="margin:18px 0 0;color:var(--soft)">Label scanning needs an Anthropic API key, which you add in Settings → Claude AI. If you only want the inventory, turn off “Show Create” in Settings. Step-by-step guides, in Italian, are in the <a href="https://github.com/filippocobelli/Filament-Prismatica/tree/main/docs">docs</a> folder.</p>
   </section>
 
   <section>
     <div class="card" style="display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin:0 0 18px">
-      <p style="margin:0;max-width:34em">FilamentBox and Prismatica are free and open source. If they are useful to you, you can buy me a coffee: it helps pay for the time and the filament spent on test prints.</p>
+      <p style="margin:0;max-width:34em">FilamentBox and its tools are free and open source. If they are useful to you, you can buy me a coffee: it helps pay for the time and the filament spent on test prints.</p>
       <a class="btn primary" href="https://ko-fi.com/filippocobelli">☕ Support on Ko-fi</a>
     </div>
     <div class="about">
-      <p>I'm not a programmer. I designed FilamentBox and Prismatica for my own printer and shelves and built them with AI (Claude): I decide what they should do and test them at home, the AI writes the code. Issues and pull requests are welcome on <a href="https://github.com/filippocobelli/Filament-Prismatica">GitHub</a>.</p>
+      <p>I'm not a programmer. I designed FilamentBox and its tools for my own printer and shelves and built them with AI (Claude): I decide what they should do and test them at home, the AI writes the code. Issues and pull requests are welcome on <a href="https://github.com/filippocobelli/Filament-Prismatica">GitHub</a>.</p>
     </div>
   </section>
 </main>

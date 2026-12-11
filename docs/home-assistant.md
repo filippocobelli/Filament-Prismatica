@@ -1,4 +1,4 @@
-# Home Assistant (edizioni Smart e Full)
+# Home Assistant (edizione Server)
 
 FilamentBox usa Home Assistant per tre cose: leggere gli slot AMS, sapere quale slot sta stampando e ricevere i grammi a fine stampa.
 
@@ -11,7 +11,7 @@ FilamentBox usa Home Assistant per tre cose: leggere gli slot AMS, sapere quale 
 
 I nomi delle entità dipendono dal **nome della stampante** in HA e dalla **lingua** di HA. FilamentBox ne usa nove:
 
-| Campo in Settings | Predefinito (stampante `p1s`, HA in italiano) | Cosa contiene |
+| Campo in Stampante → Collegamenti | Predefinito (stampante `p1s`, HA in italiano) | Cosa contiene |
 |---|---|---|
 | Slot AMS 1…4 | `sensor.p1s_ams_slot_1` … `_4` | Filamento nello slot; attributi `active`, `remain`, `type`, `color` |
 | Bobina esterna | `sensor.p1s_bobina_esterna_bobina_esterna` | Supporto bobina esterno |
@@ -20,11 +20,11 @@ I nomi delle entità dipendono dal **nome della stampante** in HA e dalla **ling
 | Metri della stampa | `sensor.p1s_lunghezza_stampa` | Metri previsti del lavoro |
 | Nome del lavoro | `sensor.p1s_nome_attivita` | Nome del file in stampa |
 
-Per trovare i tuoi: HA → **Strumenti per sviluppatori → Stati**, filtra per il nome della stampante. Con HA in un'altra lingua o una stampante con un altro nome, i nomi cambiano: inseriscili in **Settings → Connessione Home Assistant → Entità della stampante** e salva. I campi vuoti usano il predefinito.
+Per trovare i tuoi: HA → **Strumenti per sviluppatori → Stati**, filtra per il nome della stampante. Con HA in un'altra lingua o una stampante con un altro nome, i nomi cambiano: inseriscili in **Stampante → Collegamenti → Connessione Home Assistant → Entità della stampante** e salva. I campi vuoti usano il predefinito.
 
 ## Webhook di fine stampa
 
-In **Settings → Home Assistant Webhook** FilamentBox genera il blocco YAML già compilato con l'indirizzo del server, il token e le tue entità:
+In **Stampante → Collegamenti → Home Assistant Webhook** FilamentBox genera il blocco YAML già compilato con l'indirizzo del server, il token e le tue entità:
 
 1. La parte `rest_command` va in `configuration.yaml`.
 2. La parte `automation` diventa una nuova automazione (Impostazioni → Automazioni → Crea → Modifica in YAML).

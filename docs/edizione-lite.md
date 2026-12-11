@@ -38,13 +38,13 @@ Dalla versione su GitHub Pages:
 - Ogni browser e ogni dispositivo ha i suoi dati. Il PC e il telefono **non** si sincronizzano da soli.
 - Se cancelli i dati di navigazione del sito, cancelli anche l'inventario.
 
-Per questo, fai ogni tanto un backup: **Settings → Backup dei dati → Esporta backup**. Con "Ripristina" carichi il file su un altro browser o dispositivo, oppure in un'edizione Smart o Full ([docs/backup.md](backup.md)).
+Per questo, fai ogni tanto un backup: **Impostazioni → Backup dei dati → Esporta backup**. Con "Ripristina" carichi il file su un altro browser o dispositivo, oppure nell'edizione Server ([docs/backup.md](backup.md)).
 
 ## Cosa c'è e cosa no
 
 C'è tutto l'inventario: libreria, scaffali, sigillata/aperta, consumi registrati a mano, statistiche, archivio delle bobine finite, import da fattura Bambu Lab, scanner barcode, scansione etichette con Claude, file tag OpenTag3D da scrivere con il telefono e Prismatica.
 
-Non ci sono Home Assistant, consumi automatici e lettore NFC fisico: servono un server sempre acceso, quindi sono nelle edizioni Smart e Full. La vista **AMS** resta, ma gli slot li assegni a mano. Servono a Prismatica per dirti quali filamenti sono già caricati quando usi il color mixing.
+Non ci sono Home Assistant, consumi automatici e lettore NFC fisico: servono un server sempre acceso, quindi sono nell'edizione [Server](edizione-server.md). La vista **Stampante** resta, ma gli slot li assegni a mano. Servono a Prismatica per dirti quali filamenti sono già caricati quando usi il color mixing.
 
 ## Prismatica nella Lite
 
@@ -72,7 +72,7 @@ Si apre da **Crea → Solido**: trasforma un STL, 3MF o OBJ in un file STEP con 
 
 ## Scansione etichette con Claude
 
-Settings → **Claude AI** → incolla la chiave → Salva → Test. La chiave resta solo in quel browser. Dettagli e consigli di sicurezza: [claude-api.md](claude-api.md).
+Impostazioni → **Claude AI** → incolla la chiave → Salva → Test. La chiave resta solo in quel browser. Dettagli e consigli di sicurezza: [claude-api.md](claude-api.md).
 
 ## Aggiornare la Lite
 
