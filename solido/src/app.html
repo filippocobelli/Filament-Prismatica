@@ -88,6 +88,14 @@ ol.steps li{margin:5px 0}
 .vtabs{position:absolute;right:14px;top:12px;display:flex;gap:4px;background:rgba(255,253,249,.94);border:1px solid var(--line);border-radius:999px;padding:3px}
 .vtabs button{border:0;background:none;border-radius:999px;padding:4px 11px;font:600 12px var(--font);cursor:pointer;color:var(--ink)}
 .vtabs button.on{background:var(--accent);color:#fff}
+.sheet{position:absolute;inset:0;background:#cfcac0;overflow:hidden;cursor:grab;touch-action:none}
+.sheet:active{cursor:grabbing}
+.sheetIn{position:absolute;left:0;top:0;transform-origin:0 0;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.22)}
+.sheetIn svg{display:block;width:100%;height:100%}
+.pickHint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:var(--accent);color:#fff;border-radius:999px;padding:6px 14px;font:600 13px var(--font);pointer-events:none}
+.ptabs{margin:12px 0 0}
+.tabs button:disabled{opacity:.45;cursor:not-allowed}
+.vtabs{z-index:3}
 .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;text-align:center;padding:20px}
 @media (max-width:860px){main{grid-template-columns:1fr;grid-template-rows:auto 55vh;height:auto}.view{height:55vh}header .sub{display:none}}
 </style>
@@ -107,7 +115,9 @@ ol.steps li{margin:5px 0}
 <div class="view" id="view">
   <canvas id="pv"></canvas>
   <div class="empty" id="empty"></div>
-  <div class="vtabs" id="vtabs" hidden><button data-v="cad" class="on"></button><button data-v="mesh"></button></div>
+  <div class="sheet" id="sheetView" hidden><div class="sheetIn" id="sheetIn"></div></div>
+  <div class="vtabs" id="vtabs" hidden><button data-v="cad" class="on"></button><button data-v="mesh"></button><button data-v="tav"></button></div>
+  <div class="pickHint" id="pickHint" hidden></div>
   <div class="hud" id="hud" hidden></div>
   <div class="toast" id="toast"></div>
 </div>

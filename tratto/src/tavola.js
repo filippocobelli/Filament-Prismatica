@@ -15,11 +15,12 @@ const CAP = 21, BASE = 22; // unità Hershey: altezza maiuscole e linea di base
 function glyph(ch) { const c = ch.charCodeAt(0); return GLYPHS[c - 33] || null; }
 function textWidth(str, h) {
   const k = h / CAP; let w = 0;
-  for (const ch of str) { if (ch === ' ') { w += 12 * k; continue; } if (ch === 'Ø' || ch === '°') { w += (ch === '°' ? 10 : 22) * k; continue; } const g = glyph(ch); w += (g ? g.adv : 16) * k; }
+  for (const ch of str) { if (ch === ' ') { w += 12 * k; continue; } if (ch === 'Ø' || ch === '°' || ch === '±') { w += (ch === '°' ? 10 : ch === '±' ? 20 : 22) * k; continue; } const g = glyph(ch); w += (g ? g.adv : 16) * k; }
   return w;
 }
-/* testo: x,y = punto di ancoraggio sulla linea di base; anchor 'l'|'c'|'r'; rot in gradi (0 o 90 antiorario) */
-function text(str, x, y, h, anchor = 'l', rot = 0) {
+/* testo: x,y = punto di ancoraggio sulla linea di base; anchor 'l'|'c'|'r'; rot in gradi (0 o 90 antiorario);
+   dots: i punti restano punti (tratto quasi nullo, per PDF/SVG) invece di trattini da 0,6 mm per la penna */
+function text(str, x, y, h, anchor = 'l', rot = 0, dots = false) {
   const k = h / CAP, out = []; str = String(str);
   const W = textWidth(str, h); let cx = anchor === 'c' ? -W / 2 : anchor === 'r' ? -W : 0;
   const a = rot * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
@@ -31,6 +32,9 @@ function text(str, x, y, h, anchor = 'l', rot = 0) {
       for (let i = 0; i <= 24; i++) { const t = i / 24 * Math.PI * 2; c.push(put(ox + r * Math.cos(t), oy + r * Math.sin(t))); }
       out.push(c, [put(ox - 10 * k, oy + 10 * k), put(ox + 10 * k, oy - 10 * k)]); cx += 22 * k; continue;
     }
+    if (ch === '±') { // più sopra, trattino sotto
+      const w = 14 * k, ox = cx + 3 * k; out.push([put(ox, -11 * k), put(ox + w, -11 * k)], [put(ox + w / 2, -18 * k), put(ox + w / 2, -4 * k)], [put(ox, 0), put(ox + w, 0)]); cx += 20 * k; continue;
+    }
     if (ch === '°') { const r = 2.5 * k, ox = cx + 5 * k, oy = -18 * k, c = []; for (let i = 0; i <= 12; i++) { const t = i / 12 * Math.PI * 2; c.push(put(ox + r * Math.cos(t), oy + r * Math.sin(t))); } out.push(c); cx += 10 * k; continue; }
     const g = glyph(ch); if (!g) { cx += 16 * k; continue; }
     for (const pl of g.polys) {
@@ -38,7 +42,7 @@ function text(str, x, y, h, anchor = 'l', rot = 0) {
       const xs = p.map(q => q[0]), ys = p.map(q => q[1]);
       const ex = Math.max(...xs) - Math.min(...xs), ey = Math.max(...ys) - Math.min(...ys);
       if (Math.max(ex, ey) < 0.5) { // puntini (: . ;) troppo piccoli per lo slicer: diventano un trattino da 0,6 mm
-        const mx = (Math.max(...xs) + Math.min(...xs)) / 2, my = (Math.max(...ys) + Math.min(...ys)) / 2; p = [[mx - 0.3 * ca, my + 0.3 * sa], [mx + 0.3 * ca, my - 0.3 * sa]];
+        const mx = (Math.max(...xs) + Math.min(...xs)) / 2, my = (Math.max(...ys) + Math.min(...ys)) / 2; p = dots ? [[mx - 0.05 * h, my], [mx + 0.05 * h, my]] : [[mx - 0.3 * ca, my + 0.3 * sa], [mx + 0.3 * ca, my - 0.3 * sa]];
       }
       out.push(p);
     }

@@ -31,6 +31,7 @@ window.FB_PAIRS = [
   ['La stampante diventa un plotter a penna o da taglio, con il kit UMTS', 'Your printer becomes a pen plotter or a cutter, with the UMTS kit'],
   ['Fustelle su misura da stampare, piegare e tagliare', 'Custom box dielines to print, crease and cut'],
   ['Da STL a STEP: la mesh diventa un solido CAD con facce vere', 'STL to STEP: the mesh becomes a CAD solid with real faces'],
+  ['Da STL a STEP e tavola tecnica quotata, dalla mesh', 'STL to STEP and a dimensioned technical drawing, from the mesh'],
   // impostazioni
   ['Generale', 'General'], ['Lingua', 'Language'], ['Vale per FilamentBox e per tutti gli strumenti', 'Applies to FilamentBox and to every tool'],
   ['Mostra «Crea»', 'Show “Create”'], ['Spegnilo se usi FilamentBox solo come inventario', 'Turn it off if you use FilamentBox only as an inventory'],

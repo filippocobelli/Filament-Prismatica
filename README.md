@@ -4,7 +4,7 @@ Le tue bobine in un posto solo, la stampante collegata e sei strumenti per crear
 
 ![FilamentBox su computer e telefono: il magazzino con la parete delle bobine e la pagina Crea](site/img/hero-it.webp)
 
-Versione **3.0.1** · Prismatica **1.13** · Tratto **0.9** · Strati **0.1.1** · QR **0.1** · Scatole **0.1** · Solido **0.1**
+Versione **3.1.0** · Prismatica **1.13** · Tratto **0.9.1** · Strati **0.1.1** · QR **0.1** · Scatole **0.1** · Solido **0.2**
 
 [Apri FilamentBox nel browser](https://lab.cobelli.uk/Filament-Prismatica/app/?lang=it) · [Pagina del progetto](https://lab.cobelli.uk/Filament-Prismatica/it/) · [☕ Supporta il progetto su Ko-fi](https://ko-fi.com/filippocobelli) · *[English page](https://lab.cobelli.uk/Filament-Prismatica/)*
 
@@ -29,7 +29,7 @@ L'app ha cinque voci: **Magazzino**, **Stampante**, **Crea**, **Statistiche**, *
 | | [QR](docs/qr.md) | Piastrine, portachiavi e targhette con QR code, anche con un tag NFC dentro |
 | Disegna e taglia | [Tratto](docs/tratto.md) | La stampante (X1C, P1S, P1P; A1 e A1 mini da verificare) diventa un plotter a penna o da taglio con il kit UMTS |
 | | [Scatole](docs/scatole.md) | Fustelle su misura da stampare, piegare e tagliare, anche con la taglierina UMTS |
-| File e CAD | [Solido](docs/solido.md) | Da STL a STEP: la mesh diventa un solido CAD con facce vere da modificare |
+| File e CAD | [Solido](docs/solido.md) | Da STL a STEP: la mesh diventa un solido CAD con facce vere da modificare, e la tavola tecnica quotata (PDF, DXF, SVG) |
 
 <p>
 <img src="site/img/shot-magazzino-it.webp" width="23%" alt="Magazzino: la parete delle bobine e le schede">
@@ -85,7 +85,7 @@ tratto/src/        sorgenti di Tratto (app.html + core.js + tavola.js + i18n ing
 strati/src/        sorgenti di Strati (app.html + core.js + caratteri; librerie e profili Orca presi da tratto/src)
 qr/src/            sorgenti di QR (app.html + core.js + qrcode-generator; usa il core e i caratteri di Strati)
 scatole/src/       sorgenti di Scatole (app.html + app.js + core.js; usa librerie, core e profili di Tratto)
-solido/src/        sorgenti di Solido (app.html + app.js + core.js; fflate preso da tratto/src)
+solido/src/        sorgenti di Solido (app.html + app.js + core.js + tavola.js + esporta.js; fflate, viste e testo a tratto presi da tratto/src)
 tools/             build-lite.mjs: rigenera lite/ da server/public
 nfc-reader/        firmware Arduino del lettore NFC (D1 Mini + PN532)
 docs/              guide

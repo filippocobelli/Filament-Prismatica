@@ -1,5 +1,14 @@
 # Storico delle versioni
 
+## FilamentBox 3.1.0
+
+- **Solido 0.2 · Tavola tecnica**: dal solido riconosciuto una messa in tavola come al CAD. Viste frontale, dall'alto, laterale (linee nascoste) e isometrica, metodo ISO primo diedro o ASME terzo diedro; fori raggruppati con passante, profondità, lamatura e svasatura; raggi; gradini e posizioni dei fori da un riferimento; assi e segni di centro; ingombri agganciati alle superfici vere.
+- Orientamento con un clic sulla faccia d'appoggio nel 3D, poi Ruota 90°, Capovolgi, X/Y/Z in alto.
+- Fogli A4, A3, ANSI A e B (o automatico), mm o pollici, scala ISO automatica; cartiglio con tolleranze generali ISO 2768 e campi «DA DEFINIRE».
+- Esportazione PDF in scala reale, DXF R12 a layer (visibili, nascoste, assi, quote, testi, cartiglio, cornice), SVG e **Disegna con Tratto**.
+- Solido riconosce anche la punta conica dei fori ciechi (prima quella zona restava a faccette).
+- **Tratto 0.9.1**: apre la tavola mandata da Solido; testo a tratto con il simbolo ±.
+
 ## FilamentBox 3.0.1
 
 - **Stampe registrate più volte**: Home Assistant rimanda la fine stampa quando la stampante si riconnette, e la stessa stampa finiva nell'elenco 5–10 volte (con i grammi tolti più volte se lo slot era associato). Ora il server la registra una volta sola e l'automazione generata parte solo da `running` a `finish`.

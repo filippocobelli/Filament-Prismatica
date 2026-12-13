@@ -407,7 +407,7 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;paddi
 <script>
 (function(){
 'use strict';
-const VERSION = 'v0.9'; // v0.9: profili per X1C, P1P, A1 e A1 mini oltre alla P1S (sempre con Orca), tratti vicini uniti in uno solo, controlli prima di creare il file, simulatore animato del disegno, elenco degli elementi SVG non disegnati, profili salvati per ogni penna e quadrato di prova da 20 mm, guida alla modalità LAN · v0.8.2: ricerca che preferisce la città alla provincia, passo delle curve automatico in montagna · v0.8.1: server Overpass in parallelo, curve senza rumore · v0.8: piantine di città da OpenStreetMap (strade, acqua, ferrovie, curve di livello, titolo e coordinate) · v0.7: generativo Eco, stile immagine Schizzo, spirografo regolabile, effetti «a mano» e copia sfalsata · v0.6: 9 nuovi generativi (Schotter, Rosone, Tunnel, Nastri, Bolle, Op‑art, Automi cellulari, Albero, Girasole) e stile immagine Puntinato · v0.5: disegni a più colori con più penne (immagine divisa nei suoi colori, generativi divisi tra le penne) · v0.4: interfaccia anche in inglese (selettore EN/IT, ?lang=en), nomi dei gruppi, pause, cartiglio e file nella lingua scelta · v0.3: «Tavola tecnica» da foto (sagoma, dettagli, quote automatiche in scala) e da STL/3MF (viste ortogonali, isometrica, linee nascoste, quote d'ingombro), cornice, cartiglio e carta millimetrata con testo a tratto · v0.2: inclusa in FilamentBox (voce «Tratto» nella barra in basso, pulsante «← FilamentBox», versione della suite) · v0.1: prima versione (immagine, generativo, SVG, adesivi, calibrazione, 3MF per Orca)
+const VERSION = 'v0.9.1'; // v0.9.1: apre le tavole tecniche mandate da Solido (pulsante «Disegna con Tratto») · v0.9: profili per X1C, P1P, A1 e A1 mini oltre alla P1S (sempre con Orca), tratti vicini uniti in uno solo, controlli prima di creare il file, simulatore animato del disegno, elenco degli elementi SVG non disegnati, profili salvati per ogni penna e quadrato di prova da 20 mm, guida alla modalità LAN · v0.8.2: ricerca che preferisce la città alla provincia, passo delle curve automatico in montagna · v0.8.1: server Overpass in parallelo, curve senza rumore · v0.8: piantine di città da OpenStreetMap (strade, acqua, ferrovie, curve di livello, titolo e coordinate) · v0.7: generativo Eco, stile immagine Schizzo, spirografo regolabile, effetti «a mano» e copia sfalsata · v0.6: 9 nuovi generativi (Schotter, Rosone, Tunnel, Nastri, Bolle, Op‑art, Automi cellulari, Albero, Girasole) e stile immagine Puntinato · v0.5: disegni a più colori con più penne (immagine divisa nei suoi colori, generativi divisi tra le penne) · v0.4: interfaccia anche in inglese (selettore EN/IT, ?lang=en), nomi dei gruppi, pause, cartiglio e file nella lingua scelta · v0.3: «Tavola tecnica» da foto (sagoma, dettagli, quote automatiche in scala) e da STL/3MF (viste ortogonali, isometrica, linee nascoste, quote d'ingombro), cornice, cartiglio e carta millimetrata con testo a tratto · v0.2: inclusa in FilamentBox (voce «Tratto» nella barra in basso, pulsante «← FilamentBox», versione della suite) · v0.1: prima versione (immagine, generativo, SVG, adesivi, calibrazione, 3MF per Orca)
 document.getElementById('ver').textContent = VERSION;
 // versione di FilamentBox che include Tratto (edizioni Full e Lite): «v0.2 · FilamentBox 2.1.0»
 function showSuite(e) { if (e && e.version) { document.getElementById('ver').textContent = VERSION + ' · FilamentBox ' + e.version; document.getElementById('ver').title = 'Tratto ' + VERSION + tL(', incluso in FilamentBox ', ', included in FilamentBox ') + e.version; document.getElementById('fbBack').hidden = false; } }
@@ -798,14 +798,22 @@ pick('#stkDrop', '#stkFile', async file => {
   try { const im = await loadImage(file); S.stkImg = { im, ar: im.naturalWidth / im.naturalHeight }; $('#stkDrop').textContent = '✓ ' + file.name; $('#stkDrop').classList.add('has'); fitArea(); }
   catch (e) { toast('Immagine non leggibile'); }
 });
-pick('#svgDrop', '#svgFile', async file => {
-  const txt = await file.text();
+function loadSVGText(txt, name) {
   const doc = new DOMParser().parseFromString(txt, 'image/svg+xml');
   const svg = doc.querySelector('svg'); if (!svg) { toast('SVG non valido'); return; }
-  S.svgDoc = svg; $('#svgDrop').textContent = '✓ ' + file.name; $('#svgDrop').classList.add('has'); svgDiagnose(svg);
+  S.svgDoc = svg; $('#svgDrop').textContent = '✓ ' + name; $('#svgDrop').classList.add('has'); svgDiagnose(svg);
   const host = svgHost(); host.innerHTML = ''; host.appendChild(document.importNode(svg, true));
   const bb = host.firstChild.getBBox(); S.svgAR = bb.width / bb.height || 1; fitArea();
-});
+}
+pick('#svgDrop', '#svgFile', async file => loadSVGText(await file.text(), file.name));
+// tavola tecnica mandata da Solido (FilamentBox): arriva come SVG già pronto per la penna
+function importFromSolido() {
+  if (new URLSearchParams(location.search).get('import') !== 'solido') return;
+  let h = null; try { h = JSON.parse(localStorage.getItem('tratto.handoff') || 'null'); localStorage.removeItem('tratto.handoff'); } catch (e) {}
+  if (!h || !h.svg || Date.now() - (h.t || 0) > 15 * 60 * 1000) return;
+  const b = document.querySelector('#srcTabs button[data-src="svg"]'); if (b) b.click();
+  setTimeout(() => { loadSVGText(h.svg, h.name || 'tavola.svg'); toast(tL('Tavola da Solido caricata: scegli foglio e penna, poi crea il 3MF.', 'Drawing from Solido loaded: pick sheet and pen, then create the 3MF.')); }, 60);
+}
 // tavola: foto (3 viste) e mesh
 let tfSlot = 0;
 for (let i = 0; i < 3; i++) { const d = $('#tfDrop' + i);
@@ -1480,6 +1488,7 @@ renderTools(); renderAlgParams(); renderImgParams(); renderGenParams(); renderIm
 // mostra subito un esempio generativo
 S.src = 'gen'; $$('#srcTabs button').forEach(b => b.classList.toggle('on', b.dataset.src === 'gen')); $$('.src').forEach(d => d.hidden = d.dataset.src !== 'gen');
 schedule();
+importFromSolido();
 })();
 </script>
 </body>

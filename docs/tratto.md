@@ -4,7 +4,7 @@
 
 Tratto usa una Bambu Lab **X1 Carbon, P1S, P1P, A1 o A1 mini** come **plotter a penna** o come **plotter da taglio** con il kit **UMTS** di Falu ([MakerWorld 2029113](https://makerworld.com/models/2029113)). Da un'immagine, da un SVG o da un disegno generativo crea un **3MF per Orca Slicer** con tutte le impostazioni del kit e le pause per montare e togliere il modulo.
 
-Versione 0.9. È inclusa nelle edizioni **Server** e **Lite** (voce **Crea** nella barra in basso → **Tratto**). Si può usare anche da sola: è un file HTML unico, senza server.
+Versione 0.9.1. È inclusa nelle edizioni **Server** e **Lite** (voce **Crea** nella barra in basso → **Tratto**). Si può usare anche da sola: è un file HTML unico, senza server.
 
 ## Lingua
 
@@ -100,6 +100,8 @@ Disegni in stile tavola quotata, con cornice a riferimenti di zona, cartiglio (t
 - Scala scelta in automatico tra valori normalizzati (1:1, 1:2, 2:1…) e scritta nel cartiglio.
 
 Gruppi: **Griglia** (se attivata, si disegna per prima), **Disegno** (oggetto, cornice, cartiglio) e **Quote**, con le pause per cambiare penna. Con «quote con una seconda penna» spento, disegno e quote stanno nello stesso gruppo.
+
+Per una tavola quotata da un STL (fori, lamature, raggi, cartiglio) usa **Solido → Tavola tecnica**: il pulsante **Disegna con Tratto** la apre qui come SVG, pronta per la penna.
 
 ## Cosa c'è nel 3MF
 

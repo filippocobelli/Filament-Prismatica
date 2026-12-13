@@ -791,6 +791,11 @@ function buildBrep(M, R, chains, o) {
       shape.set(Rg.id, { type: 'part', ax, ref: at }); continue;
     }
     if (S.kind === 'sphere' && winding.length === 1 && Rg.loopRefs.length === 1) { const m = capOK(); if (m) { shape.set(Rg.id, { type: 'cap', m }); continue; } }
+    // punta conica (es. fondo di un foro cieco): un solo bordo circolare e il vertice del cono dentro la faccia
+    if (S.kind === 'rev' && S.k !== 0 && winding.length === 1 && Rg.loopRefs.length === 1) {
+      const apex = add(S.p, mul(S.a, -S.r0 / S.k)), near = Rg.verts.some(v => len(sub(vtx(M, v), apex)) < Math.max(o.tol * 20, 1e-3));
+      if (near) { shape.set(Rg.id, { type: 'part', ax, ref: 0, apex: true }); continue; }
+    }
     if (winding.length === 2) {
       // anello: cuciture a theta e theta+180°, lontano dai fori e dagli spigoli dei due bordi
       const holes = Rg.loopRefs.map((_, li) => li).filter(li => !winding.includes(li)), iv = holes.map(li => loopPts(li).map(x => norm2pi(angleIn(ax, x))));

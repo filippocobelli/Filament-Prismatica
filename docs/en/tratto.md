@@ -4,7 +4,7 @@
 
 Tratto turns a Bambu Lab **X1 Carbon, P1S, P1P, A1 or A1 mini** into a **pen plotter** or a **cutting plotter** with Falu's **UMTS** kit ([MakerWorld 2029113](https://makerworld.com/models/2029113)). From an image, an SVG or a generative drawing it builds a **3MF for Orca Slicer** with all the kit settings and the pauses to mount and remove the module.
 
-Version 0.9. It is included in the **Server** and **Lite** editions (**Create** (Crea) → **Tratto** in the bottom bar). It also works on its own: it is a single HTML file, no server needed.
+Version 0.9.1. It is included in the **Server** and **Lite** editions (**Create** (Crea) → **Tratto** in the bottom bar). It also works on its own: it is a single HTML file, no server needed.
 
 ## Language
 
@@ -100,6 +100,8 @@ Drawings in the style of a dimensioned engineering sheet, with a border with zon
 - The scale is picked automatically among standard values (1:1, 1:2, 2:1…) and written in the title block.
 
 Groups: **Grid** (if enabled, drawn first), **Drawing** (object, border, title block) and **Dimensions**, with pauses to change pen. With «dimensions with a second pen» off, drawing and dimensions share one group.
+
+For a dimensioned drawing from an STL (holes, counterbores, radii, title block) use **Solido → Technical drawing**: the **Draw with Tratto** button opens it here as an SVG, ready for the pen.
 
 ## What is in the 3MF
 
