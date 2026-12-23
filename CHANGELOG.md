@@ -1,5 +1,9 @@
 # Storico delle versioni
 
+## FilamentBox 3.2.0
+
+- **Etichetta Bambu per Flipper Zero** nel dettaglio di una bobina: propone il materiale e il colore Bambu più vicini, mostra le temperature dell'etichetta, sceglie un UID non già usato e scarica il file .nfc da scrivere con il Flipper su un tag Gen 4 FUID. L'AMS riconosce la bobina come filamento Bambu e la mostra nell'app senza modalità LAN. Le copie arrivano dalla raccolta pubblica Bambu-Lab-RFID-Library, scaricata da GitHub (non inclusa).
+
 ## FilamentBox 3.1.0
 
 - **Solido 0.2 · Tavola tecnica**: dal solido riconosciuto una messa in tavola come al CAD. Viste frontale, dall'alto, laterale (linee nascoste) e isometrica, metodo ISO primo diedro o ASME terzo diedro; fori raggruppati con passante, profondità, lamatura e svasatura; raggi; gradini e posizioni dei fori da un riferimento; assi e segni di centro; ingombri agganciati alle superfici vere.

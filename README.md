@@ -4,7 +4,7 @@ Le tue bobine in un posto solo, la stampante collegata e sei strumenti per crear
 
 ![FilamentBox su computer e telefono: il magazzino con la parete delle bobine e la pagina Crea](site/img/hero-it.webp)
 
-Versione **3.1.0** · Prismatica **1.13** · Tratto **0.9.1** · Strati **0.1.1** · QR **0.1** · Scatole **0.1** · Solido **0.2**
+Versione **3.2.0** · Prismatica **1.13** · Tratto **0.9.1** · Strati **0.1.1** · QR **0.1** · Scatole **0.1** · Solido **0.2**
 
 [Apri FilamentBox nel browser](https://lab.cobelli.uk/Filament-Prismatica/app/?lang=it) · [Pagina del progetto](https://lab.cobelli.uk/Filament-Prismatica/it/) · [☕ Supporta il progetto su Ko-fi](https://ko-fi.com/filippocobelli) · *[English page](https://lab.cobelli.uk/Filament-Prismatica/)*
 
@@ -69,6 +69,7 @@ Fino alla 2.6 c'erano tre edizioni (Lite, Smart, Full). Dalla 3.0 Smart e Full s
 - [Chiave API Claude](docs/claude-api.md): scansione delle etichette
 - [Home Assistant](docs/home-assistant.md): entità, webhook, automazione
 - [Lettore NFC](docs/lettore-nfc.md): hardware, collegamenti, firmware e protocollo
+- [Etichetta Bambu per Flipper Zero](docs/etichetta-bambu.md): bobine non Bambu riconosciute dall'AMS
 - [Backup e passaggio tra edizioni](docs/backup.md)
 - [Storico delle versioni](CHANGELOG.md)
 

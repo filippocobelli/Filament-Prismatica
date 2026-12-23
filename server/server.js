@@ -1,5 +1,6 @@
-// FilamentBox server — v3.1.0
+// FilamentBox server — v3.2.0
 // CHANGELOG
+// v3.2.0 — etichetta Bambu per Flipper Zero (nel frontend; il server salva solo il campo bambuTag della bobina)
 // v3.1.0 — Solido 0.2 con la tavola tecnica (PDF, DXF, SVG), Tratto 0.9.1 che la riceve; nessun cambio al server oltre alla versione
 // v3.0.1 — fine stampa registrata una volta sola anche se HA ripete lo stato «finish» (riconnessioni); log eliminabili con il peso restituito alla bobina; slot letto dal tracker non più chiamato «external»; conteggio stampe reale
 // v3.0.0 — due edizioni sole: Lite (browser) e Server (questo file). FB_EDITION=smart non toglie più niente: nasconde solo «Crea» finché non lo riattivi in Impostazioni
@@ -48,7 +49,7 @@ const crypto = require('crypto');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3025;
-const VERSION = '3.1.0';
+const VERSION = '3.2.0';
 // v3.0.0: una sola edizione server. Il vecchio FB_EDITION=smart resta valido e parte con «Crea» nascosto.
 const EDITION = 'server';
 const CREATE_DEFAULT = (process.env.FB_EDITION || '').toLowerCase() !== 'smart' && process.env.FB_SHOW_CREATE !== '0';
